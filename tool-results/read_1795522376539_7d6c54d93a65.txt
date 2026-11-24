@@ -1,0 +1,802 @@
+     1→                         INDEX
+     2→    S.No.       Topic                            Page No.
+     3→PHYSICAL CHEMISTRY
+     4→      1.    Atomic Structure                        1
+     5→      2.    Stoichiometry                           2
+     6→      3.    Gaseous State                           6
+     7→      4.    Thermodynamics                          8
+     8→      5.    Chemical Equilibrium                   12
+     9→      6.    Ionic Equilibrium                      15
+    10→      7.    Electrochemistry                       18
+    11→      8.    Solution & Colligative Properties      22
+    12→      9.    Solid State                            27
+    13→      10.   Chemical Kinetics & Radioactivity      30
+    14→
+    15→INORGANIC CHEMISTRY
+    16→      11.   Periodic Table & Periodicity           34
+    17→      12.   Chemical Bonding                       42
+    18→      13.   Coordination Compounds                 53
+    19→      14.   Metallurgy                             66
+    20→      15.   s-Block Elements & their compounds     73
+    21→      16.   p-Block Elements & their compounds     77
+    22→      17.   d-Block Elements & their compounds     95
+    23→      18.   Qualitative Analysis                  101
+    24→
+    25→ORGANIC CHEMISTRY
+    26→            Points to remember in
+    27→      19.   Nomenclature                          109
+    28→      20.   Structure Isomerism                   114
+    29→      21.   General Organic Chemistry             119
+    30→      22.   Alkane                                126
+    31→      23.   Alkene & Alkyne                       126
+    32→      24.   Alkyl Halide                          127
+    33→      25.   Alcohol                               127
+    34→      26.   Grignard Reagent                      129
+    35→      27.   Reduction                             130
+    36→      28.   Oxidation Reaction                    132
+    37→      29.   Aldehyde & Ketones                    135
+    38→      30.   Carboxylic acid & Derivatives         139
+    39→      31.   Aromatic Compounds                    141
+    40→      32.   Polymers                              145
+    41→                     PHYSICAL CHEMISTRY
+    42→                          ATOMIC STRUCTURE
+    43→Planck's Quantum Theory :
+    44→                                               hc
+    45→        Energy of one photon = h =
+    46→                                                
+    47→
+    48→Photoelectric Effect :
+    49→                         1
+    50→        h = h0 +         m 2
+    51→                         2 e
+    52→Bohr’s Model for Hydrogen like atoms :
+    53→                     h
+    54→1.      mvr = n               (Quantization of angular momentum)
+    55→                     2
+    56→
+    57→                 E1                            z2                       z2
+    58→2.      En = –       2   z2 = –2.178 × 10–18       2   J/atom = –13.6        eV
+    59→                 n                             n                        n2
+    60→
+    61→                 2 2 me 4
+    62→        E1 =
+    63→                     n2
+    64→
+    65→               n2     h2     0 . 529  n2
+    66→3.      rn =      ×   2 2  =              Å
+    67→               Z    4 e m         Z
+    68→
+    69→               2 ze 2   2 .18  10 6  z
+    70→4.      v=             =                  m/s
+    71→                 nh             n
+    72→De–Broglie wavelength :
+    73→                h  h
+    74→        =         (for photon)
+    75→               mc p
+    76→
+    77→Wavelength of emitted photon :
+    78→
+    79→        1           
+    80→                     1
+    81→                            
+    82→                          1 
+    83→          =  = RZ2  2  2 
+    84→                   n   n2 
+    85→                            1       
+    86→
+    87→
+    88→
+    89→                                                                                  Page # 1
+    90→No. of photons emitted by a sample of H atom :
+    91→        n ( n  1)
+    92→              2
+    93→Heisenberg’s uncertainty principle :
+    94→                  h                               h                                          h
+    95→       x.p >           or           m x.v                          or      x.v 
+    96→                  4                              4                                        4m
+    97→Quantum Numbers :
+    98→      * Principal quantum number (n) = 1, 2, 3, 4 .... to .
+    99→                                                                                nh
+   100→       *    Orbital angular momentum of electron in any orbit =                    .
+   101→                                                                                2
+   102→       *    Azimuthal quantum number () = 0, 1, ..... to (n – 1).
+   103→       *    Number of orbitals in a subshell = 2 + 1
+   104→       *    Maximum number of electrons in particular subshell = 2 × (2 + 1)
+   105→                                                  h
+   106→       *    Orbital angular momentum L =                   ( 1) =         (  1)
+   107→                                                  2
+   108→                h 
+   109→              2  
+   110→                    
+   111→
+   112→                          STOICHIOMETRY
+   113→                                               Mass of one atom of an element
+   114→      Relative atomic mass (R.A.M) =
+   115→                                                 1
+   116→                                                    mass of one carbon atom
+   117→                                                12
+   118→       = Total Number of nucleons
+   119→      Y-map
+   120→
+   121→              Number                                           lt        Volume at STP
+   122→                                                          2.4
+   123→                              ×N
+   124→                                  A                      2
+   125→                                                      ×           lt
+   126→                              N
+   127→                              A                              2 2.4
+   128→                                                           
+   129→                                          Mole
+   130→
+   131→
+   132→
+   133→                                   mol. wt.   × mol. wt.
+   134→                                   At. wt.    × At. wt.
+   135→
+   136→                                          Mass
+   137→
+   138→                                                                                         Page # 2
+   139→Density :
+   140→                           density of the subs tance
+   141→        Specific gravity = density of water at 4C
+   142→
+   143→For gases :
+   144→                                         Molar mass of the gas
+   145→        Absolute density (mass/volume) = Molar volume of the gas
+   146→
+   147→                      PM
+   148→         =
+   149→                      RT
+   150→
+   151→                                          dgas   PMgas RT   Mgas   M gas
+   152→        Vapour density              V.D.= d    = PM       = M    =
+   153→                                           H2      H2 RT     H2     2
+   154→        Mgas = 2 V.D.
+   155→Mole-mole analysis :
+   156→
+   157→            At. wt. / Mol. Wt.            Mole-mole
+   158→     Mass                          Mole     relationship                  Mole
+   159→                                            of equation              t.
+   160→                                                                 t. w
+   161→                                                             t./A                × 22.4 lt
+   162→                                                         l. w
+   163→                                                   ×   mo
+   164→
+   165→                                            Mass                                      Volume at STP
+   166→
+   167→
+   168→Concentration terms :
+   169→Molarity (M) :
+   170→                                  w  1000
+   171→         Molarity (M) = (Mol. wt of solute )  V
+   172→                                                                  inml
+   173→Molality (m) :
+   174→                        number of moles of solute
+   175→        Molality =                                 1000 = 1000 w / M w
+   176→                         mass of solvent in gram                 1   1 2
+   177→
+   178→
+   179→Mole fraction (x) :
+   180→                                                         n
+   181→         Mole fraction of solution (x1) =
+   182→                                                        nN
+   183→                                                        N
+   184→         Mole fraction of solvent (x2) =
+   185→                                                       nN
+   186→              x1 + x 2 = 1
+   187→
+   188→
+   189→                                                                                               Page # 3
+   190→% Calculation :
+   191→                    mass of solute in gm
+   192→        (i) % w/w = mass of solution in gm  100
+   193→
+   194→                         mass of solute in gm
+   195→        (ii) % w/v =                              100
+   196→                        Volume of solution in ml
+   197→                        Volume of solute in ml
+   198→        (iii) % v/v =                           100
+   199→                          Volume of solution
+   200→Derive the following conversion :
+   201→                                                               x 2   1000
+   202→1.      Mole fraction of solute into molarity of solution M = x M  M x
+   203→                                                                               1       1   2 2
+   204→
+   205→                                           MM1  1000
+   206→2.      Molarity into mole fraction x2 =   1000  MM
+   207→                                                                  2
+   208→
+   209→                                            x 2  1000
+   210→3.      Mole fraction into molality m =        x1M1
+   211→                                            mM1
+   212→4.      Molality into mole fraction x2 = 1000  mM
+   213→                                                              1
+   214→
+   215→                                    m   1000
+   216→5.      Molality into molarity M = 1000  mM
+   217→                                                     2
+   218→
+   219→                                     M  1000
+   220→6.      Molarity into Molality m = 1000   MM
+   221→                                                         2
+   222→
+   223→        M1 and M2 are molar masses of solvent and solute.  is density of solution
+   224→        (gm/mL)
+   225→        M = Molarity (mole/lit.), m = Molality (mole/kg), x1 = Mole fraction of
+   226→        solvent, x2 = Mole fraction of solute
+   227→Average/Mean atomic mass :
+   228→           a1x 1  a 2 x 2  .....  an x n
+   229→        Ax =
+   230→                        100
+   231→Mean molar mass or molecular mass :
+   232→                                                                       jn
+   233→
+   234→
+   235→                n1M1  n 2M2  ......nnMn
+   236→                                                                       n M
+   237→                                                                       j1
+   238→                                                                               j       j
+   239→
+   240→        Mavg. =     n1  n 2  ....nn           or           Mavg. =     jn
+   241→
+   242→                                                                        n
+   243→                                                                        j1
+   244→                                                                                   j
+   245→
+   246→
+   247→                                                                                             Page # 4
+   248→Calculation of individual oxidation number :
+   249→Formula : Oxidation Number = number of electrons in the valence shell
+   250→                                      – number of electrons left after bonding
+   251→Concept of Equivalent weight/Mass :
+   252→                                      Atomic weight
+   253→For elements, equivalent weight (E) = Valency - factor
+   254→
+   255→                                             M
+   256→        For acid/base,          E
+   257→                                      Basicity / Acidity
+   258→        Where M = Molar mass
+   259→                                                      M
+   260→        For O.A/R.A,            E
+   261→                                      no. of moles of e – gained / lost
+   262→
+   263→                            Atomic or moleculear weight
+   264→Equivalent weight (E) =
+   265→                                        v.f.
+   266→        (v.f. = valency factor)
+   267→Concept of number of equivalents :
+   268→                                        Wt       W   W
+   269→        No. of equivalents of solute = Eq. wt.  E  M/n
+   270→
+   271→        No. of equivalents of solute = No. of moles of solute × v.f.
+   272→
+   273→Normality (N) :
+   274→                          Number of equivalents of solute
+   275→        Normality (N) =    Volume of solution (in litres)
+   276→        Normality = Molarity × v.f.
+   277→Calculation of valency Factor :
+   278→       n-factor of acid = basicity = no. of H+ ion(s) furnished per molecule of the
+   279→       acid.
+   280→       n-factor of base = acidity = no. of OH– ion(s) furnised by the base per
+   281→       molecule.
+   282→At equivalence point :
+   283→       N1V1 = N2V2
+   284→       n1M1V1 = n2M2V2
+   285→
+   286→
+   287→                                                                          Page # 5
+   288→Volume strength of H2O2 :
+   289→      20V H2O2 means one litre of this sample of H2O2 on decomposition
+   290→      gives 20 lt. of O2 gas at S.T.P.
+   291→                                 Volume,strengthof H2O2
+   292→       Normality of H2O2 (N) =
+   293→                                           5.6
+   294→                                 Volume strength of H2 O 2
+   295→       Molarity of H2O2 (M) =
+   296→                                          11.2
+   297→Measurement of Hardness :
+   298→                                 mass of CaCO3
+   299→       Hardness in ppm =                             10 6
+   300→                               Total mass of water
+   301→Calculation of available chlorine from a sample of bleaching powder :
+   302→                    3.55  x  V (mL )
+   303→       % of Cl2 =         W (g)        where x = molarity of hypo solution
+   304→
+   305→       and v = mL. of hypo solution used in titration.
+   306→
+   307→                          GASEOUS STATE
+   308→Temperature Scale :
+   309→        CO       K  273    F  32      R  R(O)
+   310→                          
+   311→       100  0 373  273 212  32
+   312→                                     = R(100)  R(O)
+   313→       where R = Temp. on unknown scale.
+   314→Boyle’s law and measurement of pressure :
+   315→                                               1
+   316→       At constant temperature,           V 
+   317→                                              P
+   318→                                          P1V1 = P2V2
+   319→Charles law :
+   320→                                                    V1 V2
+   321→       At constant pressure,     VT      or          
+   322→                                                    T1 T2
+   323→Gay-lussac’s law :
+   324→                                               P1 P2
+   325→       At constant volume,       PT                 temp on absolute scale
+   326→                                               T1 T2
+   327→Ideal gas Equation :
+   328→           PV = nRT
+   329→                    w           d
+   330→           PV =       RT or P =   RT or Pm = dRT
+   331→                    m           m
+   332→                                                                         Page # 6
+   333→Daltons law of partial pressure :
+   334→            n1 RT            n RT               n RT
+   335→        P1        ,    P2  2      ,    P3  3       and so on.
+   336→               v                v                  v
+   337→       Total pressure = P1 + P2 + P3 + ...........
+   338→       Partial pressure = mole fraction X Total pressure.
+   339→Amagat’s law of partial volume :
+   340→      V = V1 + V2 + V3 + .......
+   341→Average molecular mass of gaseous mixture :
+   342→                      Total mass of mixture             n1 M1  n 2 M2  n3 M3
+   343→       Mmix = Total no. of moles in mixture =                n1  n 2  n3
+   344→
+   345→Graham’s Law :
+   346→                                   1
+   347→       Rate of diffusion r               ;        d = density of gas
+   348→                                      d
+   349→
+   350→        r1       d2         M2            V . D2
+   351→        r2 =     d1
+   352→                       =
+   353→                            M1
+   354→                                  =
+   355→                                          V . D1
+   356→
+   357→Kinetic Theory of Gases :
+   358→             1
+   359→        PV =   mN U2 Kinetic equation of gases
+   360→             3
+   361→                                      1   2   3          3
+   362→       Average K.E. for one mole = NA  m U  =   K NA T =   RT
+   363→                                      2       2          2
+   364→      Root mean suqare speed
+   365→                 3R T
+   366→       Urms =                             molar mass must be in kg/mole.
+   367→                  M
+   368→      Average speed
+   369→       Uav = U1 + U2 + U3 + ............ UN
+   370→                 8RT          8KT
+   371→       Uavg. =       =                             K is Boltzmman constant
+   372→                  M          m
+   373→
+   374→      Most probable speed
+   375→                  2 RT           2 KT
+   376→       UMPS =          =
+   377→                   M              m
+   378→
+   379→
+   380→                                                                                 Page # 7
+   381→Van der Waal’s equation :
+   382→                  2 
+   383→         P  an 
+   384→        
+   385→                      (v – nb) = nRT
+   386→        
+   387→              v 2 
+   388→
+   389→       Critical constants :
+   390→                                   a               8a
+   391→        Vc = 3b,         PC =          2 ,   TC = 27 Rb
+   392→                                 27b
+   393→
+   394→                         THERMODYNAMICS
+   395→Thermodynamic processes :
+   396→1.      Isothermal process :       T = constant
+   397→                                   dT = 0
+   398→                                   T = 0
+   399→2.      Isochoric process :        V = constant
+   400→                                   dV = 0
+   401→                                   V = 0
+   402→3.      Isobaric process :         P = constant
+   403→                                   dP = 0
+   404→                                   P = 0
+   405→4.      Adiabatic process :        q=0
+   406→                                   or heat exchange with the surrounding = 0(zero)
+   407→IUPAC Sign convention about Heat and Work :
+   408→      Work done on the system = Positive
+   409→      Work done by the system = Negative
+   410→1st Law of Thermodynamics
+   411→        U = (U2 – U1) = q + w
+   412→Law of equipartion of energy :
+   413→             f
+   414→        U=     nRT       (only for ideal gas)
+   415→             2
+   416→             f
+   417→        E =    nR (T)
+   418→             2
+   419→        where f = degrees of freedom for that gas. (Translational + Rotational)
+   420→               f=3     for monoatomic
+   421→                =5     for diatomic or linear polyatmic
+   422→                =6     for non - linear polyatmic
+   423→
+   424→
+   425→
+   426→                                                                         Page # 8
+   427→Calculation of heat (q) :
+   428→Total heat capacity :
+   429→            q dq
+   430→        CT =         = J/ºC
+   431→            T dT
+   432→Molar heat capacity :
+   433→                q   dq
+   434→        C=             = J mole–1 K–1
+   435→               nT ndT
+   436→                R                R
+   437→        CP =  – 1         CV =  – 1
+   438→Specific heat capacity (s) :
+   439→                q   dq
+   440→        S=             = J gm–1 K–1
+   441→               m T mdT
+   442→WORK DONE (w) :
+   443→Isothermal Reversible expansion/compression of an ideal gas :
+   444→       W = – nRT ln (Vf/Vi)
+   445→Reversible and irreversible isochoric processes.
+   446→       Since dV = 0
+   447→       So dW = – Pext . dV = 0.
+   448→Reversible isobaric process :
+   449→           W = P (Vf – Vi)
+   450→Adiabatic reversible expansion :
+   451→         T2 V2  1       = T1V1 1
+   452→Reversible Work :
+   453→             P2 V2  P1V1   nR (T2  T1 )
+   454→        W=                =
+   455→                  1            1
+   456→Irreversible Work :
+   457→               P2 V2  P1V1   nR (T2  T1 )
+   458→        W=                  =               = nCv (T2 – T1) = – Pext (V2 – V1)
+   459→                    1            1
+   460→                     P1V1 P2 V2
+   461→        and use          
+   462→                      T1   T2
+   463→        Free expansion–Always going to be irrerversible and since Pext = 0
+   464→        so dW = – Pext . dV = 0
+   465→        If no. heat is supplied q = 0
+   466→        then E = 0       so      T = 0.
+   467→
+   468→                                                                             Page # 9
+   469→Application of Ist Law :
+   470→           U = Q + W                            W = –P V
+   471→        U = Q –PV
+   472→Constant volume process
+   473→      Heat given at constant volume = change in internal energy
+   474→       du = (dq)v
+   475→      du = nCvdT
+   476→             1 du  f
+   477→         Cv = .   = R
+   478→             n dT  2
+   479→Constant pressure process :
+   480→      H  Enthalpy (state function and extensive property)
+   481→      H = U + PV
+   482→          Cp – Cv = R (only for ideal gas)
+   483→Second Law Of Thermodynamics :
+   484→      S universe = S system + S surrounding > 0           for a spontaneous process.
+   485→Entropy (S) :
+   486→                      B
+   487→                          dqrev
+   488→         Ssystem =    T
+   489→                      A
+   490→
+   491→Entropy calculation for an ideal gas undergoing a process :
+   492→                                   irr
+   493→         State A                                 State B
+   494→                                  Sirr
+   495→
+   496→         P1, V1, T1                                 P2, V2, T2
+   497→                           T2        V2
+   498→         Ssystem = ncv ln T + nR ln V                        (only for an ideal gas)
+   499→                                  1             1
+   500→
+   501→Third Law Of Thermodynamics :
+   502→       The entropy of perfect crystals of all pure elements & compounds is zero
+   503→       at the absolute zero of temperature.
+   504→Gibb’s free energy G) : (State function and an extensive property)
+   505→                                          Gsystem = H system – TS system
+   506→Criteria of spontaneity :
+   507→        (i) If G system is (–ve) < 0                        process is spontaneous
+   508→        (ii) If G system is > 0                             process is non spontaneous
+   509→        (iii) If G system = 0                               system is at equilibrium.
+   510→
+   511→                                                                                    Page # 10
+   512→Physical interpretation of G :
+   513→      The maximum amount of non-expansional (compression) work which
+   514→        can be performed.
+   515→        G = dwnon-exp = dH – TdS.
+   516→Standard Free Energy Change (Gº) :
+   517→1.     Gº = –2.303 RT log10 K
+   518→2.     At equilibrium G = 0.
+   519→3.     The decrease in free energy (–G) is given as :
+   520→                                             V2
+   521→        –G = W net = 2.303 nRT log10
+   522→                                             V1
+   523→
+   524→4.       G ºf for elemental state = 0
+   525→                  º
+   526→5.       G ºf = Gproducts    º
+   527→                           – GRe ac tan ts
+   528→
+   529→Thermochemistry :
+   530→                                                          0        0
+   531→        Change in standard enthalpy               H° = Hm , 2 – Hm ,1
+   532→                                         = heat added at constant pressure.
+   533→                                         = CPT.
+   534→        If   Hproducts > Hreactants
+   535→       Reaction should be endothermic as we have to give extra heat to reactants
+   536→        to get these converted into products
+   537→        and if Hproducts < Hreactants
+   538→       Reaction will be exothermic as extra heat content of reactants will be
+   539→        released during the reaction.
+   540→        Enthalpy change of a reaction :
+   541→        Hreaction = Hproducts – Hreactants
+   542→        H°reactions = H°products – H°reactants
+   543→                      = positive – endothermic
+   544→                      = negative – exothermic
+   545→Temperature Dependence Of H : (Kirchoff's equation) :
+   546→      For a constant pressure reaction
+   547→      H2° = H1° + CP (T2 – T1)
+   548→      where CP = CP (products)  CP (reactants).
+   549→      For a constant volume reaction
+   550→
+   551→        E 02  E10  C V .dT
+   552→                         
+   553→                                                                         Page # 11
+   554→Enthalpy of Reaction from Enthalpies of Formation :
+   555→       The enthalpy of reaction can be calculated by
+   556→       Hr° =  B Hf°,products –  B Hf°,reactants
+   557→       B is the stoichiometric coefficient.
+   558→
+   559→Estimation of Enthalpy of a reaction from bond Enthalpies :
+   560→
+   561→             Enthalpy required to   Enthalpy released to 
+   562→                                                            
+   563→      H =  break reactants into    form products from the 
+   564→             gasesous atoms                  gasesous atoms 
+   565→                                                            
+   566→Resonance Energy :
+   567→      H°resonance = H°f, experimental – H°f, calclulated
+   568→                  = H°c, calclulated– H°c, experimental
+   569→
+   570→
+   571→                           CHEMICAL EQUILIBRIUM
+   572→At equilibrium :
+   573→(i)     Rate of forward reaction = rate of backward reaction
+   574→(ii)    Concentration (mole/litre) of reactant and product becomes constant.
+   575→(iii)   G = 0.
+   576→(iv)    Q = Keq.
+   577→Equilibrium constant (K) :
+   578→               rate constant of forward reaction   Kf
+   579→        K = rate constan t of backward reaction = K .
+   580→                                                   b
+   581→
+   582→Equilibrium constant in terms of concentration (KC) :
+   583→        Kf         [ C ] c [D ] d
+   584→        Kb = K   =
+   585→                   [ A ] a [B ] b
+   586→               C
+   587→
+   588→
+   589→
+   590→Equilibrium constant in terms of partial pressure (KP ) :
+   591→               [PC ] c [PD ] d
+   592→        KP =
+   593→               [PA ]a [PB ]b
+   594→Equilibrium constant in terms of mole fraction (Kx) :
+   595→               x cC x Dd
+   596→        Kx =
+   597→               x aA x Bb
+   598→
+   599→Relation between Kp & KC :
+   600→       Kp = Kc.(RT)n.
+   601→
+   602→                                                                     Page # 12
+   603→Relation between Kp & KX :
+   604→       KP = Kx (P)n
+   605→                 K2             H   1    1
+   606→        *    log K       =                  ; H = Enthalpy of reaction
+   607→                     1       2.303 R  T1 T2 
+   608→Relation between equilibrium constant & standard free energy change :
+   609→       Gº = – 2.303 RT log K
+   610→Reaction Quotient (Q) :
+   611→                                           [C]c [D] d
+   612→        The values of expression Q =
+   613→                                           [ A ]a [B]b
+   614→Degree of Dissociation () :
+   615→         = no. of moles dissociated / initial no. of moles taken
+   616→          = fraction of moles dissociated out of 1 mole.
+   617→Note :% dissociation =  x 100
+   618→Observed molecular weight and Observed Vapour Density of the mixture :
+   619→Observed molecular weight of An(g)
+   620→            molecular weight of equilibrium mixture
+   621→        =
+   622→                       totalno.of moles
+   623→                Dd       M  Mo
+   624→                        T
+   625→              (n  1)  d (n  1)M0
+   626→External factor affecting equilibrium :
+   627→Le Chatelier's Principle:
+   628→       If a system at equilibrium is subjected to a disturbance or stress that
+   629→       changes any of the factors that determine the state of equilibrium, the
+   630→       system will react in such a way as to minimize the effect of the
+   631→       disturbance.
+   632→Effect of concentration :
+   633→*       If the concentration of reactant is increased at equilibrium then reaction
+   634→        shift in the forward direction .
+   635→*       If the concentration of product is increased then equilibrium shifts in the
+   636→        backward direction
+   637→Effect of volume :
+   638→*       If volume is increased pressure decreases hence reaction will shift in the
+   639→        direction in which pressure increases that is in the direction in which
+   640→        number of moles of gases increases and vice versa.
+   641→*       If volume is increased then, for
+   642→             n > 0       reaction will shift in the forward direction
+   643→             n < 0       reaction will shift in the backward direction
+   644→             n = 0       reaction will not shift.
+   645→                                                                        Page # 13
+   646→Effect of pressure :
+   647→        If pressure is increased at equilibrium then reaction will try to decrease
+   648→        the pressure, hence it will shift in the direction in which less no. of moles
+   649→        of gases are formed.
+   650→Effect of inert gas addition :
+   651→(i)     Constant pressure :
+   652→        If inert gas is added then to maintain the pressure constant, volume
+   653→        is increased. Hence equilibrium will shift in the direction in which larger
+   654→        no. of moles of gas is formed
+   655→             n > 0      reaction will shift in the forward direction
+   656→             n < 0      reaction will shift in the backward direction
+   657→             n = 0      reaction will not shift.
+   658→(ii)    Constant volume :
+   659→        Inert gas addition has no effect at constant volume.
+   660→Effect of Temperature :
+   661→        Equilibrium constant is only dependent upon the temperature.
+   662→                            1                                                      H
+   663→        If plot of nk vs     is plotted then it is a straight line with slope = –     ,
+   664→                            T                                                       R
+   665→                          S
+   666→        and intercept =
+   667→                           R
+   668→*       For endothermic (H > 0) reaction value of the equilibrium constant
+   669→        increases with the rise in temperature
+   670→*       For exothermic (H < 0) reaction, value of the equilibrium constant
+   671→        decreases with increase in temperature
+   672→*       For H > 0, reaction shiffts in the forward direction with increase in
+   673→        temperatutre
+   674→*       For H < 0, reaction shifts in the backward direction with increases in
+   675→        temperature.
+   676→*       If the concentration of reactant is increased at equilibrium then reaction
+   677→        shift in the forward direction .
+   678→*       If the concentration of product is increased then equilibrium shifts in the
+   679→        backward direction
+   680→Vapour Pressure of Liquid :
+   681→                                     Partial pressure of H2O vapours
+   682→        Relative Humidity =
+   683→                                   Vapour pressure of H2O at that temp.
+   684→Thermodynamics of Equilibrium :
+   685→        G = G0 + 2.303 RT log10Q
+   686→                                           K1      H0     1   1
+   687→        Vant Hoff equation-          log  K  =              
+   688→                                           2     2.303R     T2 T1 
+   689→
+   690→                                                                             Page # 14
+   691→                               IONIC EQUILIBRIUM
+   692→OSTWALD DILUTION LAW :
+   693→    Dissociation constant of weak acid (Ka),
+   694→               [H  ][ A – ]        [C ][C]       C 2
+   695→       Ka =                                    
+   696→                 [HA ]               C(1–  )       1– 
+   697→
+   698→                                                                Ka
+   699→       If  << 1 , then 1 –   1 or Ka = c2 or =                Ka  V
+   700→                                                                C
+   701→                                                Kb
+   702→      Similarly for a weak base ,               . Higher the value of Ka / Kb , strong
+   703→                                                C
+   704→       is the acid / base.
+   705→Acidity and pH scale :
+   706→      pH = – log aH (where aH is the activity of H+ ions = molar concentration
+   707→       for dilute solution).
+   708→       [Note : pH can also be negative or > 14]
+   709→       pH = – log [H+] ;     [H+] = 10–pH
+   710→       pOH = – log [OH ] ;
+   711→                         –
+   712→                             [OH–] = 10–pOH
+   713→       pKa = – log Ka ;      Ka = 10–pKa
+   714→       pKb = – log Kb ;      Kb = 10–pKb
+   715→PROPERTIES OF WATER :
+   716→1.   In pure water [H+] = [OH–]                  so it is Neutral.
+   717→2.     Molar concentration / Molarity of water = 55.56 M.
+   718→3.     Ionic product of water (KW) :
+   719→       Kw = [H+][OH–] = 10–14 at 25° (experimentally)
+   720→       pH = 7 = pOH                     neutral
+   721→       pH < 7 or pOH > 7                acidic
+   722→       pH > 7 or pOH < 7                Basic
+   723→4.     Degree of dissociation of water :
+   724→                 no. of moles dissociated           10 7
+   725→                                               =         18 x10 10 or 1.8 x 10  7 %
+   726→              Total No. of moles initially taken    55 .55
+   727→5.     Absolute dissociation constant of water :
+   728→                 [H ][OH ]    10 7  10 7
+   729→       Ka = Kb =             =                 1.8  10 16
+   730→                   [H2O]           55.55
+   731→           pKa = pKb = – log (1.8 × 10-16) = 16 – log 1.8 = 15.74
+   732→                                                                                   Page # 15
+   733→        Ka × Kb = [H+] [OH–] = Kw
+   734→         Note: for a conjugate acid- base pairs
+   735→          pKa + pKb = pKw = 14          at 25ºC.
+   736→          pKa of H3O+ ions = –1.74
+   737→          pKb of OH– ions = –1.74.
+   738→   pH Calculations of Different Types of Solutions:
+   739→    (a) Strong acid solution :
+   740→        (i) If concentration is greater than 10–6 M
+   741→             In this case H+ ions coming from water can be neglected,
+   742→        (ii) If concentration is less than 10–6 M
+   743→             In this case H+ ions coming from water cannot be neglected
+   744→    (b) Strong base solution :
+   745→         Using similar method as in part (a) calculate first [OH–] and then use
+   746→      +
+   747→    [H ] × [OH–] = 10–14
+   748→    (c) pH of mixture of two strong acids :
+   749→         Number of H+ ions from -solution = N1V1
+   750→         Number of H+ ions from -solution = N2 V2
+   751→                             N1V1  N2 V2
+   752→                [H+] = N =     V1  V2
+   753→
+   754→    (d) pH of mixture of two strong bases :
+   755→                             N1V1  N2 V2
+   756→               [OH–] = N =     V1  V2
+   757→
+   758→    (e) pH of mixture of a strong acid and a strong base :
+   759→        If N1V1 > N2V2, then solution will be acidic in nature and
+   760→                     N1V1  N2 V2
+   761→        [H+] = N =     V1  V2
+   762→        If N2V2 > N1V1, then solution will be basic in nature and
+   763→                      N2 V2  N1V1
+   764→        [OH–] = N =     V1  V2
+   765→
+   766→    (f) pH of a weak acid(monoprotic) solution :
+   767→               [H  ] [OH  ]   C 2
+   768→        Ka =                  =
+   769→                   [HA ]        1 
+   770→        if <<1 1 –  1               Ka  C2
+   771→
+   772→                                                                     Page # 16
+   773→                   Ka
+   774→        =          ( is valid if  < 0.1 or 10%)
+   775→                   C
+   776→         On increasing the dilution
+   777→        C             and [H+]  pH 
+   778→       RELATIVE STRENGTH OF TWO ACIDS :
+   779→
+   780→        [H  ] furnished by  acid           c 11    k a1 c 1
+   781→                                                   
+   782→            
+   783→        [H ] furnished by  acid            c 2 2   ka c2
+   784→                                                           2
+   785→
+   786→
+   787→      SALT HYDROLYSIS :
+   788→       Salt of                      Type of
+   789→                                    hydrolysis        kh         h                 pH
+   790→
+   791→                                                      kw         kw            1      1
+   792→(a) weak acid & strong base           anionic                            7+      pk a+ log c
+   793→                                                      ka         kac           2      2
+   794→
+   795→                                                      kw         kw            1     1
+   796→(b) strong acid & weak base           cationic                            7–     pk – log c
+   797→                                                      kb         kbc           2 b 2
+   798→
+   799→                                                      kw          kw            1     1
+   800→(c) weak acid & weak base             both                                 7+     pk – p kb
+
+[showing lines 1-800 of 5824; use offset=801 with limit to continue reading]

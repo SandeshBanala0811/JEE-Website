@@ -1,0 +1,851 @@
+
+                    2Se2Cl2  SeCl4 + 3Se.
+
+
+                                                                                   Page # 88
+OXYGEN (O2) AND ITS COMPOUNDS :
+
+
+
+
+                                  Page # 89
+Oxo-acids of Sulphur
+1.   Suplhurous   acid series
+
+
+     (a) H2SO3    S (IV)        sulphurous acid
+
+
+2.   Sulphuric    acid series
+
+
+
+     (a) H2SO4    S (VI)        sulphuric acid
+
+
+3.   Peroxo       acid series
+
+     (a) H2SO5    S (VI)        peroxomonosulphuric acid
+                                Caro, acid)
+
+
+
+
+                                                           Page # 90
+(E) GROUP 17 ELEMENTS : THE HALOGEN FAMILY
+      Fluorine, chlorine, bromine, iodine and astatine are members of Group 17.
+
+      Electronic Configuration : ns2 np5
+
+      Atomic and Ionic Radii
+      The halogens have the smallest atomic radii in their respective periods
+      due to maximum effective nuclear charge .
+      Physical Properties
+      Fluorine and chlorine are gases, bromine is a liquid whereas iodine is a
+      solid. Their melting and boiling points steadily increase with atomic number.
+      The X-X bond disassociation enthalpies from chlorine onwards show the
+      expected trend : Cl – Cl > Br – Br > F – F > I – I.
+      Chemical Properties
+      Oxidation states and trends in chemical reactivity
+      All the halogens exhibit –1 oxidation state. However, chlorine, bromine
+      and iodine exhibit + 1, + 3, + 5 and + 7 oxidation states also.
+      2F2(g) + 2H2O()  4H+ (aq) + 4F– (aq) + O2(g)
+      X2(g) + H2O ()  HX(aq) + HOX (aq)       ;        (where X = Cl or Br)
+                   +
+      4I (aq) + 4H (aq) + O2(g)  2 I2 (s) + 2H2O ()
+        –
+
+
+
+
+                                                                        Page # 91
+Page # 92
+(F) GROUP 18 ELEMENTS : (THE ZERO GROUP FAMILY)
+       Helium, neon, argon, krypton , xenon and radon .
+      Most abundant element in air is Ar. Order of abundance in the air is Ar >
+       Ne > Kr > He > Xe.
+       Electronic Configuration : ns2np6
+
+       Atomic Radii
+       Atomic radii increase down the group with increase in atomic number.
+       Physical properties
+       All the noble gases are mono-atomic. They are colourless, and tasteless.
+       They are sparingly soluble in water. They have very low melting and boiling
+       points because the only type of interatomic interaction in these elements
+       is weak dispersion forces,.
+
+
+                                                                        Page # 93
+       Chemical Properties :
+       In general, noble gases are least reactive. Their inertness to chemical
+       reactivity is attributed to the following reasons:
+(i)    The noble gases except helium (1s2) have completely filled ns2 np6 electronic
+       configuration in their valence shell.
+(ii)   They have high ionisation enthalpy and more positive electron gain enthalpy.
+       The reactivity of noble gases has been investigated occasionally ever
+       since their discovery, but all attempt to force them to react to form the
+       compounds were unsuccessful for quite a few years. In March 1962, Neil
+       Bartlett, then at the University of British Columbia, observed the reaction
+       of a noble gas. First , he prepared a red compound which is formulated as
+       O2+ PtF6–. He , then realised that the first ionisation enthalpy of molecular
+       oxygen (1175 kJ mol –1) was almost identical with that xenon (1170 kJ mol
+       –1
+          ). He made efforts to prepare same type of compound with Xe+ PtF6 – by
+       mixing Pt F6 and Xenon. After this discovery, a number of xenon
+       compounds mainly with most electronegative elements like fluorine and
+       oxygen, have been synthesised.
+      If Helium is compressed and liquified it forms He() liquid at 4.2 K. This
+       liquid is a normal liquid like any other liquid. But if it is further cooled then
+       He() is obtained at 2.2 K, which is known as super fluid, because it is a
+       liquid with properties of gases. It climbs through the walls of the container
+       & comes out. It has very high thermal conductivity & very low viscosity.
+       Clatherate compounds :
+       During the formation of ice Xe atoms will be trapped in the cavities (or
+       cages) formed by the water molecules in the crystal structure of ice.
+       Compounds thus obtained are called clatherate compounds.
+       Clathrate provides a convenient means of storing radioactive isotopes of
+       Kr and Xe produced in nuclear reactors.
+
+
+
+
+                                                                             Page # 94
+    d-BLOCK ELEMENTS & THEIR COMPOUNDS
+        The general electronic configuration of d-block elements is (n–1)d1–10ns0–2,
+        where n is the outer most shell.
+        GENERAL TRENDS IN THE CHEMISTRY OF TRANSITION
+        ELEMENTS.
+Metallic character :
+        Nearly all the transition elements display typical metallic properties such
+        as high tensile strength, ductility, malleability, high thermal and electrical
+        conductivity and metallic lustre. With the exceptions of Zn,Cd, Hg and
+        Mn, they have one or more typical metallic structures at normal
+        temperatures.
+        The transition elements (with the exception of Zn, Cd and Hg) are very
+        much hard and have low volatility.
+
+
+
+                                                                           Page # 95
+Melting and boiling points :
+       The melting and boiling points of the transition series elements are gernerally
+       very high.
+
+Density :
+       The atomic volumes of the transition elements are low compared with the
+       elements of group 1 and 2. This is because the increased nuclear charge
+       is poorly screened the transition metals are high.
+
+Oxidation states :
+       Most of transition elements show variable oxidation states. Participation
+       of inner (n – 1) d-electrons in addition to outer ns-electrons because, the
+       energies of the ns and (n – 1) d-subshells are nearly same.
+
+       Different oxidation states of first transition series.
+                           Outer
+      Element            electronic               Oxidation states
+                        configuration
+            Sc             3d14s2                 +3
+            Ti             3d24s2                 +2, +3, +4
+                              3    2
+            V              3d 4s                  +2, +3, +4, +5
+                              5    1
+            Cr             3d 4s                  +2, +3, (+4), (+5), +6
+            Mn             3d54s2                 +2, +3, +4, (+5), +6, +7
+                              6    2
+            Fe             3d 4s                  +2, +3, (+4), (+5), (+6)
+                              7    2
+            Co             3d 4s                  +2, +3, (+4)
+            Ni             3d84s2                 +2, +3, +4
+                              10   1
+            Cu             3d 4s                  +1, +2
+                              10   2
+            Zn             3d 4s                  +2
+
+
+
+
+                                                                           Page # 96
+Characteristics of Oxides and Some lons of V and Cr
+
+
+
+
+Standard electrode potentials :
+       The value of ionisation enthalpies gives information regarding the
+       thermodynamic stability of the transition metal compounds in different
+       oxidation states. Smaller the ionisation enthalpy of the metal, the stable
+       is its compound.
+Electrode potentials :
+       In addition to ionisation enthalpy, the other factors such as enthalpy of
+       sublimation, hydration enthalpy, ionisation enthalpy etc. determine the
+       stability of a particular oxidation state in solution.
+       The overall energy change is
+       H = subH + IE + hydH
+       The smaller the values of total energy change for a particular oxidation
+       state in aqueous solution, greater will be the stability of that oxidation
+       state. The electrode potentials are a measure of total energy change.
+       Qualitative, the stability of the transition metal ions in different oxidation
+       states can be determined on the basis of electrode potential data. The
+       lower the electrode potential i.e., more negative the standard reduction
+       potential of the electrode, the more stable is the oxidation state of the
+       transition metal in the aqueous solution.
+                                                                            Page # 97
+        Thermochemical data (kJ mol–1) for the first row Transition Elements
+        and the Standard Electrode potentials for the Reduction of MII to M
+
+         Element (M)        aHq (M)  f H1    1H2    hydH (M2+)     E /V
+              Ti              469        661      1310     -1866          -1.63
+              V               515        648      1370     -1895          -1.18
+              Cr              398        653      1590     -1925          -0.90
+              Mn              279        716      1510     -1862          -1.18
+              Fe              418        762      1560     -1998          -0.44
+              Co              427        757      1640     -2079          -0.28
+              Ni              431        736      1750     -2121          -0.25
+              Cu              339        745      1960     -2121          0.34
+              Zn              130        908      1730     -2059          -0.76
+
+Formation of Coloured Ions :
+       Most of the compounds of transition metals are coloured in the solid form
+       or solution form. The colour of the compounds of transition metals may be
+       attributed to the presence of incomplete (n – 1) d-subshell.
+
+
+
+
+        The excess of other colours constituting white light are transmitted and the
+        compound appears coloured. The observed colour of a substance is always
+        complementary colour of the colour which is absorbed by the substance.
+                                                                          Page # 98
+        Magnetic Properties :
+(i)     Paramagnetic substances : The substances which are attracted by
+        magnetic field are called paramagnetic substances.
+(ii)    Diamagnetic substances : The substances which are repelled by
+        magnetic field are called diamagnetic substances. The ‘spin only’ magnetic
+        moment can be calculated from the relation :
+
+                 =    n (n  2) B.M.
+        where n is the number of unpaired electrons and  is magnetic moment in
+        Bohr magneton (BM) units.
+        The paramagnetism first increases in any transition series and than
+        decreases. The maximum paramagnetism is observed around the middle
+        of the series (as contains maximum number of unpaired electrons).
+        Formation of Interstitial Compounds :
+        Transition metals form intersitial compounds with elements such as
+        hydrogen, boron, carbon and nitrogen.
+        Catalytic properties :
+        Many transition metals and their compounds act as good catalysts for
+        various reactions. Of these, the use of Fe, Co, Ni, V, Cr, Mn, Pt, etc. are
+        very common.
+(i)     The catalytic property of transition metals is due to their tendency to form
+        reaction intermediates with suitable reactants. These intermediates give
+        reaction paths of lower activation energy and, therefore, increase the rate
+        of the reaction.
+(ii)    In some cases, the transition metal catalysts provide a suitable large
+        surface area for the adsorption of the reactant. This increases the
+        concentration of the reactants at the catalyst surface and also weakens
+        the bonds in the reactant molecules. Consequently, the activation energy
+        gets lowered.
+(iii)   In some cases, the transition metal ions can change their oxidation states
+        and become more effective as catalysts.
+Alloy Formation :
+        Alloys are hard, have high melting points and are more resistant to corrosion
+        than parent metals.
+
+                                                                           Page # 99
+d-BLOCK METAL COMPOUNDS :
+1.   Potassium permanganate (KMnO4) :
+
+
+
+
+2.   Potassium dichromate (K2CrO7) :
+
+
+
+
+                                        Page # 100
+                        QUALITATIVE ANALYSIS
+Charcoal Cavity Test :
+                              Observation                                     Inference
+         Incrustation or Residue                Metallic bead
+     Yellow when hot, white when cold               None                            Zn2+
+                                               Grey bead which
+     Brown when hot, yellow when cold                                               Pb2+
+                                               marks the paper
+          No characteristic residue           Red beads or scales               Cu2+
+    White residue which glows on heating            None                  Ba ,Ca2+, Mg2+
+                                                                               2+
+
+                                                                      Nothing definite–generally
+                   Black                             None
+                                                                            coloured salt
+
+Cobalt Nitrate Test :
+
+                           S.No.             Metal          Colour of the mass
+                            1                Zinc                   Green
+                            2              Aluminium                Blue
+                            3             Magnesium                 Pink
+                            4                 Tin              Bluish-green
+
+Flame test :
+
+                      Colour of Flame                               Inference
+                Crimson Red / Carmine Red                            Lithium
+                        Golden yellow                                Sodium
+                           Violet/Lilac                             Potassium
+                            Brick red                                Calcium
+                            Crimson                                 Strontium
+                Apple Green/Yellowish Green                          Barium
+           Green with a Blue centre/Greenish Blue                    Copper
+
+                                                                                       Page # 101
+Borax Bead test :
+                         Colour in oxidising flame               Colour in reducing flame
+      Metal
+                    When Hot             When Cold            When Hot           When Cold
+     Copper             Green                 Blue             Colourless         Brown red
+       Iron          Brown yellow       Pale yellow/Yellow    Bottle green       Bottle green
+    Chromium          Yellow                 Green               Green              Green
+      Cobalt             Blue                 Blue                Blue               Blue
+    Manganese       Violet/Amethyst       Red/Amethyst       Grey/Colourless   Grey/Colourless
+      Nickel            Violet        Brown/Reddish brown         Grey              Grey
+
+Analysis of ANIONS (Acidic Radicals) :
+(a) DILUTE SULPHURIC ACID/DILUTE HYDROCHLORIC ACID GROUP:
+1. CARBONATE ION (CO32–) :
+        Dilute H2SO4 test : A colourless odourless gas is evolved with brisk
+         effervescence.
+         CaCO3 + H2SO4  CaSO4 + H2O + CO2 
+     Lime water/Baryta water (Ba(OH)2) test :
+      CO2 + Ca(OH)2  CaCO3milky+ H2O
+                                               
+ CaCO3 + CO2 + H2O  Ca(HCO3)2 (soluble)    CaCO3+ H2O + CO2
+2. SULPHITE ION (SO32–) :
+      Dilute H2SO4 test :
+       CaSO3 + H2SO4  CaSO4 + H2O + SO2 ;
+       SO2 has suffocating odour of burning sulphur.
+      Acidified potassium dichromate test : The filter paper dipped in acidified
+       K2Cr2O7 turns green.
+       Cr2O72– + 2H+ + 3SO2  2Cr3+ (green) + 3SO42– + H2O.
+      Barium chloride/Strontium chloride solution :
+       SO32– + Ba2+/Sr2+  BaSO3/SrSO3  (white).
+      White precipitate dissolves in dilute HCl.
+       BaSO3  + 2H+  Ba2+ + SO2  + H2O.
+3. SULPHIDE ION (S2–) :
+ Dilute H2SO4 test : Pungent smelling gas like that of rotten egg is obtained.
+                 S2– + 2H+  H2S 
+       Lead acetate test :
+        (CH3COO)2Pb + H2S  PbS  (black) + 2CH3COOH.
+       Sodium nitroprusside test : Purple coloration is obtained.
+        S2– + [Fe(CN)5 (NO)]2–  [Fe(CN)5NOS]4– (violet).
+       Cadmium carbonate suspension/ Cadmium acetate solution:
+        Na2S + CdCO3  CdS (Yellow) + Na2CO3
+
+                                                                                   Page # 102
+4. NITRITE ION (NO2¯ ) :
+       Dilute H2SO4 test :
+        NO2– + H+  HNO2 ; (2HNO2  H2O + N2O3);
+        3HNO2  HNO3 + 2NO + H2O; 2NO + O2  2NO2 
+       Starch iodide test :
+        2NO2– + 3I– + 4CH3COOH  I3– + 2NO + 4CH3COO– + 2H2O
+        Starch + I3–  Blue (starch iodine adsorption complex)
+5. ACETATE ION (CH3COO¯)
+       Dilute H2SO4 test :
+        (CH3COO)2Ca + H2SO4  2CH3COOH (vinegar like smell) + CaSO4
+       Neutral ferric chloride test :
+        6CH3COO– + 3Fe3+ + 2H2O  [Fe3(OH)2(CH3COO)6]+ (deep red/ blood
+        red colouration) + 2H+
+                                       Boil
+        [Fe3(OH)2(CH3COO)6]+ + 4H2O    3Fe(OH)2CH3COO
+                                            (brownish red) + 3CH3COOH + H+
+(b) CONC . H2SO4 GROUP :
+1. CHLORIDE ION (Cl¯) :
+       Concentrated H2SO4 test : Cl– + H2SO4  HCl (colourless pungent
+        smelling gas) + HSO4–
+       NH4OH + HCl  NH4Cl  (white fumes) + H2O.
+       Silver nitrate test :      Cl– + Ag+  AgCl  (white)
+       White precipitate is soluble in aqueous ammonia and precipitate reappears
+        with HNO3.
+        AgCl + 2NH4OH  [Ag(NH3)2]Cl (Soluble) + 2H2O ;
+        [Ag(NH3)2]Cl + 2H+  AgCl  + 2NH4+.
+       Chromyl chloride test :
+        4Cl– + Cr2O72– + 6H+ (conc.)  2CrO2Cl2 (deep red vapours) + 3H2O
+        CrO2Cl2 + 4OH–  CrO42– + 2Cl– + 2H2O ;
+        CrO42– + Pb+2  PbCrO4 (yellow)
+2. BROMIDE ION (Br¯) :
+     Concentrated H2SO4 test :
+      2NaBr + H2SO4  Na2SO4 + 2HBr ;
+      2HBr + H2SO4  Br2 (reddish-brown) + 2H2O + SO2
+       Silver nitrate test :
+        NaBr + AgNO3  AgBr  (pale yellow) + NaNO3
+       Yellow precipitate is partially soluble in dilute aqueous ammonia but readily
+        dissolves in concentrated ammonia solution.
+        AgBr + 2NH4OH  [Ag(NH3)2] Br + H2O
+                                                                         Page # 103
+       Chlorine water test (organic layer test) :
+        2Br– + Cl2  2Cl– + Br2  .
+        Br2 + CHCl3 / CCl4  Br2 dissolve to give reddish brown colour in
+        organic layer.
+3. IODIDE ION ¯) :
+       Concentrated H2SO4 test : 2Na + H2SO4  Na2SO4 + 2HI
+        2HI + H2SO4  I2  (pungent smelling dark violet) + 2H2O + SO2
+       Starch paper test : Iodides are readily oxidised in acid solution to free
+        iodine; the free iodine may than be identified by deep blue colouration
+        produced with starch solution.
+        3I– + 2NO2– + 4H+  I3– + 2NO  + 2H2O.
+       Silver nitrate test : Bright yellow precipitate is formed.
+        I– + Ag+  AgI 
+       Bright yellow precipitate is insoluble in dilute aqueous ammonia but is
+        partially soluble in concentrated ammonia solution.
+       Chlorine water test (organic layer test) :
+        2NaI + Cl2  2NaCl + I2
+        I2 + CHCl3  I2 dissolves to give violet colour in organic layer.
+4. NITRATE ION (NO3¯) :
+       Concentrated H2SO4 test : Pungent smelling reddish brown vapours are
+        evolved.
+        4NO3– + 2H2SO4  4NO2  + O2 + 2SO42– + 2H2O
+       Addition of bright copper turnings or paper pellets intensifies the evolution
+        of reddish brown gas.
+        2NO3– + 4H2SO4 + 3Cu  3Cu2+ + 2NO  + 4SO42– + 4H2O ;
+        2NO  + O2  2NO2 
+        4 C (paper pellet) + 4HNO3  2H2O + 4NO2 + 4CO2.
+       Brown ring test :
+        2NO3– + 4H2SO4 + 6Fe2+  6Fe3+ + 2NO  + 4SO42– + 4H2O.
+        Fe2+ + NO  + 5H2O  [Fe(H2O)5 NO+]2+ (brown ring).
+3.      Miscellaneous Group :
+        1. SULPHATE ION (SO42–) :
+         Barium chloride test :
+        Na2SO4 + BaCl2  BaSO4 white+ 2NaCl.
+       White precipitate is insoluble in warm dil. HNO3 as well as HCl but
+        moderately soluble in boiling concentrated hydrochloric acid.
+
+
+                                                                         Page # 104
+         Lead acetate test :
+        Na2SO4 + (CH3COO)2Pb  PbSO4 White + 2CH3COONa
+       White precipitate soluble in excess of hot ammonium acetate.
+        PbSO4 + 2CH3COONH4  (CH3COO)2Pb (soluble) + (NH4)2SO4
+        2. PHOSPHATE ION (PO43– ) :
+         Ammonium molybdate test :
+        Na2HPO4(aq) + 12(NH4)2MoO4 + 23HNO3  (NH4)3PMo12O40 (canary
+        yellow) + 2NaNO3 + 21NH4NO3 + 12H2O
+ANALYSIS OF CATIONS
+1. AMMONIUM ION (NH4+) :
+       2NH3 + Mn2+ + H2O2 + H2O  MnO(OH)2 (brown) + 2NH4+
+   Nessler's reagent (Alkaline solution of potassium tetraidomercurate(II) :
+       NH4+ + 2[HgI4]2– + 4OH –  HgO Hg (NH2)I (brown) + 7I– + 3H2O
+       3NH4+ + [Co(NO2)6]3–  (NH4)[Co(NO2)6] (yellow)
+       2NH4+ + [PtCl6]–  (NH4)2 [PtCl6]yellow
+       NH4+ + HC4H4O6–  NH4 HC4H4O6 
+
+Ist GROUP (Pb2+, Hg22+, Ag+) :
+
+
+
+
+                                                                 Page # 105
+IIA Group (Hg2+, Pb2+, Bi3+, Cu2+, Cd2+)
+
+
+
+
+IIB Group (As3+, Sb3+, Sn2+, Sn4+)
+
+
+
+
+                                           Page # 106
+IIIrd Group (Al+3, Cr+3, Fe+3)
+
+
+
+
+IVth GROUP (Zn2+, Mn2+, Ni2+, Co2+) :
+
+
+
+
+                                        Page # 107
+Vth Group (Ba2+, Sr2+, Ca2+) :
+        IV Group filtrate  Boil off H2S then add (NH4)2CO3 (aq), NH4OH
+        & NH4Cl (s)
+
+
+White precipitate                                                       Filtrate,
+(BaCO3, SrCO3 or CaCO3).                                       move for VI group.
+                  
+Dissolve in CH3COOH and divide into three parts
+and test in the sequence given below.
+
+
+
+I part + K2CrO4.               II Part + (NH4)2SO4.          III part + (NH4)2C2O4.
+                                                                         
+Yellow precipitate              White precipitate             White precipitate
+(BaCrO4 insoluble in CH3COOH).      (SrSO4).                      (CaC2 O4 ).
+
+Vth GROUP :
+
+
+
+MAGNESIUM ION (Mg2+) :
+
+        Mg2+ + NH3 + HPO42–  Mg(NH4)PO4 (white)
+
+        5 Mg2+ + 6 CO32– + 7 H2O  2 MgCO3. Mg(OH)2. 5 H2O  + 2HCO3–
+
+
+
+Titan Yelllow (a water soluble yellow dyestuff) :
+
+        It is adsorbed by Mg(OH)2 producing a deep red colour or precipitate.
+
+
+
+
+                                                                       Page # 108
+                        ORGANIC CHEMISTRY
+ Points to remember in Nomenclature
+     Examples of Compound containing different functional groups with
+     common / trival names.
+   No. of
+  carbon      Prefix    –CHO (Aldehyde) –COOH(–ic acid) –COCl.(–yl chloride)       –CONH2 (Amide)
+  atoms
+
+
+
+                            HCHO              HCOOH                HCOCl              HCONH2
+     1         Form
+                         Formaldehyde        Formic acid       Formyl chloride       Formamide
+
+
+
+
+                            CH3CHO           CH3COOH             CH3COCl             CH3CONH2
+     2         Acet
+                          Acetaldehyde       Acetic acid       Acetyl chloride       Acetamide
+
+
+
+
+                          CH3CH2CHO         CH3CH2COOH          CH3CH2COCI          CH3CH2CONH2
+     3        Propion
+                        Propion aldehyde    Propionic acid    Propionyl chloride     Propionamide
+
+
+
+
+                         CH3CH2CH2CHO CH3CH2CH2COOH           CH3CH2CH2COCI        CH3CH2CH2CONH2
+     4         Butyr
+                         n–Butyraldehyde n–Butyric acid       n–Butyryl chloride     n–Butyramide
+
+
+
+
+                        CH3CH2CH2CH2C CH3CH2CH2CH2C                        CH3CH2CH2CH2CO
+                                                       CH3CH2CH2CH2COCI
+     5         Valer          HO           OOH                                   NH2
+                                                        n–Valeryl chloride
+                        n–Valeraldehyde n–Valeric acid                       n–Valeramide
+
+
+
+
+3C+1 Double              CH2=CH–CHO        CH2 = CH–COOH      CH2 = CH–COCI        CH2=CH–CONH2
+               Acryl
+   bond                  Acrylaldehyde       Acrylic acid      Acryl chloride        Acrylamide
+
+
+
+  4C + 1
+Double bond                                  CH3CH2 =                                 CH3CH2 =
+                                                             CH3CH2 = CH–COCl
+  (at 2nd     Croton    CH3–CH=CH–CHO        CH–COOH                                 CH–CONH2
+                                                              Crotonyl chloride
+  Carbon.                Crotonaldehyde     Crotonic acid                            Crotonamide
+   atom)
+
+
+                                                                                       Page # 109
+                                                     –N — C(Oisonitrile)
+                                                        —
+                                               If Suffix isocyanide is used
+                                               than. Carbon atom of – NC
+                                                         not counted.
+No. of carbon                                      If suffix carbyl amine is            —COOR
+                Prefix       –CN(–O nitrile)
+   atoms                                       used. Carbon atom of – NC                 Ester
+                                                         not counted.
+                                                  If O-isonitrile is used 
+                                                   Carbon atom of – NC
+                                                            counted
+
+                               H–C N                 H–N — C                       HCOOCH3
+     1           Form                                       —
+                              Formonitrile           Formoisonitrile                 Methyl formate
+
+
+                                                                                     CH3COOCH3
+                               CH3C  N               CH3–N —— C
+     2           Acet                                                                Methyl acetate
+                              Acetonitrile           Acetoisonitrile
+
+
+
+                                                                
+                             CH3CH3 C  N           CH3CH2N — — C                   CH3CH2COOCH3
+     3          Propion
+                              Propionitrile         Propionisonitrile               Methyl propionate
+
+
+
+                           CH3CH2CH2 C  N         CH3CH2CH2N —  C                CH3CH2CH2COOCH3
+     4          Butyr                                          —
+                            n–Butyronitrile        n–Butyroisonitrile               Methyl n–butyrate
+
+                                                                               CH3 — CH — CH 2— COOCH3 
+                          CH3CH2CH2CH2 C  N     CH3CH2CH2CH2N —    C                |                
+     5           Valer                                             —                CH3               
+                             n–Valeronitrile       n–Valeroisonitrile               Methyl isovalerate
+
+
+3 C +1 Double              CH2 = CH – C  N          CH2 = CH–NC                    CH2=CHCOOCH3
+                 Acryl
+    bond                     Acrylonitrile           Acrylisonitrile                 Methyl acrylate
+
+
+4C + 1 Double
+                          CH3CH = CH – C  N        CH3–CH=CH–NC                   CH3CH=CHCOOCH3
+ bond (at 2nd   Croton
+                             Crotononitrile         Crotonoisonitrile               Methyl crotonate
+Carbon. atom)
+
+
+
+
+Secondary suffix of some common functional groups (IUPAC)
+      A secondary suffix is added to the primary suffix to indicate the nature of the
+     functional group present in the organic compounds. Secondary suffix of
+     important functional groups are given below in their decreasing order of
+     seniority.
+
+
+
+
+                                                                                              Page # 110
+         Class            Name                              Suffix                             Prefix
+
+1.      R–COOH            Alkanoic Acid              – oic acid (carboxylic acid)              carboxy
+
+2.      R–SO3H            Alkane sulhonic Acid       – sulphonic acid                          sulpho
+
+3.      R–C–O–C–R Alkanonic Anhydride – oic anhydride (carboxylic                              ------------
+          ||  ||                                        anhydride)
+          O   O
+4.      R–COOR    Alkyl alkanoate    – oate (carboxylate)                                      alkoxy carbonyl
+                                                                                               or alkanoyl oxy
+5.      R–C–X             Alkanoyl halide        –oyl halide (carbonyl halide)                 halo carbonyl
+            ||
+            O
+6.      R – C – NH2       Alkanamide             – amide (carboxamide)                         carbamoyl
+            ||
+            O
+7.      R–CN             Alkanenitrile          – nitrile (carbonitrile)                      cyano
+8.      R–C–H             Alkanal                – al (carbaldehyde)                           formyl / oxo
+            ||
+            O
+9.      R–C–R             Alkanone               – one                                         oxo
+            ||
+            O
+10.     R–OH              Alkanol                – ol                                          hydroxy
+11.     R–SH              Alkanethiol            – thiol                                       mercapto
+12.     R–NH2             Alkanamine             – amine                                       amino
+IUPAC system of nomenclature
+           The IUPAC name of any organic compound consists of maximum five parts in the following
+           sequence.
+         Secondary prefix + Primary prefix + Word root + Primary suffix + Secondary suffix
+
+        The following examples illustrate the use of word root, primary suffix and
+        secondary suffix in naming of organic compounds.
+
+
+      Organic compounds              Word root        Primary suffix        Secondary suffix    IUPAC name
+
+      CH 3CH 2 OH                    Eth                   an(e)                    ol         Ethanol
+
+      CH 3CH 2 CH 2NH 2              Prop                  an(e)                 amine         Propanamine
+
+      CH 3CH 2 CH 2COOH              But                   an(e)                 oic acid      Butanoic acid
+
+      CH 3CH 2 CN                    Prop                  an(e)                  nitrile      Propanenitrile
+
+      CH 2 = CHCHO                   Prop                  en(e)                    al         Propenal
+
+      HC  CCOOH                     Prop                  yn(e)                 oic acid      Propynoic acid
+
+
+
+
+                                                                                                     Page # 111
+        The following examples illustrate the use of word root , primary prefix and
+        secondary prefix in naming of organic compounds.
+
+                    Br
+                     |
+                   4
+                    CH
+               5                3
+Ex.(i)     H 2C              CH2    4-Bromo + cyclo + hex + an (e)                 +     1-ol
+                                                 Primary      Word       Primary
+           H2C6             2
+                             CH2    Secondary                            suffix         Secondary
+                                     prefix       prefix      root                        suffix
+                       1CH
+                       |
+                       OH
+
+                   SO3H
+(ii)       5       1            I               + cyclo +      +          +
+                       2
+                                                 Primary
+           4            3    CH3                  prefix
+
+
+
+
+(iii)
+
+
+
+
+           Position of double bond will be indicated as no. 1, Hence name will be 3–
+           Methyl–3–propylhex–1–ene
+
+  Common and IUPAC Names of Some Organic Compounds
+S.No.      Compound                       Common names                 IUPAC name
+1.         CH3CH=CH2                      Propylene                    Propene
+
+2.                                        Isobutylene                  2-Methylpropene
+
+3.         H3C–CCH                       Methyl acetylene             Propyne
+                 CH3
+                 |
+4.         CH3  CH  CH2  Cl            Isobutyl chloride          1-Chloro-2-methylpropane
+
+
+
+                                                                                       Page # 112
+5.    CH2  Br          Ethylene dibromide        1, 2-Dibromoethane
+      |
+      CH2  Br
+
+6.    CH2=CH–Cl         Vinyl chloride            Chloroethene
+
+7.    CH3  CH  CH3    Isopropyl alcohol         Propan-2-ol
+            |
+            OH
+
+8.    CH2=CH–CH2–OH     Allyl alcohol             Prop-2-en-1-ol
+
+9.    CH2  CH  CH2    Glycerol or Glycerine     Propane-1, 2, 3-triol
+      |     |    |
+      OH    OH OH
+
+10.   CH3–CHO           Acetaldehyde              Ethanal
+11.   CH3–CO–CH2CH3     Ethyl methyl ketone       Butanone
+12.   CH3–COOH          Acetic acid               Ethanoic acid
+
+13.   COOH              Oxalic acid               Ethanedioic acid
+      |
+      COOH
+
+             O
+             ||
+14.   H3 C  C  COOH   Pyruvic acid              2-Oxopropanoic acid
+
+15.   CH3–COCl          Acetyl chloride           Ethanoyl chloride
+16.   CH3–CONH2         Acetamide                 Ethanamide
+17.   CH3–NH2           Methylamine               Methanamine
+18.   CH3–CN            Methyl cyanide or         Ethanenitrile
+                        Acetonitril
+19.   CH3–N+C¯         Methyl isocyanide or      Methane isocyanide
+                        Methyl carbylamine
+
+
+
+20.                     Toluene             Methylbenzene or Toluene
+
+
+
+
+                                                                Page # 113
+ Points to remember in Structure Isomerism
+        Isomers                   Characteristics                     Conditions
+                           They have different size of         They have same nature of
+(1) Chain Isomers
+                            main chain or side chain                   locants
+                                                             They should have same size of
+                          They have different position of
+(2) Positional Isomers                                       main chain and side chain and
+                                    locants
+                                                                 same nature of locant
+                                                            Chain and positional isomerism is
+(3) Functional Isomers      Different nature of locant
+                                                                    not considered
+                          Different nature of alkyl group   They should have same nature of
+(4) Metamerism            along a polyvalent functional        functional groups chain &
+                                      group                   positional isomer is ignored
+
+                                                               The two functional isomers
+                         Different position of hydrogen
+(5) Tautomerism                                              remains in dynamic equilibrium
+                         atoms
+                                                                     to each other
+
+
+                 MISCELLANEOUS SOLVED PROBLEMS
+1.   Write the IUPAC name of following compounds.
+     (i) H3 C — CH2 — CH — COOH
+                         |
+                         OC 2H5
+     (ii) 3-Bromocyclohexane-1-sulphonic acid
+
+
+     (iii)
+
+     (iv) 3-Cyano-3-ethoxy-4-nitropentanoyl bromide
+
+
+Sol. (i) 2-Ethoxybutanoic acid                  (ii)
+
+
+
+     (iii) 1,1, 2-Trimethylcyclopentane         (iv)
+
+
+
+2.   Draw the structure of following IUPAC name.
+
+
+     (i)                              (ii) 3-Methoxycarbonylpropanoic acid
+
+                                                                                 Page # 114
+Sol. (i) 3-Ethylpenta-1,4-diyne   (ii)
+
+
+3.   Find total number of structure isomers of dimethyl cyclopropane and dimethyl
+     cyclobutane are respectively.
+     (A) 4, 6            (B) 3, 4         (C) 4, 5          (D) 2, 3
+Ans. (D)
+
+
+
+Sol.
+
+
+
+
+4.   How many structures of cycloalkanone are possible with molecular formula
+     C5H8O.

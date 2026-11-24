@@ -1,0 +1,602 @@
+  1801→               Acidic       Strongly acidic
+  1802→                                                            Electron Gain Enthalpy
+  1803→                                                                                                              Electron Gain Enthalpy
+  1804→
+  1805→
+  1806→
+  1807→
+  1808→                                                              Ionization Enthalpy
+  1809→                                                                                       Ionization Enthalpy
+  1810→         Electronegativity
+  1811→
+  1812→                             Atomic Radius
+  1813→
+  1814→
+  1815→
+  1816→
+  1817→                                                                           cter
+  1818→                                                                  lic chara
+  1819→                                                           nonmeta                 r
+  1820→                                                                          characte
+  1821→                                                                  metalic
+  1822→
+  1823→
+  1824→                                                                Atomic Radius
+  1825→
+  1826→                                                               Electronegativity
+  1827→
+  1828→                                                                                                             Page # 41
+  1829→                       CHEMICAL BONDING
+  1830→Chemical Bond :
+  1831→         In the process each atom attains a stable outer electronic configuration
+  1832→        of inert gases.
+  1833→        Ionic or Electrovalent Bond :
+  1834→        The formation of an ionic compound would primarily depends upon :
+  1835→        * The ease of formation of the positive and negative ions from the respective
+  1836→        neutral atoms.
+  1837→        * The arrangement of the positive and negative ions in the solid, that is the
+  1838→        lattice of the crystalline compound.
+  1839→        Conditions for the formation of ionic compounds :
+  1840→(i)     Electronegativity difference between two combining elements must be
+  1841→        larger.
+  1842→(ii)    Ionization enthalpy (M(g)  M+(g) + e–) of electropositive element must be
+  1843→        low.
+  1844→(iii)   Negative value of electron gain enthalpy (X (g) + e–  X –(g)) of
+  1845→        electronegative element should be high.
+  1846→(iv)    Lattice enthalpy (M+(g) + X– (g)  MX (s)) of an ionic solid must be high.
+  1847→Lattice Enthalpy :
+  1848→        The lattice enthalpy of an ionic solid is defined as the energy required to
+  1849→        completely separate one mole of a
+  1850→        solid ionic compound into gaseous constituent ions.
+  1851→
+  1852→Factors affecting lattice energy of an ionic compound :
+  1853→                             1
+  1854→(i)     Lattice energy           where (r+ + r– ) = Inter-ionic Distance.
+  1855→                         r  r
+  1856→(ii)    Lattice energy  Z+, Z–
+  1857→        Z+  charge on cation in terms electronic charge.
+  1858→        Z–  charge on anion in terms electronic charge.
+  1859→Determination of lattice energy :
+  1860→        Born-Haber Cycle :
+  1861→        It inter relates the various energy terms involved during formation of an
+  1862→        ionic compound.
+  1863→        It a thermochemical cycle based on the Hess’s law of constant heat
+  1864→        summation.
+  1865→
+  1866→
+  1867→
+  1868→                                                                          Page # 42
+  1869→Hydration :
+  1870→        All the simple salts dissolve in water, producing ions, and consequently
+  1871→        the solution conduct electricity. Since Li+ is very small, it is heavily
+  1872→        hydrated. This makes radius of hydrated Li+ ion large and hence it
+  1873→        moves only slowly. In contrast, Cs+ is the least hydrated because of its
+  1874→        bigger size and thus the radius of the Cs+ ion is smaller than the radius of
+  1875→        hydrated Li+, and hence hydrated Cs+ moves faster, and conducts
+  1876→        electricity more readily.
+  1877→
+  1878→Hydrolysis :
+  1879→        Hydrolysis means reaction with water molecules ultimately leading to
+  1880→        breaking of O-H bond into H+ and OH– ions.
+  1881→        Hydrolysis in covalent compounds takes place generally by two
+  1882→        mechanisms
+  1883→        (a) By Coordinate bond formation : Generally in halides of atoms having
+  1884→        vacant d-orbitals or of halides of atoms having vacant orbitals.
+  1885→        (b) By H-bond formation : For example in Nitrogen trihalides
+  1886→General properties of ionic compounds :
+  1887→(a)     Physical state : At room temperature ionic compounds exist either in
+  1888→        solid state or in solution phase but not in gaseous state.
+  1889→(b)     Simple ionic compounds do not show isomerism but isomorphism is their
+  1890→        important characteristic.
+  1891→                e.g. , FeSO4 .7H2O     |       MgSO4 . 7H2O
+  1892→(c)     Electrical conductivity :
+  1893→        All ionic solids are good conductors in molten state as well as in their
+  1894→        aqueous solutions because their ions are free to move.
+  1895→(d)     Solubility of ionic compounds :
+  1896→        Soluble in polar solvents like water which have high dielectric constant
+  1897→
+  1898→Covalent character in ionic compounds (Fajan’s rule) :
+  1899→        Fajan’s pointed out that greater is the polarization of anion in a molecule,
+  1900→        more is covalent character in it.
+  1901→
+  1902→
+  1903→
+  1904→
+  1905→      More distortion of anion, more will be polarisation then covalent
+  1906→                                character increases.
+  1907→
+  1908→                                                                          Page # 43
+  1909→        Fajan’s gives some rules which govern the covalent character in the ionic
+  1910→        compounds, which are as follows:
+  1911→        (i)   Size of cation :    Size of cation  1 / polarisation.
+  1912→        (ii) Size of anion :      Size of anion  polarisation
+  1913→        (iii) Charge on cation : Charge on cation  polarisation.
+  1914→        (iv) Charge on anion : Charge on anion  polarisation.
+  1915→        (v)   Pseudo inert gas configuration of cation :
+  1916→
+  1917→Covalent Bond :
+  1918→        It forms by sharing of valence electrons between atoms to form molecules
+  1919→        e.g., formation of Cl2 molecule :
+  1920→
+  1921→
+  1922→                  Cl   + Cl                Cl                      Cl
+  1923→
+  1924→                                                 –                  –
+  1925→                                            8e                     8e
+  1926→                                     or Cl – Cl
+  1927→                   Covalent bond between two Cl atoms
+  1928→        The important conditions being that :
+  1929→(i)     Each bond Is formed as a result of sharing of an electron pair between the
+  1930→        atoms.
+  1931→(ii)    Each combining atom contributes at least one electron to the shared pair.
+  1932→(iii)   The combining atoms attain the outer- shell noble gas configurations as a
+  1933→        result of the sharing of electrons.
+  1934→Coordinate Bond (Dative Bond):
+  1935→        The bond formed between two atom in which contribution of an electron
+  1936→        pair is made by one of them while the sharing is done by both.
+  1937→                                                                                               +
+  1938→                                                     H                            H
+  1939→                                                     •x                           |
+  1940→                                                          x             +
+  1941→        (i) NH4 (ammonium ion)           H •x       Nx             H           H–N–H
+  1942→                                                     •x                           |
+  1943→                                                     H                            H
+  1944→
+  1945→                                             Donor                                  Acceptor
+  1946→                                                                                O
+  1947→        (ii) O3 (ozone)                                       or
+  1948→                                                                            O        O
+  1949→        Other examples : H2 SO4 , HNO3 , H3O+ , N2O, [Cu(NH3)4]2+
+  1950→
+  1951→                                                                                          Page # 44
+  1952→Formal Charge :
+  1953→
+  1954→
+  1955→
+  1956→
+  1957→        Formal charges help in the selection of the lowest energy structure from a
+  1958→        number of possible Lewis structures for a given species.
+  1959→
+  1960→Limitations of the Octet Rule :
+  1961→1.      The incomplete octet of the central atom
+  1962→        LiCl, BeH2 and BCl3, AlCl3 and BF3.
+  1963→2.      Odd-electron molecules
+  1964→        nitric oxide, NO and nitrogen dioxide. NO2
+  1965→
+  1966→
+  1967→3.      The expanded octet
+  1968→
+  1969→
+  1970→
+  1971→
+  1972→            PF5                        SF6                          H2SO4
+  1973→        10 electrons around      12 electrons around       12 electrons around
+  1974→        the P atom               the S atom                the S atom
+  1975→
+  1976→4.      Other drawbacks of the octet theory
+  1977→(i)     some noble gases (for example xenon and krypton) also combine with
+  1978→        oxygen and fluorine to form a number of compounds like XeF2 , KrF2 ,
+  1979→        XeOF2 etc.,
+  1980→(ii)    This theory does not account for the shape of molecules.
+  1981→(iii)   It does not explain the relative stability of the molecules being totally
+  1982→        silent about the energy of a molecule.
+  1983→
+  1984→                                                                         Page # 45
+  1985→Valence bond theory (VBT) :
+  1986→        H2(g) + 435.8 kJ mol –  H(g) + H(g)
+  1987→
+  1988→
+  1989→
+  1990→
+  1991→Orbital Overlap Concept
+  1992→        according to orbital overlap concept, the formation of a covalent bond
+  1993→        between two atoms results by pairing of electrons present, in the valence
+  1994→        shell having opposite spins.
+  1995→Types of Overlapping and Nature of Covalent Bonds
+  1996→       The covalent bond may be classified into two types depending upon the
+  1997→       types of overlapping :
+  1998→       (i) sigma() bond, and (ii) pi () bond
+  1999→(i)     Sigma () bond : This type of covalent bond is formed by the end to end
+  2000→        (head-on) overlap of bonding orbitals along the internuclear axis.
+  2001→         s-s overlapping
+  2002→
+  2003→
+  2004→
+  2005→
+  2006→         s-p overlapping:
+  2007→
+  2008→
+  2009→
+  2010→
+  2011→         p-p overlapping : This type of overlap takes place between half filled
+  2012→        p-orbitals of the two approaching atoms.
+  2013→
+  2014→
+  2015→
+  2016→
+  2017→                                                                       Page # 46
+  2018→(ii)    pi() bond : In the formation of  bond the atomic orbitals overlap in such
+  2019→        a way that their axes remain parallel to each other and perpendicular to
+  2020→        the internuclear axis.
+  2021→
+  2022→
+  2023→
+  2024→
+  2025→Strength of Sigma and pi Bonds :
+  2026→       In case of sigma bond, the overlapping of orbitals takes place to a larger
+  2027→       extent. Hence, it is stronger as compared to the pi bond where the extent
+  2028→       of overlapping occurs to a smaller extent.
+  2029→Valence shell electron pair repulsion (VSEPR) theory :
+  2030→        The main postulates of VSEPR theory are as follows:
+  2031→(i)     The shape of a molecule depends upon the number of valence shell electron
+  2032→        pairs [bonded or nonbonded) around the central atom.
+  2033→(ii)    Pairs of electrons in the valence shell repel one another since their electron
+  2034→        clouds are negatively charged.
+  2035→(iii)   These pairs of electrons tend to occupy such positions in space that
+  2036→        minimise repulsion and thus maximise distance between them.
+  2037→(iv)    The valence shell is taken as a sphere with the electron pairs localising on
+  2038→        the spherical surface at maximum distance from one another.
+  2039→(v)     A multiple bond is treated as if it is a single electron pair and the two or
+  2040→        three electron pairs of a multiple bond are treated as a single super pair.
+  2041→(vi)    Where two or more resonance structures can represent a molecule, the
+  2042→        VSEPR model is applicable to any such structure.
+  2043→        The repulsive interaction of electron pairs decreases in the order :
+  2044→        lone pair (p) - lone pair (p) > lone pair (p) - bond pair (bp) > bond pair
+  2045→        (bp) -bond pair (bp)
+  2046→Hybridisation :
+  2047→        Salient features of hybridisation :
+  2048→1.      The number of hybrid orbitals is equal to the number of the atomic orbitals
+  2049→        that get hybridised.
+  2050→2.      The hybridised orbitals are always equivalent in energy and shape.
+  2051→3.      The hybrid orbitals are more effective in forming stable bonds than the
+  2052→        pure atomic orbitals.
+  2053→4.      These hybrid orbitals are directed in space in some preferred direction to
+  2054→        have minimum repulsion between electron pairs and thus a stable
+  2055→        arrangement is obtained. Therefore, the type of hybridisation indicates the
+  2056→        geometry of the molecules.
+  2057→                                                                           Page # 47
+  2058→        Important conditions for hybridisation :
+  2059→(i)     The orbitals present in the valence shell of the atom are hybridised.
+  2060→(ii)    The orbitals undergoing hybridisation should have almost equal energy.
+  2061→(iii)   Promotion of electron is not essential condition prior to hybridisation.
+  2062→(iv)    It is the orbital that undergo hybridization and not the electrons.
+  2063→Determination of hybridisation of an atom in a molecule or ion:
+  2064→Steric number rule (given by Gillespie) :
+  2065→        Steric No. of an atom = number of atom bonded with that atom + number
+  2066→        of lone pair(s) left on that atom.
+  2067→                                    Table-3
+  2068→        Steric            Types of                  Geometry
+  2069→        Number            Hybridisation
+  2070→        2                 sp                        Linear
+  2071→        3                 sp2                       Trigonal planar
+  2072→        4                 sp3                       Tetrahedral
+  2073→        5                 sp3 d                     Trigonal bipyramidal
+  2074→        6                 sp3 d2                    Octahedral
+  2075→        7                 sp3 d3                    Pentagonal bipyramidal
+  2076→Hybridization Involving d-orbital :
+  2077→        Type of ‘d’ orbital involved
+  2078→        sp3 d               dZ2
+  2079→        sp3 d2              dx2 – y2 & d 2
+  2080→                                           Z
+  2081→
+  2082→        sp3 d3             dx2 – y2 , d 2 & d
+  2083→                                       Z       xy
+  2084→
+  2085→        dsp 2              dx2  y 2
+  2086→
+  2087→Molecular Orbital Theory (MOT) :
+  2088→        developed by F. Hund and R.S. Mulliken in 1932.
+  2089→(i)     Molecular orbitals are formed by the combination of atomic orbitals of
+  2090→        comparable energies and proper symmetry.
+  2091→(ii)    An electron in an atomic orbital is influenced by one nucleus, while in a
+  2092→        molecular orbital it is influenced by two or more nuclei depending upon the
+  2093→        number of the atoms in the molecule. Thus an atomic orbital is
+  2094→        monocentric while a molecular orbital is polycentric.
+  2095→(iii)   The number of molecular orbitals formed is equal to the number of combining
+  2096→        atomic orbitals. When two atomic orbitals combine, two molecular orbitals
+  2097→        called bonding molecular orbital and anti-bonding molecular orbital
+  2098→        are formed.
+  2099→(iv)    The molecular orbitals like the atomic orbitals are filled in accordance with
+  2100→        the Aufbau principle obeying the Pauli Exclusion principle and the
+  2101→        Hund’s Rule of Maximum Multiplicity. But the filling order of these
+  2102→        molecular orbitals is always experimentally decided, there is no rule
+  2103→        like (n + l) rule in case of atomic orbitals.
+  2104→                                                                          Page # 48
+  2105→Conditions for the combination of atomic orbitals :
+  2106→1.     The combining atomic orbitals must have the same or nearly the same
+  2107→       energy.
+  2108→2.     The combining atomic orbitals must have the same symmetry about the
+  2109→       molecular axis.
+  2110→3.     The combining atomic orbitals must overlap to the maximum extent.
+  2111→Energy level diagram for molecular orbitals :
+  2112→       The increasing order of energies of various molecular orbitals for O2 and F2
+  2113→       is given below :
+  2114→       1s < * 1s < 2s < *2s < 2pz < (2px = 2py) < (*2px = *2py) < *2pz
+  2115→       The important characteristic feature of this order is that the energy of
+  2116→       2pz molecular orbital is higher than that of 2px and 2py molecular
+  2117→       orbitals.
+  2118→Bond Order
+  2119→        Bond order (b.o.) = ½ (Nb – Na)
+  2120→        A positive bond order (i.e., Nb > Na) means a stable molecule while a
+  2121→        negative (i.e., Nb < Na) or zero (i.e., Nb = Na) bond order means an unstable
+  2122→        molecule.
+  2123→Nature of the Bond :
+  2124→       Integral bond order values of 1, 2 or 3 correspond to single, double or triple
+  2125→       bonds respectively.
+  2126→Bond-Length :
+  2127→      The bond order between two atoms in a molecule may be taken as an
+  2128→      approximate measure of the bond length. The bond length decreases as
+  2129→      bond order increases.
+  2130→Magnetic Nature :
+  2131→      If all the molecular orbitals in a molecule are doubly occupied, the substance
+  2132→      is diamagnetic (repelled by magnetic field) e.g., N2 molecule.
+  2133→
+  2134→Dipole moment :
+  2135→        Dipole moment (µ) = Magnitude of charge (q) × distance of separation (d)
+  2136→        Dipole moment is usually expressed in Debye units (D). The conversion
+  2137→        factors are
+  2138→            1 D = 3.33564 × 10–30 Cm, where C is coulomb and m is meter.
+  2139→           1 Debye = 1 × 10–18 e.s.u. cm.
+  2140→        For example the dipole moment of HF may be represented as
+  2141→
+  2142→
+  2143→
+  2144→
+  2145→                                                                           Page # 49
+  2146→     The shift in electron density is represented by crossed arrow (              )
+  2147→     above the Lewis structure to indicate the direction of the shift.
+  2148→     a molecule will have a dipole moment if the summation of all of the individual
+  2149→     moment vector is non-zero.
+  2150→
+  2151→
+  2152→
+  2153→
+  2154→     R=    P 2  Q 2  2PQ cos  ,
+  2155→     where R is resultant dipole moment.
+  2156→Resonance :
+  2157→     Definition : Resonance may be defined as the phenomenon in which
+  2158→     two or more structures involving in identical position of atom, can be
+  2159→     written for a particular compound.
+  2160→     For example, the ozone, O3 molecule can be equally represented by the
+  2161→     structures I and II shown below :
+  2162→
+  2163→
+  2164→
+  2165→
+  2166→                                          Resonance in the O3 molecule
+  2167→     Resonance Hybrid : It is the actual structure of all different possible
+  2168→     structures that can be written for the molecule without violating the rules
+  2169→     of maximum covalance for the atoms.
+  2170→
+  2171→                                                 
+  2172→                                                     Resonance hybrid
+  2173→
+  2174→Hydrogen Bond :
+  2175→              – – – H+ – F – – – – H+ – F– – – – H+ – F–
+  2176→     Conditions required for H-bond :
+  2177→     (i) Molecule should have more electronegative atom (F, O, N) linked to
+  2178→     H-atom.
+  2179→     (ii) Size of electronegative atom should be smaller.
+  2180→     (iii) A lone pair should be present on electronegative atom.
+  2181→
+  2182→                                                                        Page # 50
+  2183→       Order of H-bond strength
+  2184→
+  2185→                                       >       O       H - - - - - - :O
+  2186→
+  2187→
+  2188→        >     N     H - - - - - - :N       >       N     H - - - - - - :O
+  2189→
+  2190→TYPES OF H-BONDS :
+  2191→(A)     Intramolecular H-Bonding :
+  2192→        it is formed when hydrogen atom is present in between the two highly
+  2193→        electronegative (F, O, N) atoms within the same molecule.
+  2194→
+  2195→
+  2196→
+  2197→
+  2198→      It has lower boiling point (i.e. more volatile) than its para-derivative
+  2199→Necessary conditions for the formation of intramolecular hydrogen-bonding:
+  2200→      (a) the ring formed as a result of hydrogen bonding should be planar.
+  2201→      (b) a 5- or 6- membered ring should be formed.
+  2202→      (c) interacting atoms should be placed in such a way that there is minimum
+  2203→      strain during the ring closure.
+  2204→
+  2205→(B)     Intermolecular H-Bonding :
+  2206→        it is formed between two different molecules of the same or different
+  2207→        compounds.
+  2208→        (a)       In water molecules
+  2209→
+  2210→
+  2211→
+  2212→
+  2213→        (b)       The hydrogen bonds in HF link the F atom of one molecule with
+  2214→                  the H-atom of another molecule, thus forming a zig-zag chain
+  2215→                  (HF)n in both the solid and also in the liquid.
+  2216→
+  2217→
+  2218→
+  2219→
+  2220→                                                                            Page # 51
+  2221→Intermolecular forces (Vander Waal’s Forces) :
+  2222→       Intermolecular attractions hold two or more molecules together. These are
+  2223→       weakest chemical forces and can be of following types.
+  2224→       (a) Ion-dipole attraction          (b) Dipole-dipole attraction
+  2225→       (c) Ion-induced dipole attraction (d) Dipole-induced dipole attraction
+  2226→       (e) Instantaneous dipole- Instantaneous induced dipole attraction :
+  2227→       (Dispersion force or London forces)
+  2228→      Strength of vander waal force  molecular mass.
+  2229→      van der Waal’s force  boiling point.
+  2230→
+  2231→Metallic bond :
+  2232→       Two models are considered to explain metallic bonding:
+  2233→       (A) Electron-sea model (B) Band model
+  2234→Some special bonding situations :
+  2235→      (a) Electron deficient bonding: There are many compounds in which
+  2236→      some electron deficient bonds are present apart from normal covalent
+  2237→      bonds or coordinate bonds. These electron deficient bonds have less
+  2238→      number of electrons than the expected such as three centre-two electron
+  2239→      bonds (3c-2e) present in diborane B2H6, Al2(CH3)6, BeH2(s) and bridging
+  2240→      metal carbonyls.
+  2241→       (b) Back Bonding : Back bonding generally takes place when out of two
+  2242→       bonded atoms one of the atom has vacant orbitals (generally this atom is
+  2243→       from second or third period) and the other bonded atom is having some
+  2244→       non-bonded electron pair(generally this atom is from the second period).
+  2245→       Back bonding increases the bond strength and decreases the bond length.
+  2246→       For example, in BF3
+  2247→
+  2248→
+  2249→
+  2250→
+  2251→        the extent of back bonding in boron trihalides.
+  2252→                BF3 > BCl3 > BBr3
+  2253→
+  2254→
+  2255→                                                                      Page # 52
+  2256→                COORDINATION COMPOUNDS
+  2257→ADDITION COMPOUNDS :
+  2258→      They are formed by the combination of two or more stable
+  2259→      compounds in stoichiometric ratio.These are
+  2260→      (1) Double salts and (2) Coordination compounds
+  2261→DOUBLE SALTS :
+  2262→     Those addition compounds which lose their identity in solutions
+  2263→     eg. K2SO4 , Al2(SO4)3
+  2264→COORDINATION COMPOUNDS :
+  2265→     Those addition compounds which retain their identity (i.e. doesn’t lose
+  2266→     their identity) in solution are
+  2267→                 Fe(CN)2 + 4KCN  Fe(CN)2 . 4KCN
+  2268→        or       K4 [Fe(CN)6] (aq.)             4K+ (aq.) + [Fe(CN)6]4– (aq.)
+  2269→
+  2270→Central Atom/Ion :
+  2271→        In a coordination entity–the atom/ion to which are bound a fixed number of
+  2272→        ligands in a definite geometrical arrangement around it.
+  2273→Ligands :
+  2274→       The neutral molecules, anions or cations which are directly linked with
+  2275→       central metal atom or ion in the coordination entity are called ligands.
+  2276→Chelate ligand :
+  2277→       Chelate ligand is a di or polydentate ligand which uses its two or more
+  2278→       donor atoms to bind a single metal ion producing a ring.
+  2279→Ambidentate Ligand :
+  2280→      Ligands which can ligate through two different atoms present in it
+  2281→
+  2282→                          nitrito-N         ;         M  O—N=O
+  2283→
+  2284→        nitrito-O
+  2285→        M  SCN      thiocyanato or thiocyanato-S ;
+  2286→        M  NCS       isothiocyanato or thiocyanato-N
+  2287→Coordination Number :
+  2288→       The number of ligand donor atoms to which the metal is directly attached.
+  2289→Oxidation number of Central Atom :
+  2290→       The oxidation number of the central atom is defined as the charge it would
+  2291→       carry if all the ligands are removed along with the electron pairs that are
+  2292→       shared with the central atom. [Fe(CN)6]3– is +3 and it is written as Fe(III).
+  2293→
+  2294→                                                                            Page # 53
+  2295→DENTICITY AND CHELATION :
+  2296→Table : 1
+  2297→Common Monodentate Ligands
+  2298→               Common Name                       IUPAC Name                                  Formula
+  2299→                methyl isocyanide                methylisocyanide                            CH3NC
+  2300→               triphenyl phosphine               triphenyl phosphine/triphenyl phosphane     PPh3
+  2301→               pyridine                          pyridine                                    C5H5N (py)
+  2302→               ammonia                           ammine                                      NH3
+  2303→               methyl amine                      methylamine                                 MeNH2
+  2304→               water                             aqua or aquo                                H2O
+  2305→               carbonyl                          carbonyl                                    CO
+  2306→               thiocarbonyl                      thiocarbonyl                                CS
+  2307→               nitrosyl                          nitrosyl                                    NO
+  2308→               fluoro                            fluoro or fluorido*                         F–
+  2309→               chloro                            chloro or chlorido*                         Cl–
+  2310→               bromo                             bromo or bromido*                           Br–
+  2311→               iodo                              iodo or iodido*                             I–
+  2312→               cyano                             cyanido or cyanido-C* (C-bonded)            CN–
+  2313→               isocyano                          isocyanido or cyanido-N* (N-bonded)         NC–
+  2314→               thiocyano                         thiocyanato-S(S-bonded)                     SCN–
+  2315→               isothiocyano                      thiocyanato-N(N-bonded)                     NCS –
+  2316→               cyanato (cyanate)                 cyanato-O (O-bonded)                        OCN–
+  2317→               isocyanato (isocyanate)           cyanato-N (N-bonded)                        NCO–
+  2318→               hydroxo                           hydroxo or hydroxido*                       OH–
+  2319→               nitro                             nitrito–N (N–bonded)                        NO2–
+  2320→               nitrito                           nitrito–O (O–bonded)                        ONO–
+  2321→               nitrate                           nitrato                                     NO3–
+  2322→               amido                             amido                                       NH2–
+  2323→               imido                             imido                                       NH2–
+  2324→               nitride                           nitrido                                     N3–
+  2325→               azido                             azido                                       N3–
+  2326→               hydride                           hydrido                                     H–
+  2327→               oxide                             oxido                                       O2–
+  2328→               peroxide                          peroxido                                    O22–
+  2329→               superoxide                        superoxido                                  O2–
+  2330→               acetate                           acetato                                     CH3COO–
+  2331→             sulphate                            sulphato                                    SO42–
+  2332→             thiosulphate                        thiosulphato                                S 2O32–
+  2333→             sulphite                            sulphito                                    SO32–
+  2334→             hydrogen sulphite                   hydrogensulphito                            HSO3–
+  2335→             sulphide                            sulphido or thio                            S 2–
+  2336→             hydrogen sulphide                   hydrogensulphido or mercapto                HS–
+  2337→             thionitrito                         thionitrito                                 (NOS)–
+  2338→             nitrosylium                         nitrosylium or nitrosonium                  NO+
+  2339→             nitronium                           nitronium                                   NO2+
+  2340→                         * The 2004 IUPAC draft recommends that anionic ligands will end with-ido.
+  2341→
+  2342→
+  2343→
+  2344→                                                                                                          Page # 54
+  2345→Table : 2
+  2346→Common Chelating Amines
+  2347→
+  2348→
+  2349→
+  2350→
+  2351→Table : 3
+  2352→Common Multidentate (Chelating) Ligands
+  2353→Common Name                 IUPAC Name                    Abbreviation Formula                                Structure
+  2354→
+  2355→
+  2356→                            2,4-pentanediono
+  2357→acetylacetonato                                              acac     CH3COCHCOCH3–
+  2358→                            or acetylacetonato
+  2359→
+  2360→
+  2361→
+  2362→2,2'-bipyridine             2,2'-bipyridyl                    bipy    C10H8N2
+  2363→
+  2364→
+  2365→
+  2366→oxalato                     oxalato                           ox      C2O42–
+  2367→
+  2368→
+  2369→
+  2370→                            butanedienedioxime
+  2371→dimethylglyoximato                                           DMG      HONC(CH3)C(CH3)NO–
+  2372→                            or dimethylglyoximato
+  2373→
+  2374→                                                                                                       O                     O
+  2375→                            1,2-ethanediyl                                                             ||                    ||
+  2376→                                                                                                     —                          —
+  2377→                                                                                                     O CH2C               CH2CO
+  2378→                            (dinitrilo)tetraacetato
+  2379→                                                                                                              :
+  2380→
+  2381→
+  2382→
+  2383→                                                                                                                    :
+  2384→
+  2385→
+  2386→
+  2387→
+  2388→ethylenediaminetetraacetato                                  EDTA     (–OOCCH2)2NCH2CH2N(CH2COO–)2
+  2389→                            or                                                                       —                            —
+  2390→                                                                                                     OCH 2C               CH2CO
+  2391→                            ethylenediaminetetraacetato                                                  ||                  ||
+  2392→                                                                                                         O                   O
+  2393→
+  2394→
+  2395→
+  2396→
+  2397→Homoleptic and heteroleptic complexes
+  2398→      Complexes in which a metal is bound to only one type of donor groups,
+  2399→      e.g., [Cr(NH3)6]3+, are known as homoleptic. Complexes in which a metal
+  2400→      is bound to more than one type of donor groups, e.g., [Co(NH3)4Br2]+, are
+
+[showing lines 1801-2400 of 5824; use offset=2401 with limit to continue reading]

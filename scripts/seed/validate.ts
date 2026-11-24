@@ -3,16 +3,19 @@ import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { physicsA } from './physics-a'
 import { physicsB } from './physics-b'
+import { physicsBooklet } from './physics-booklet'
 import { chemistryA } from './chemistry-a'
 import { chemistryB } from './chemistry-b'
+import { chemistryBooklet } from './chemistry-booklet'
 import { mathA } from './math-a'
 import { mathB } from './math-b'
+import { mathBooklet } from './math-booklet'
 import type { FormulaSeed } from './types'
 
 const sets: [string, FormulaSeed[]][] = [
-  ['PHYSICS', [...physicsA, ...physicsB]],
-  ['CHEMISTRY', [...chemistryA, ...chemistryB]],
-  ['MATHEMATICS', [...mathA, ...mathB]],
+  ['PHYSICS', [...physicsA, ...physicsB, ...physicsBooklet]],
+  ['CHEMISTRY', [...chemistryA, ...chemistryB, ...chemistryBooklet]],
+  ['MATHEMATICS', [...mathA, ...mathB, ...mathBooklet]],
 ]
 
 let failures = 0

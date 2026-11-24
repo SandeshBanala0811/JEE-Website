@@ -1,0 +1,3963 @@
+          PHYSICS
+FORMULA BOOKLET - GYAAN SUTRA
+                         INDEX
+ S.No.       Topic                                Page No.
+
+ 1.      Unit and Dimension                    2
+ 2.      Rectilinear Motion                    3–4
+ 3.      Projectile Motion & Vector            5–5
+ 4.      Relavitve Motion                      5–7
+ 5.      Newton’s Laws of Motion               7–9
+ 6.      Friction                              9–9
+ 7.      Work, Power & Energy                  10 – 11
+ 8.      Circular Motion                       11 – 14
+ 9.      Centre of Mass                        14 – 18
+ 10.     Rigid Body Dynamics                   18 – 25
+ 11.     Simple Harmonic Motion                26 – 28
+ 12.     Sting Wave                            29 – 31
+ 13.     Heat & Thermodynamics                 31 – 37
+ 14.     Electrostatics                        37 – 40
+ 15.     Current Electricity                   41 – 47
+ 16.     Capacitance                           47 – 51
+ 17.     Alternating Current                   52 – 54
+ 18.     Magnetic Effect of Current & Magnetic
+         force on charge                       54 – 56
+ 19.     Electromagnetic Induction                56 – 59
+ 20.     Geometrical Optics                       59 – 66
+ 21.     Modern Physics                           67 – 70
+ 22.     Wave Optics                              70 – 73
+ 23.     Gravitation                              73 – 75
+ 24.     Fluid Mechanics & Properties of Matter   75 – 77
+ 25.     Sound Wave                               77 – 79
+ 26.     Electro Magnetic Waves                   79 – 80
+ 27.     Error and Measurement                    80 – 81
+ 28.     Principle of Communication               82 – 83
+ 29.     Semiconductor                            84 – 85
+
+                                                            Page # 1
+                      PHYSICS
+           FORMULA BOOKLET - GYAAN SUTRAA
+                          UNIT AND DIMENSIONS
+               Unit :
+               Measurement of any physical quantity is expressed in terms of an
+               internationally accepted certain basic standard called unit.
+*              Fundamental Units.
+
+    S.No.                 Physical Quantity              SI Unit       Symbol
+       1                           Length                 Metre           m
+       2                           Mass                 Kilogram         Kg
+       3                           Time                  Second           S
+       4                    Electric Current             Ampere           A
+       5                     Temperature                  Kelvin          K
+       6                  Luminous Intensity             Candela         Cd
+       7                 Amount of Substance              Mole           mol
+*              Supplementary Units :
+    S.No.                  Physical Quantity              SI Unit      Symbol
+       1                      Plane Angle                  radian          r
+       2                      Solid Angle                Steradian        Sr
+
+
+*              Metric Prefixes :
+
+    S .N o .                       P re fix               S ym b o l    V a lu e
+       1                           C e n ti                   c          1 0 –2
+       2                            M ili                    m           1 0 –3
+       3                           M icro                     µ          1 0 –6
+       4                           Nano                       n          1 0 –9
+                                                                             –12
+       5                            P ico                     p         10
+                                                                               3
+       6                            K ilo                     K          10
+                                                                               6
+       7                           M ega                     M           10
+
+
+
+
+                                                                       Page # 2
+                          RECTILINEAR MOTION
+
+Average Velocity (in an interval) :
+
+                       Total displacement   r  ri
+         v av = v = <v> =                 = f
+                         Total time taken     t
+Average Speed (in an interval)
+                                      Total distance travelled
+         Average Speed =
+                                         Total time taken
+Instantaneous Velocity (at an instant) :
+                             
+                         r 
+        v inst = lim    
+                   t  0  t 
+                                
+
+Average acceleration (in an interval):
+                                 
+                v         v f  vi
+        a av =         =
+                 t            t
+Instantaneous Acceleration (at an instant):
+             
+           dv           v 
+                            
+        a =    = lim
+            dt     t 0  t 
+                            
+
+Graphs in Uniformly Accelerated Motion along a straight line
+(a  0)
+       x is a quadratic polynomial in terms of t. Hence x  t graph is a
+parabola.
+              x
+                                                                     x
+                                                                         a<0
+         xi                                                  xi
+                   a>0
+
+                                  t                                            t
+          0                                                      0
+                                x-t graph
+ v is a linear polynomial in terms of t. Hence vt graph is a straight line of
+slope a.
+              v                                 v
+                          a
+                      =                             slo
+                  e                         u             pe
+                op                                           =
+              sl                                                 a
+         u
+                  a is positive                     a is negative
+                                  t                                        t
+         0                                  0
+
+                                                                                   Page # 3
+                                 v-t graph
+ at graph is a horizontal line because a is constant.
+         a                              a
+              positive
+              acceleration
+         a
+                                        0
+                                             negative
+                                             acceleration
+                             t          a
+         0
+
+                                 a-t graph
+Maxima & Minima
+ dy      d  dy 
+    =0 &         < 0 at maximum
+ dx      dx  dx 
+      dy     d  dy 
+and      =0&         > 0 at minima.
+      dx     dx  dx 
+Equations of Motion (for constant acceleration)
+(a)    v = u + at
+                   1 2            1 2                               1 2
+(b)      s = ut +     at s = vt    at             xf = xi + ut +     at
+                   2              2                                 2
+(c)      v 2 = u2 + 2as
+              (u  v )                                        a
+(d)      s=            t            (e)            sn = u +     (2n  1)
+                 2                                            2
+For freely falling bodies : (u = 0)
+(taking upward direction as positive)
+(a)      v = – gt
+                1 2                     1 2                               1 2
+(b)      s=–       gt        s = vt      gt                  hf = hi –     gt
+                2                       2                                 2
+(c)      v 2 = – 2gs
+                  g
+(d)      sn = –     (2n  1)
+                  2
+
+
+
+
+                                                                            Page # 4
+                 PROJECTILE MOTION & VECTORS
+                                            2u sin 
+       Time of flight :               T=       g
+
+                                              u 2 sin 2
+       Horizontal range :             R=
+                                                   g
+
+                                              u 2 sin 2 
+       Maximum height :               H=
+                                                  2g
+       Trajectory equation (equation of path) :
+
+                                                      gx 2                           x
+                             y = x tan  –          2        2    = x tan  (1 –       )
+                                                2u cos                              R
+       Projection on an inclined plane
+
+                       y
+                             
+                                 
+
+                 x
+
+                                       Up the Incline                      Down the Incline
+                                     2u 2 sin  cos(    )               2u 2 sin  cos(   )
+         Range
+                                            g cos 2 
+                                                                                 g cos 2 
+
+                                           2u sin                               2u sin 
+      Time of flight
+                                           g cos                                g cos 
+  Angle of projection with
+                                                                                   
+incline plane for maximum                                                           
+           range                             4 2                                    4 2
+                                              u2                                    u2
+    Maximum Range
+                                          g(1  sin  )                         g(1  sin  )
+
+
+                                 RELATIVE MOTION
+                                                      
+       v AB ( velocity of A with respect to B )  v A  v B
+
+                                                         
+       a AB (acceleration of A with respect to B )  a A  aB
+
+                                                                            
+       Relative motion along straight line -                     x BA  x B  x A
+
+                                                                                             Page # 5
+CROSSING RIVER
+A boat or man in a river always moves in the direction of resultant velocity
+of velocity of boat (or man) and velocity of river flow.
+
+1.      Shortest Time :
+
+
+
+
+        Velocity along the river, v x = v R.
+        Velocity perpendicular to the river, v f = v mR
+                                                2
+        The net speed is given by v m =       v mR  v R2
+
+2.      Shortest Path :
+        velocity along the river, v x = 0
+                                                          2
+        and velocity perpendicular to river v y =       v mR  v R2
+
+                                               2
+        The net speed is given by v m =      v mR  v R2
+
+
+
+
+        at an angle of 90º with the river direction.
+        velocity v y is used only to cross the river,
+
+
+                                                                      Page # 6
+                                             d              d
+     therefore time to cross the river, t = v =          2
+                                               y       v mR  v R2
+     and velocity v x is zero, therefore, in this case the drift should be zero.
+            v R – v mR sin  = 0         or        v R = v mR sin 
+                        vR 
+     or      = sin–1       
+                              
+                        v mR 
+     RAIN PROBLEMS
+                
+     v Rm = v R – v m           or       v Rm =    v R2  v m
+                                                            2
+
+
+
+
+                 NEWTON'S LAWS OF MOTION
+1.   From third law of motion
+     F AB  FBA
+
+     F AB = Force on A due to B
+
+     FBA = Force on B due to A
+
+2.   From second law of motion
+            dPx                        dPy                             dPz
+     Fx =       = max           Fy =         = may              Fz =       = maz
+             dt                        dt                               dt
+
+5.   WEIGHING MACHINE :
+     A weighing machine does not measure the weight but measures the
+     force exerted by object on its upper surface.
+                                                     
+6.   SPRING FORCE                               F  kx
+     x is displacement of the free end from its natural length or deformation
+     of the spring where K = spring constant.
+7.   SPRING PROPERTY K ×  = constant
+                                      = Natural length of spring.
+
+8.   If spring is cut into two in the ratio m : n then spring constant is given
+     by
+                     m                 n.
+              1 =       ;      2 =                    k  = k 11 = k 22
+                     mn               mn
+
+
+                                                                              Page # 7
+                                                     1    1   1
+      For series combination of springs                         .......
+                                                    k eq k 1 k 2
+      For parallel combination of spring         keq = k1 + k2 + k3 ............
+
+9.    SPRING BALANCE:
+      It does not measure the weight. t measures the force exerted by the
+      object at the hook.
+      Remember :
+                                                     V1  V2
+                                             Vp =
+                                                        2
+                                                     a1  a2
+                                             aP =
+                                                        2
+
+
+
+           (m 2  m1 )g
+11.   a
+            m1  m 2
+           2m1m2g
+      T
+           m1  m2
+
+
+
+
+12.   WEDGE CONSTRAINT:
+
+
+
+
+      Components of velocity along perpendicular direction to the contact
+      plane of the two objects is always equal if there is no deformations
+      and they remain in contact.
+
+
+
+                                                                     Page # 8
+13.   NEWTON’S LAW FOR A SYSTEM
+                            
+      Fext  m1a1  m2 a2  m3 a3  ......
+      
+      Fext  Net external force on the system.
+      m 1, m 2, m 3 are the masses of the objects of the system and
+        
+      a1,a2 ,a3 are the acceleration of the objects respectively.
+14.   NEWTON’S LAW FOR NON INERTIAL FRAME :
+                                 
+               FRe al  FPseudo  ma
+      Net sum of real and pseudo force is taken in the resultant force.
+               
+               a = Acceleration of the particle in the non inertial frame
+               
+               FPseudo =  m a
+                                Frame
+      (a) Inertial reference frame: Frame of reference moving with con-
+      stant velocity.
+      (b) Non-inertial reference frame: A frame of reference moving with
+      non-zero acceleration.
+
+                                 FRICTION
+      Friction force is of two types.
+      (a)     Kinetic          (b)    Static
+
+      KINETIC FRICTION : f k = k N
+      The proportionality constant k is called the coefficient of kinetic friction
+      and its value depends on the nature of the two surfaces in contact.
+      STATIC FRICTION :
+      It exists between the two surfaces when there is tendency of relative mo-
+      tion but no relative motion along the two contact surfaces.
+      This means static friction is a variable and self adjusting force.
+      However it has a maximum value called limiting friction.
+                        f max = sN
+                        0  f s  f smax
+                                         Friction
+
+
+
+
+                                                                      fstatic maximum
+                                                                  n
+                                                                io
+                                                             ct
+                                                         f ri
+
+
+
+
+                                                                      s N               kN
+                                                         ic
+                                                      at
+                                                    st
+
+
+
+
+                                                                                        Applied Force
+
+                                                                                               Page # 9
+                 WORK, POWER & ENERGY
+WORK DONE BY CONSTANT FORCE :
+          
+     W= F . S
+WORK DONE BY MULTIPLE FORCES
+                    
+      F = F 1 + F 2 + F 3 + .....
+                 
+     W = [ F ] . S             ...(i)
+                                  
+     W = F 1 . S + F 2 . S + F 3 . S + .....
+or   W = W 1 + W 2 + W 3 + ..........
+WORK DONE BY A VARIABLE FORCE
+                    
+        dW = F.ds
+
+RELATION BETWEEN MOMENTUM AND KINETIC ENERGY
+                              p2
+                       K=        and P =          2 m K ; P = linear momentum
+                              2m
+POTENTIAL ENERGY
+            U2                r2                                  r2    
+        U1
+                 dU      r1
+                                  F dr   i.e.,     U 2  U1      F  dr  W
+                                                                    r1
+
+                   r         
+        U        F  d r  W
+                   
+
+
+CONSERVATIVE FORCES
+                                  U
+                       F= –
+                                  r
+WORK-ENERGY THEOREM
+     W C + W NC + W PS = K
+Modified Form of Work-Energy Theorem
+       W C = U
+       W NC + W PS = K + U
+       W NC + W PS = E
+
+
+
+
+                                                                           Page # 10
+     POWER
+     The average power ( P or pav) delivered by an agent is given by P or
+             W
+     pav =
+             t
+                   
+        F  dS    dS     
+     P        = F    = F . v
+          dt        dt
+
+                         CIRCULAR MOTION
+                                                            2  1   
+1.   Average angular velocity                     av =            =
+                                                           t 2  t1   t
+
+                                                                                    
+
+                                                        d                                   
+2.   Instantaneous angular velocity               =
+                                                        dt
+
+                                                                    2  1 
+3.   Average angular acceleration                           av = t  t =
+                                                                     2    1 t
+
+                                                        d      d
+4.   Instantaneous angular acceleration                     =
+                                                            =
+                                                        dt      d
+                                                                
+5.   Relation between speed and angular velocity  v = r and v    r
+7.   Tangential acceleration (rate of change of speed)
+                               dV    d     dr
+                       at =      =r    = 
+                               dt    dt     dt
+
+                                                                     v2
+8.   Radial or normal or centripetal acceleration        ar =       = 2r
+                                                                      r
+9.   Total acceleration
+                                                                                     at
+             a  a t  a r  a = (at2 + ar2)1/2                            a
+                                                                                            v
+                                                                       O
+                                                              ar or a c           P
+     Where a t    r and a r    v
+
+
+
+
+                                                                                Page # 11
+10.   Angular acceleration
+                            
+                          d                                                      
+                       =    (Non-uniform circular motion)              W
+                           dt                                          ACotation
+                                                                          R
+
+
+
+                                                  v2   mv 2                dy  2 
+                                                                                         3/2
+12.   Radius of curvature R =                        =
+                                                  a   F                1    
+                                                                           dx  
+      If y is a function of x.                    i.e. y = f(x)      R=
+                                                                               d2 y
+                                                                               dx 2
+13.   Normal reaction of road on a concave bridge
+                                                   mv 2
+                      N = mg cos  +
+                                                    r
+                                         O
+
+                                 
+
+                       N
+
+
+
+               
+                           V                     concave
+      mgcos                                     bridge
+               mg
+
+14.   Normal reaction on a convex bridge
+                                                  mv 2
+                      N = mg cos  –
+                                                   r
+      N                    V
+
+
+                                                 convex
+                       mgcos                   bridge
+
+          mg
+                                     
+
+                                             O
+
+
+15.   Skidding of vehicle on a level road                                    v safe    gr
+
+16.   Skidding of an object on a rotating platform                           max =     g / r
+
+                                                                                   Page # 12
+                                                        v2
+17.   Bending of cyclist                    tan  =
+                                                        rg
+                                                                  v2
+18.   Banking of road without friction               tan  =
+                                                                  rg
+
+                                  v2     tan 
+19.                                  
+      Banking of road with friction 
+                                  rg 1   tan 
+20.   Maximum also minimum safe speed on a banked frictional road
+                                    1/ 2                                         1/ 2
+               rg (   tan )                             rg (tan   ) 
+      Vmax                                      Vmin                  
+               (1   tan  )                              (1   tan ) 
+
+21.   Centrifugal force (pseudo force)  f = m2 r, acts outwards when the
+      particle itself is taken as a frame.
+
+22.   Effect of earths rotation on apparent weight  N = mg – mR2 cos2  ;
+
+      where  latitude at a place
+
+23.   Various quantities for a critical condition in a vertical loop at different
+      positions
+             C
+
+
+            O         B
+      D
+                    P
+                  N
+             A
+
+
+                  ×
+      (1)                                  (2)                          (3)
+
+
+          Vmin  4gL                       Vmin  4gL                    Vmin  4gL
+      (for completing the circle)            (for completing the circle) (for completing the circle)
+
+
+
+
+                                                                                        Page # 13
+24.   Conical pendulum :
+
+                                      fixed pointor
+                                      suspension
+                                      O
+                                /////////////
+
+                                    
+      T cos            T                      L
+                                        h
+                    
+                                r
+
+
+
+            mg
+
+                            T cos  = mg
+                            T sin  = m2 r
+
+                                                         2
+                                                                L cos 
+                           Time period =                          g
+25.   Relations amoung angular variables :
+      0  Initial ang. velocity            = 0 + t
+                        d ,  or 
+
+
+
+                                            (Perpendicular
+                                            to plane of paper
+                r           O               directed outwards
+                     a                     for ACW rotation)
+                            r
+
+
+
+      at or V
+
+
+                                                                                     1 2
+        Find angular velocity                                            = 0t +    t
+                                                                                     2
+        Const. angular acceleration                                     2 = 02 + 2 
+        Angular displacement
+
+
+                                                   CENTRE OF MASS
+                         
+      Mass Moment : M = m r
+      CENTRE OF MASS OF A SYSTEM OF 'N' DISCRETE PARTICLES
+
+                                         
+           m1r1  m 2 r2  ........  m n rn   
+      rcm =                                   ; rcm
+             m1  m 2  ........  mn
+
+
+                                                                                            Page # 14
+         n
+                     
+        m r     i i                n
+                                           
+                              1
+    =
+        i 1
+           n             rcm =
+                               M
+                                   m r   i i
+                                   i 1
+        m
+        i 1
+                 i
+
+
+
+
+    CENTRE OF MASS OF A CONTINUOUS MASS DISTRIBUTION
+
+
+    x cm =
+                x dm , y =  y dm , z =  z dm
+                            cm                  cm
+                 dm          dm          dm
+     dm = M (mass of the body)
+    CENTRE OF MASS OF SOME COMMON SYSTEMS
+   A system of two point masses m1 r1 = m2 r2
+
+
+
+
+    The centre of mass lies closer to the heavier mass.
+
+
+   Rectangular plate (By symmetry)
+
+
+
+
+             b                     L
+    xc =                    yc =
+             2                     2
+
+
+
+
+                                                          Page # 15
+   A triangular plate (By qualitative argument)
+
+
+                                              h
+                     at the centroid : yc =
+                                              3
+
+
+
+                                                           2R
+   A semi-circular ring                           yc =             xc = O
+                                                            
+
+
+
+
+                                                             4R
+   A semi-circular disc                            yc =            xc = O
+                                                             3
+
+
+
+
+                                                                R
+   A hemispherical shell                             yc =           xc = O
+                                                                2
+
+
+
+                                                                3R
+   A solid hemisphere                                yc =         xc = O
+                                                                 8
+
+
+
+
+                                                           h
+   A circular cone (solid)                         yc =
+                                                           4
+
+
+
+
+                                                           h
+   A circular cone (hollow)                        yc =
+                                                           3
+
+
+                                                                    Page # 16
+        MOTION OF CENTRE OF MASS AND CONSERVATION OF MOMENTUM:
+        Velocity of centre of mass of system
+
+                          dr1      dr        dr                     dr
+                  m1           m2 2  m3 3 .......... ....  mn n
+                         dt        dt       dt                      dt
+        v cm =
+                                            M
+                                                                
+                           m1 v1  m2 v 2  m3 v 3 ..........  mn v n
+                        =
+                                             M
+
+               P System = M v cm
+        Acceleration of centre of mass of system
+
+                  dv         dv           dv             dv
+              m1 1  m 2 2  m 3 3 ..............  mn n
+        a cm =     dt         dt            dt            dt
+                                         M
+                                                   
+               m1a1  m 2a 2  m3 a 3 ..........  mn an
+             =
+                                 M
+                   Net force on system   Net External Force  Net int ernal Force
+              =                        =
+                            M                              M
+                       Net External Force
+              =
+                               M
+                        
+               Fext = M a cm
+        IMPULSE
+        Impulse of a force F action on a body is defined as :-
+                  tf                 
+         J=       Fdt
+                  ti
+                                  J  ΔP             (impulse - momentum theorem)
+Important points :
+1.     Gravitational force and spring force are always non-impulsive.
+2.     An impulsive force can only be balanced by another impulsive force.
+        COEFFICIENT OF RESTITUTION (e)
+
+            Im pulse of reformation                   F dt
+                                                        r
+        e = Im pulse of deformation =
+                                                      F dt
+                                                        d
+
+
+           Velocity of separation along line of impact
+        = s Velocity of approach along line of impact
+
+                                                                              Page # 17
+     (a)      e=1                    Impulse of Reformation = Impulse of Deformation
+                                     Velocity of separation = Velocity of approach
+                                     Kinetic Energy may be conserved
+                                     Elastic collision.
+     (b)      e=0                    Impulse of Reformation = 0
+                                     Velocity of separation = 0
+                                     Kinetic Energy is not conserved
+                                     Perfectly Inelastic collision.
+     (c)      0<e<1                  Impulse of Reformation < Impulse of Deformation
+                                     Velocity of separation < Velocity of approach
+
+                               Kinetic Energy is not conserved
+                               Inelastic collision.
+     VARIABLE MASS SYSTEM :
+     If a mass is added or ejected from a system, at rate  kg/s and relative
+              
+     velocity v rel (w.r.t. the system), then the force exerted by this mass
+                                         
+     on the system has magnitude  v rel .
+                        
+     Thrust Force ( Ft )
+           dm 
+     Ft  v rel     
+                 dt 
+     Rocket propulsion :
+     If gravity is ignored and initial velocity of the rocket u = 0;
+                 m0 
+     v = v r ln     .
+                 m 
+
+
+                     RIGID BODY DYNAMICS
+1.   RIGID BODY :
+
+                                                          VAsin1
+                                                      A
+                    A          VA                         VAcos1
+                          1
+                           B
+
+                    VB    2                                   B
+                                                     VBsin2
+                                                               VBcos2
+
+
+
+                                                                         Page # 18
+     If the above body is rigid
+              VA cos 1 = VB cos 2
+     VBA = relative velocity of point B with respect to point A.
+
+
+               A
+
+
+
+
+                            B
+                VBA
+
+                                      Types of Motion of rigid body
+
+
+
+
+       Pure Translational                  Pure Rotational            Combined Translational and
+            Motion                              Motion                   Rotational Motion
+
+
+
+2.   MOMENT OF INERTIA (I) :
+     Definition : Moment of Inertia is defined as the capability of system
+     to oppose the change produced in the rotational motion of a body.
+     Moment of Inertia is a scalar positive quantity.
+                     = mr12 + m 2 r22 +.........................
+                     =  +  +  +.........................
+     S units of Moment of Inertia is Kgm 2.
+     Moment of Inertia of :
+     2.1    A single particle :  = mr2
+            where m = mass of the particle
+            r = perpendicular distance of the particle from the axis about
+     which moment of Inertia is to be calculated
+     2.2    For many particles (system of particles) :
+                    n
+                                  2
+              =    mr
+                   i1
+                            i i
+
+
+     2.3      For a continuous object :
+                            2
+              =    dmr
+              where dm = mass of a small element
+              r = perpendicular distance of the particle from the axis
+
+                                                                                     Page # 19
+       2.4     For a larger object :
+
+               =    d   element
+
+               where d = moment of inertia of a small element
+
+3.     TWO IMPORTANT THEOREMS ON MOMENT OF INERTIA :
+       3.1   Perpendicular Axis Theorem
+             [Only applicable to plane lamina (that means for 2-D objects only)].
+
+               z = x + y          (when object is in x-y plane).
+
+       3.2     Parallel Axis Theorem
+               (Applicable to any type of object):
+                = cm + Md2
+
+List of some useful formula :
+
+               Object                                        Moment of Inertia
+
+
+                                                      2
+                                                        MR 2 (Uniform)
+                                                      5
+
+
+       Solid Sphere
+
+
+                                                      2
+                                                        MR 2 (Uniform)
+                                                      3
+
+       Hollow Sphere
+
+
+
+
+                                               MR2 (Uniform or Non Uniform)
+
+
+
+
+                                                                         Page # 20
+Ring.
+
+
+
+                          MR 2
+                               (Uniform)
+                           2
+
+
+
+Disc
+
+
+
+
+                  MR 2 (Uniform or Non Uniform)
+
+
+
+Hollow cylinder
+
+
+
+
+                        MR 2
+                             (Uniform)
+                         2
+
+
+Solid cylinder
+
+
+
+                        ML2
+                            (Uniform)
+                         3
+
+
+
+
+                        ML2
+                            (Uniform)
+                        12
+
+                                   Page # 21
+                                  2m  2
+                                         (Uniform)
+                                   3
+
+
+
+
+                                        Ma2
+                    AB = CD = EF =       (Uniform)
+                                         12
+
+
+Square Plate
+
+
+
+
+                                  Ma2
+                                      (Uniform)
+                                   6
+
+
+
+Square Plate
+
+
+
+                                M(a 2  b 2 )
+                           =                 (Uniform)
+                                    12
+
+Rectangular Plate
+
+
+
+
+                                  M(a 2  b 2 )
+                                                (Uniform)
+                                      12
+
+
+
+Cuboid
+
+                                             Page # 22
+4.   RADIUS OF GYRATION :
+                  = MK2
+5.   TORQUE :
+
+
+          
+       rF
+
+
+
+
+     5.5 Relation between '' & '' (for hinged object or pure rotation)
+                          
+      ext Hinge = Hinge 
+                 
+     Where  ext Hinge = net external torque acting on the body about Hinge
+     point
+      Hinge = moment of Inertia of body about Hinge point
+
+                F1t
+          F1c r1
+               F
+             x 2c
+               r2 F2t
+
+
+     F1t = M1a1t = M1r1
+     F2t = M2a2t = M2r2
+     resultant = F 1t r1 + F 2t r2 + ........
+                   = M1  r12 + M2  r22 + ............
+     resultant ) external = 
+                                          1
+     Rotational Kinetic Energy =            .  . 2
+                                          2
+                                        
+     P  M v CM             Fexternal  M a CM
+     Net external force acting on the body has two parts tangential and
+     centripetal.
+                                v2
+              F = ma = m          = m2 rCM                 Ft = mat = m rCM
+                C       C      rCM
+
+                                                                         Page # 23
+6.   ROTATIONAL EQUILIBRIUM :
+     For translational equilibrium.
+              Fx  0                 ............. (i)
+     and      Fy  0                 ............. (ii)
+     The condition of rotational equilibrium is
+              z  0
+                        
+7.   ANGULAR MOMENTUM ( L )
+     7.1  Angular momentum of a particle about a point.
+
+
+
+
+       
+     L = r P                        L = rpsin
+     
+     L = r  × P
+     
+     L = P× r
+
+     7.3 Angular momentum of a rigid body rotating about fixed axis :
+                    
+            L H =  H
+               LH = angular momentum of object about axis H.
+               IH = Moment of Inertia of rigid object about axis H.
+                = angular velocity of the object.
+     7.4 Conservation of Angular Momentum
+     Angular momentum of a particle or a system remains constant if
+      ext = 0 about that point or axis of rotation.
+     7.5     Relation between Torque and Angular Momentum
+                           
+                         dL
+                      =
+                          dt
+     Torque is change in angular momentum
+
+
+                                                            Page # 24
+7.6       Impulse of Torque :
+
+           dt  J                          J  Change in angular momentum.
+
+For a rigid body, the distance between the particles remain unchanged
+during its motion i.e. rP/Q = constant
+For velocities
+ with respect to Q     with respect to ground
+              P                       P
+                  r                           VQ
+          r                       r
+                                           wr
+      Q                      Q          VQ
+
+
+
+
+VP  VQ 2  r 2  2 VQ r cos 
+For acceleration :
+
+
+
+
+, ,  are same about every point of the body (or any other point
+outside which is rigidly attached to the body).
+Dynamics :
+                                      
+                  cm   cm  , Fext  Ma cm
+           
+Psystem  Mv cm ,
+
+                1           1
+Total K.E.        Mv cm2 +
+                       =        cm  2
+                2           2
+                                         
+Angular momentum axis AB = L about C.M. + L of C.M. about AB
+                                   
+             L AB   cm   rcm  Mv cm
+
+
+
+
+                                                                     Page # 25
+              SIMPLE HARMONIC MOTION
+S.H.M.
+F = – kx
+General equation of S.H.M. is x = A sin (t + ); (t + ) is phase of the
+motion and  is initial phase of the motion.
+                                            2
+Angular Frequency () :                =      = 2f
+                                            T
+                                            2      m
+Time period (T) :                     T=       = 2
+                                                   k
+          k
+                   m
+
+Speed :                               v   A 2  x2
+                                             2
+Acceleration :                        a =  x
+                                   1        1                1
+Kinetic Energy (KE) :                mv 2 =   m2 (A2 – x2) = k (A2 – x2)
+                                   2        2                2
+                                       1
+Potential Energy (PE) :                  Kx2
+                                       2
+Total Mechanical Energy (TME)
+                   1               1       1
+= K.E. + P.E. =      k (A2 – x2) +   Kx2 =   KA2 (which is constant)
+                   2               2       2
+
+SPRING-MASS SYSTEM
+
+
+
+                                                    k
+                                                                      m
+(1)                                                        T = 2
+                  smooth surface
+                                                                      k
+                                                m
+
+
+
+
+(2)
+
+                           m1m 2
+T = 2      where  =             known as reduced mass
+          K               (m1  m 2 )
+
+
+                                                                Page # 26
+     COMBINATION OF SPRINGS
+     Series Combination :                 1/keq = 1/k1 + 1/k2
+     Parallel combination :               keq = k1 + k2
+                                                 
+     SIMPLE PENDULUM             T = 2   g = 2 geff . (in accelerating Refer-
+     ence Frame); geff is net acceleration due to pseudo force and gravitational
+     force.
+     COMPOUND PENDULUM / PHYSICAL PENDULUM
+                                         
+     Time period (T) :           T = 2 mg
+
+     where,  = CM + m2 ;  is distance between point of suspension and
+     centre of mass.
+     TORSIONAL PENDULUM
+                                          
+     Time period (T) :           T = 2           where, C = Torsional constant
+                                          C
+     Superposition of SHM’s along the same direction
+     x1 = A1 sin t &     x2 = A2 sin (t + )
+                     A2
+
+                          A
+
+                          A1
+     If equation of resultant SHM is taken as x = A sin (t + )
+                                                              A 2 sin 
+     A=    A12  A 22  2A1A 2 cos       &       tan  =
+                                                            A1  A 2 cos 
+
+1.   Damped Oscillation
+      Damping force
+           
+     F  – bv
+      equation of motion is
+      mdv
+            = –kx – bv
+       dt
+      b2 - 4mK > 0 over damping
+
+                                                                        Page # 27
+      b2 - 4mK = 0 critical damping
+      b2 - 4mK < 0 under damping
+      For small damping the solution is of the form.
+                                                                     2
+                                                    k  b 
+                             1
+     x = A 0 e – bt / 2m sin [ t +  ], where '    –     
+                                                     m   2m 
+     For small b
+      angular frequency '  k / m,  0
+
+                               – bt
+      Amplitude A  A 0 e 2m
+l
+
+                          1
+      Energy E (t) =       KA2 e – bt / m
+                          2
+
+                                                     E       '
+      Quality factor or Q value , Q = 2                 = 2
+                                                   | E |      Y
+
+
+
+                     k b2                         b
+     where , '      .                , Y 
+                     m 4m 2                      2m
+2.   Forced Oscillations And Resonance
+     External Force F(t) = F0 cos d t
+     x(t) = A cos (dt + )
+
+                         F0
+     A                                                      v0
+                              2
+               2 2
+                      2
+               m   d
+              
+                                 b  and tan    x
+                                       2
+                                       d
+                                            2
+                                                              d 0
+
+
+                                            F0
+     (a) Small Damping A 
+                                        
+                                      m 2  2d   
+                                                                    F0
+     (b) Driving Frequency Close to Natural Frequency A 
+                                                                    db
+
+
+
+
+                                                                          Page # 28
+                                 STRING WAVES
+GENERAL EQUATION OF WAVE MOTION :
+2y              2y
+      2   = v2
+ t              x 2
+              x
+y(x,t) = f (t ± )
+              v
+ where, y (x, t) should be finite everywhere.
+                  x
+           f  t   represents wave travelling in – ve x-axis.
+               v
+                  x
+           f  t   represents wave travelling in + ve x-axis.
+                  v
+            y = A sin (t ± kx + )
+TERMS RELATED TO WAVE MOTION ( FOR 1-D PROGRESSIVE
+SINE WAVE )
+(e) Wave number (or propagation constant) (k) :
+                    
+         k = 2/ =    (rad m –1)
+                    v
+(f) Phase of wave : The argument of harmonic function (t ± kx + )
+is called phase of the wave.
+   Phase difference () : difference in phases of two particles at any
+time t.
+               2                             2
+          =      x             Also.     t
+                                             T
+SPEED OF TRANSVERSE WAVE ALONG A STRING/WIRE.
+                        T               T  Tension
+            v=               where
+                                         mass per unit length
+POWER TRANSMITTED ALONG THE STRING BY A SINE WAVE
+Average Power P = 22 f 2 A2 v
+
+                                 P
+Intensity                   I=       = 22 f 2 A2 v
+                                 s
+REFLECTION AND REFRACTION OF WAVES
+     yi = Ai sin (t – k1x)
+y t  A t sin ( t  k 2 x) 
+                              if incident from rarer to denser medium (v2 < v1)
+y r   A r sin ( t  k 1x) 
+
+                                                                      Page # 29
+ y t  A t sin (t – k 2 x)
+                            if incident from denser to rarer medium. (v 2 > v 1)
+ y r  A r sin (t  k1x) 
+(d)        Amplitude of reflected & transmitted waves.
+                  k1  k 2                 2k 1
+           Ar =            A i & At =            Ai
+                  k1  k 2              k1  k 2
+STANDING/STATIONARY WAVES :-
+(b)        y1 = A sin (t – kx + 1)
+           y2 = A sin (t + kx + 2)
+                                 2  1             
+         y1 + y2 = 2 A cos  kx           sin  t  1 2 
+                                    2                2 
+
+                              2  1 
+The quantity 2A cos  kx               represents resultant amplitude at
+                                 2 
+x. At some position resultant amplitude is zero these are called nodes.
+At some positions resultant amplitude is 2A, these are called antin-
+odes.
+                                                              
+(c) Distance between successive nodes or antinodes = .
+                                                              2
+(d) Distance between successive nodes and antinodes = /4.
+(e) All the particles in same segment (portion between two successive
+nodes) vibrate in same phase.
+(f) The particles in two consecutive segments vibrate in opposite phase.
+(g) Since nodes are permanently at rest so energy can not be trans-
+mitted across these.
+VIBRATIONS OF STRINGS ( STANDING WAVE)
+(a) Fixed at both ends :
+1. Fixed ends will be nodes. So waves for which
+                            2                   3
+L=                      L=                     L=
+     2                        2                    2
+
+
+
+   are possible giving
+              n                              2L
+         L=                          or  =      where n = 1, 2, 3, ....
+               2                               n
+
+                         T                  n    T
+         as        v=                fn =          , n = no. of loops
+                                           2L   
+                                                                    Page # 30
+(b) String free at one end :
+                                        
+1. for fundamental mode L =               = or  = 4L
+                                        4
+
+            fundamental mode
+
+                           3           4L
+First overtone L =            Hence  =
+                            4           3
+
+                                  first overtone
+
+            3       T
+so f 1 =              (First overtone)
+           4L       
+
+                              5   T
+Second overtone f 2 =
+                             4L   
+
+            1
+         n  
+so f n =    2          T (2n  1) T
+                           
+           2L               4L     
+
+                    HEAT & THERMODYNAMICS
+                                         1            3      3
+Total translational K.E. of gas =          M < V2 > =   PV =   nRT
+                                         2            2      2
+            3P                            3P        3 RT       3 KT
+< V2 > =                       Vrms =        =           =
+                                                  Mmol        m
+Important Points :
+                             8 KT             KT                            KT
+– Vrms                 V
+                T             m = 1.59       m
+                                                            Vrms = 1.73
+                                                                            m
+
+
+                                   2 KT                 KT
+Most probable speed Vp =                = 1.41              Vrms > V > Vmp
+                                    m                   m
+Degree of freedom :
+Mono atomic f = 3
+Diatomic f = 5
+polyatomic f = 6
+                                                                          Page # 31
+Maxwell’s law of equipartition of energy :
+Total K.E. of the molecule = 1/2 f KT
+For an ideal gas :
+                            f
+Internal energy U =           nRT
+                            2
+                                                                       Vf
+Workdone in isothermal process :                W = [2.303 nRT log10      ]
+                                                                       Vi
+Internal energy in isothermal process :                  U = 0
+Work done in isochoric process :                       dW = 0
+Change in int. energy in isochoric process :
+                f
+         U = n   R T = heat given
+                2
+Isobaric process :
+        Work done W = nR(Tf – Ti)
+        change in int. energy U = nCv T
+        heat given Q = U + W
+
+                              f                    f   
+Specific heat :                Cv =
+                                R             Cp =   1 R
+                             2                     2 
+Molar heat capacity of ideal gas in terms of R :
+                                        Cp
+(i) for monoatomic gas :                     = 1.67
+                                        Cv
+
+                                        Cp
+(ii) for diatomic gas :                      = 1.4
+                                        Cv
+
+                                        Cp
+(iii) for triatomic gas :                    = 1.33
+                                        Cv
+
+                          Cp
+                           2
+In general :       =  = 1  
+                          Cv
+                            f
+Mayer’s eq.  Cp – Cv = R     for ideal gas only
+
+Adiabatic process :
+                        nR (Ti  Tf )
+Work done W =
+                            1
+
+
+                                                                  Page # 32
+In cyclic process :
+Q = W
+In a mixture of non-reacting gases :
+             n1M1  n2M2
+Mol. wt. =
+               n1  n 2
+
+               n1C v 1  n 2C v 2
+        Cv =
+                    n1  n 2
+
+           Cp (mix )   n1Cp  n2 Cp  .....
+                           1       2
+        = C         = n C  n C  ....
+               v ( mix )       1    v1   2   v2
+
+
+
+Heat Engines
+
+
+
+
+                   work done by the engine
+Efficiency ,        heat sup plied to it
+
+  W QH – Q L     Q
+= Q  Q       1– L
+    H          H Q             H
+
+
+Second law of Thermodynamics
+ Kelvin- Planck Statement
+It is impossible to construct an engine, operating in a cycle, which will
+produce no effect other than extracting heat from a reservoir and perform-
+ing an equivalent amount of work.
+
+
+
+
+                                                              Page # 33
+ Rudlope Classius Statement
+It is impossible to make heat f low f rom a body at a lower
+temperature to a body at a higher temperature without doing external work
+on the working substance
+
+Entropy
+                                                              f
+                                          Q               Q
+ change in entropy of the system is S =
+                                           T
+                                              S f – Si  T
+                                                         i
+                                                             
+ In an adiabatic reversible process, entropy of the system remains con-
+stant.
+
+Efficiency of Carnot Engine
+(1) Operation I (Isothermal Expansion)
+(2) Operation II (Adiabatic Expansion)
+(3) Operation III (Isothermal Compression)
+(4) Operation IV (Adiabatic Compression)
+
+Thermal Efficiency of a Carnot engine
+V2 V3   Q 2 T2        T
+                1– 2
+V1 V4  Q1 T1        T1
+
+
+
+
+                                                             Page # 34
+Refrigerator (Heat Pump)
+
+                      Refrigerator
+
+Hot (T2)                                      Hot (T1)
+              Q2                      Q1
+
+
+                              W
+
+
+
+                                     Q2        1         1
+ Coefficient of performance,         =         =
+                                     W      T1        T1
+                                                –1        –1
+                                            T2        T2
+
+
+
+Calorimetry and thermal expansion
+Types of thermometers :
+                                         0 
+(a) Liquid Thermometer :          T =            × 100
+                                       100   0 
+(b) Gas Thermometer :
+                              P  P0 
+Constant volume :        T =  P  P  × 100          ; P = P0 + g h
+                              100   0
+
+
+                             V 
+Constant Pressure :     T=           T
+                             V  V  0
+(c) Electrical Resistance Thermometer :
+                              R t  R0 
+                         T =  R  R  × 100
+                              100     0
+
+Thermal Expansion :
+(a) Linear :
+             L
+         = L T         or       L = L0 (1 + T)
+              0
+
+
+
+
+                                                                 Page # 35
+(b) Area/superficial :
+             A
+         = A T            or   A = A0 (1 + T)
+               0
+(c) volume/ cubical :
+              V
+        r=                  or   V = V0 (1 +  T)
+             V0 T
+
+             
+            
+            2 3
+Thermal stress of a material :
+       F     
+          Y
+       A      
+Energy stored per unit volume :
+             1                            1 AY
+        E=     K(L)2          or     E       ( L )2
+             2                            2 L
+Variation of time period of pendulum clocks :
+               1
+        T =     T
+               2
+        T’ < T - clock-fast : time-gain
+        T’ > T - clock slow : time-loss
+
+CALORIMETRY :
+                      Q
+Specific heat S =
+                     m.T
+                       Q
+Molar specific heat C =
+                      n.T
+Water equivalent = mWSW
+
+HEAT TRANSFER
+                                 dQ        dT
+Thermal Conduction :                = – KA
+                                 dt        dx
+                                       
+Thermal Resistance :             R=
+                                      KA
+
+
+
+                                                         Page # 36
+    Series and parallel combination of rod :
+                        eq       1  2
+    (i) Series :              =          ....... (when A = A = A = .........)
+                       K eq       K1 K 2                  1   2   3
+
+
+    (ii) Parallel :    Keq Aeq = K1 A1 + K2 A2 + ...... (when  1 = 2 = 3 = .........)
+
+    for absorption, reflection and transmission
+            r+t+a=1
+                                      U
+    Emissive power :           E=
+                                    A t
+                                             dE
+    Spectral emissive power :           E =
+                                             d
+                              E of a body at T temp.
+    Emissivity :      e=
+                           E of a black body at T temp.
+                    E (body )
+    Kirchoff’s law :          = E (black body)
+                    a (body )
+    Wein’s Displacement law :        m . T = b.
+           b = 0.282 cm-k
+    Stefan Boltzmann law :
+           u =  T4         s = 5.67 × 10–8 W/m2 k4
+           u = u – u0 = e A (T4 – T04)
+                                      d
+    Newton’s law of cooling :            = k ( – 0) ;  = 0 + (i – 0) e–k t
+                                      dt
+
+                         ELECTROSTATICS
+    Coulomb force between two point charges
+                  1 q1q2             1 q1q2
+             F             3 r =
+                                               r̂
+               4 0  r | r |       4 0r | r |2
+   The electric field intensity at any point is the force experienced
+                                                    
+                                                   F
+    by unit positive charge, given by E 
+                                                   q0
+   Electric force on a charge 'q' at the position of electric field
+                                                        
+    intensity E produced by some source charges is F  qE
+   Electric Potential
+
+
+
+                                                                           Page # 37
+    If (W  P)ext is the work required in moving a point charge q from infinity
+    to a point P, the electric potential of the point P is
+                     ( Wp )ext 
+             Vp                
+                         q       acc 0
+   Potential Difference between two points A and B is
+           VA – VB
+                   
+   Formulae of E and potential V
+                              Kq      Kq       Kq
+    (i)    Point charge E=  2  r̂ = 3 r , V =
+                             |r|      r          r
+                                                
+    (ii)    Infinitely long line charge 2 r r̂ = 2Kr̂
+                                                    0     r
+            V = not defined, v B – v A = –2K ln (rB / rA)
+                                               
+    (iii)   Infinite nonconducting thin sheet 2 n̂ ,
+                                                          0
+                                                  
+            V = not defined, v B  v A              rB  rA 
+                                                 2 0
+    (iv)    Uniformly charged ring
+                            KQx
+            Eaxis =                   ,    Ecentre = 0
+                      R  x 
+                        2     2 3/2
+
+
+                            KQ                KQ
+            Vaxis =          ,      Vcentre =
+                     R2  x2                   R
+            x is the distance from centre along axis.
+                                                              
+    (v)     Infinitely large charged conducting sheet            n̂
+                                                              0
+                                       
+            V = not defined, v B  v A  rB  rA 
+                                       0
+    (vi)    Uniformly charged hollow conducting/ nonconducting /solid
+            conducting sphere
+                       kQ                     KQ
+    (a)     for E   2 r̂ , r  R, V =
+                       |r|                      r
+
+                                KQ
+    (b)     E  0 for r < R, V = R
+
+
+                                                                      Page # 38
+    (vii) Uniformly charged solid nonconducting sphere (insulating material)
+
+                kQ
+             E   2 r̂ for r        KQ
+    (a)                        R,V=
+                |r|                   r
+
+              KQ r   
+                      r for r
+                                                        
+    (b)      E 3              R,               V=        (3R2–r2)
+                     3 0                              6 0
+                R
+    (viii)   thin uniformly charged disc (surface charge density is )
+                              x                             2
+             Eaxis = 2 1                      Vaxis =           R  x 2  x
+                       0 
+                            R 2  x 2                    2 0             
+
+
+   Work done by external agent in taking a charge q from A to B is
+          (W ext)AB= q (VB – VA) or (W el ) AB = q (VA – VB) .
+
+   The electrostatic potential energy of a point charge
+           U = qV
+
+   U = PE of the system =
+    U1  U2  ...
+                  = (U12 + U13 + ..... + U1n ) + (U23 + U24 + ...... + U2n )
+         2
+    + (U34 + U35 + ..... + U3n ) ....
+
+                         1 2
+   Energy Density =       E
+                         2
+                                                     KQ 2
+   Self Energy of a uniformly charged shell = Uself 
+                                                      2R
+   Self Energy of a uniformly charged solid non-conducting sphere
+                      3KQ 2
+             = Uself 
+                        5R
+   Electric Field Intensity Due to Dipole
+                             
+                        2KP
+    (i) on the axis E = 3
+                           r
+                                              
+                                          KP
+    (ii) on the equatorial position : E = – 3
+                                            r
+                                                                    KP
+    (iii) Total electric field at general point O (r,) is Eres =       3
+                                                                            1  3 cos 2 
+                                                                    r
+
+                                                                            Page # 39
+   Potential Energy of an Electric Dipole in External Electric Field:
+                     
+            U = - p. E
+   Electric Dipole in Uniform Electric Field :
+                            
+            torque   p x E ; F = 0
+   Electric Dipole in Nonuniform Electric Field:
+                                                          E
+            torque   p x E ; U =  p  E , Net force |F| = p
+                                                               r
+   Electric Potential Due to Dipole at General Point (r, ) :
+                              
+                P cos       p.r
+            V=            
+                4 0 r 2   4 0 r 3
+   The electric flux over the whole area is given by
+                  
+             E     
+             = E.dS = En dS
+                    S              S
+   Flux using Gauss's law, Flux through a closed surface
+                        qin
+                   
+           E = E  dS =
+                          0
+                             .
+
+   Electric field intensity near the conducting surface
+                
+            =      n̂
+                0
+   Electric pressure : Electric pressure at the surface of a conductor is
+    given by formula
+                  2
+            P=         where  is the local surface charge density.
+                  2 0
+   Potential difference between points A and B
+                            B
+                                       
+            VB – VA = –       E .d r
+                            A
+
+                                                                     
+            E =   î x V  ĵ x V  k̂ z V  = –   î x  ĵ x  k̂ z  V
+                                                                            
+                 = – V = –grad V
+
+
+
+
+                                                                                   Page # 40
+                          CURRENT ELECTRICITY
+
+1.   ELECTRIC CURRENT
+                         q
+                Iav =       and instantaneous current
+                         t
+                               q dq
+                i =. Lim          
+                        t  0 t   dt
+
+2.   ELECTRIC CURRENT IN A CONDUCTOR
+          I = nAeV.
+                    
+                vd  ,
+                    
+                     1  eE  2
+                           
+                     2 m        1 eE
+                vd             =      ,
+                                 2 m
+           I = neAVd
+3.   CURRENT DENSITY
+            dI 
+           J     n
+               ds
+4.   ELECTRICAL RESISTANCE
+
+                      eE        ne 2  
+     I = neAVd = neA       =          AE
+                                          
+                      2m        2m 
+
+        V                 ne 2    A    A
+     E=      so     I =  2m     V =   V = V/R  V = IR
+                                         
+      is called resistivity (it is also called specific resistance) and
+           2m    1
+     =    2     =,  is called conductivity. Therefore current in conductors
+          ne  
+     is proportional to potential difference applied across its ends. This is
+     Ohm's Law.
+     Units:
+     R  ohm(),   ohm  meter(  m)
+     also called siemens,    1m 1 .
+                                                                  Page # 41
+      Dependence of Resistance on Temperature :
+      R = Ro (1 + ).
+      Electric current in resistance
+              V2  V1
+                I=
+                R
+5.    ELECTRICAL POWER
+      P = V
+
+      Energy =        pdt
+                         V2
+      P = I2R = V =        .
+                         R
+
+                             V2
+      H = Vt = 2 Rt =         t
+                             R
+                               2RT
+      H = 2 RT Joule =             Calorie
+                                4.2
+9.    KIRCHHOFF'S LAWS
+      9.1   Kirchhoff’s Current Law (Junction law)
+             in = out
+      9.2   Kirchhoff’s Voltage Law (Loop law)
+            IR + EMF =0”.
+
+10.   COMBINATION OF RESISTANCES :
+      Resistances in Series:
+      R = R1 + R2 + R3 +................ + Rn (this means Req is greater then any
+      resistor) ) and
+      V = V1 + V2 + V3 +................ + Vn .
+                       R1                                 R2
+      V1 =                              V ; V2 =                            V ;
+             R1  R 2  .........  R n          R1  R 2  .........  R n
+
+      2.        Resistances in Parallel :
+
+
+
+
+                                                                                  Page # 42
+11.   WHEATSTONE NETWORK : (4 TERMINAL NETWORK)
+
+
+
+
+      When current through the galvanometer is zero (null point or balance
+               P R
+      point)    = , then PS = QR
+               Q S
+13.   GROUPING OF CELLS
+      13.1 Cells in Series :
+
+                                           
+
+      Equivalent EMFEeq = E1  E 2  .......  En [write EMF's with polarity]
+      Equivalent internal resistance       req = r1  r2  r3  r4  ....  rn
+
+      13.2        Cells in Parallel:
+             1    2  ....   n
+              r1       r2           rn
+      E eq                            [Use emf with polarity]
+             1  1  .....  1
+              r1      r2           rn
+
+       1   1 1             1
+                .... 
+      req  r1 r2          rn
+
+15.   AMMETER
+      A shunt (small resistance) is connected in parallel with galvanometer
+      to convert it into ammeter. An ideal ammeter has zero resistance
+
+
+
+
+                                                                                 Page # 43
+      Ammeter is represented as follows -
+
+
+
+
+      If maximum value of current to be measured by ammeter is  then
+      I G . RG = (I – I G )S
+          G .R G              RG
+      S=                 S= G             when  >> G.
+            G                 
+      where  = Maximum current that can be measured using the given
+      ammeter.
+
+16.   VOLTMETER
+      A high resistance is put in series with galvanometer. It is used to
+      measure potential difference across a resistor in a circuit.
+
+
+
+
+      For maximum potential difference
+             V = G . RS + G RG
+                    V                                    V
+              RS =  – RG      If      RG << RS  RS 
+                     G                                   G
+17.   POTENTIOMETER
+                     
+              =
+                   r R
+
+
+
+
+                           
+              VA – VB =       .R
+                          Rr
+      Potential gradient (x)  Potential difference per unit length of wire
+                   VA  VB        R
+              x=           =     .
+                      L      R r L
+
+                                                                   Page # 44
+         Application of potentiometer
+         (a) To find emf of unknown cell and compare emf of two cells.
+In case ,
+                 In figure (1) is joint to (2) then balance length = 1
+                 1 = x1           ....(1)
+in case ,
+                 In figure (3) is joint to (2) then balance length = 2
+                 2 = x2           ....(2)
+                1  1
+                  
+                2  2
+
+
+
+
+       If any one of 1 or 2 is known the other can be found. If x is known then
+       both 1 and 2 can be found
+
+       (b)     To find current if resistance is known
+               VA – V C = x 1
+               IR1 = x1
+                  x 1
+               = R
+                     1
+
+       Similarly, we can find the value of R2 also.
+       Potentiometer is ideal voltmeter because it does not draw any current
+       from circuit, at the balance point.
+       (c)     To find the internal resistance of cell.
+               I st arrangement                  2nd arrangement
+
+
+
+
+                                                                     Page # 45
+               by first arrangement ’ = x1                       ...(1)
+               by second arrangement IR = x2
+                                  x 2                        '
+                         =         ,        also  =
+                                   R                       r 'R
+                            '   x 2                               x 1   x 2
+                              =                                        =
+                         r 'R    R                                r 'R    R
+                                  1   2 
+                        r’ =    R
+                               2 
+
+      (d)Ammeter and voltmeter can be graduated by potentiometer.
+      (e)Ammeter and voltmeter can be calibrated by potentiometer.
+18.   METRE BRIDGE (USE TO MEASURE UNKNOWN RESISTANCE)
+      If AB =  cm, then BC = (100 – ) cm.
+      Resistance of the wire between A and B , R  
+      [  Specific resistance  and cross-sectional area A are same for whole
+      of the wire ]
+               or      R =                    ...(1)
+      where  is resistance per cm of wire.
+
+
+
+
+      If P is the resistance of wire between A and B then
+                P              P = ()
+      Similarly, if Q is resistance of the wire between B and C, then
+                                  Q  100 – 
+                                 Q = (100 – )                   ....(2)
+                                       P     
+      Dividing (1) by (2),               =
+                                       Q   100  
+
+
+                                                                              Page # 46
+     Applying the condition for balanced Wheatstone bridge, we get R Q = P X
+                    Q                              100  
+            x=R                     or       X=            R
+                    P                                 
+     Since R and  are known, therefore, the value of X can be calculated.
+
+                           CAPACITANCE
+
+1.   (i)     q V                     q = CV
+             q : Charge on positive plate of the capacitor
+             C : Capacitance of capacitor.
+             V : Potential difference between positive and negative plates.
+     (ii)    Representation of capacitor :            ,   (
+                                                    1       Q2   QV
+     (iii)   Energy stored in the capacitor : U =     CV2 =    =
+                                                    2       2C    2
+
+                                  1             1
+     (iv)    Energy density =        r E2 = K E2
+                                  2             2
+             r = Relative permittivity of the medium.
+             K= r : Dielectric Constant
+                                             1
+             For vacuum, energy density =       E2
+                                             2 
+     (v)     Types of Capacitors :
+     (a)     Parallel plate capacitor
+                   0r A         0 A
+             C=             = K
+                     d              d
+             A : Area of plates
+             d : distance between the plates( << size of plate )
+     (b)     Spherical Capacitor :
+            Capacitance of an isolated spherical Conductor (hollow or solid )
+                        C= 4 r R
+                        R = Radius of the spherical conductor
+            Capacitance of spherical capacitor
+
+                                                                 b
+                                                                      1 2
+                                                                      a
+                       ab
+             C= 4
+                     (b  a )
+                                                                 b
+                                                                      K1 K2 K3
+                4 0K 2ab                                            a
+            C=
+                 (b  a)
+
+                                                                     Page # 47
+     (c)      Cylindrical Capacitor :  >> {a,b}
+
+
+
+                                                     2 
+              Capacitance per unit length =                    F/m                   b
+                                                    n(b / a) 
+
+     (vi)     Capacitance of capacitor depends on
+              (a)      Area of plates
+              (b)      Distance between the plates
+              (c)      Dielectric medium between the plates.
+     (vii)    Electric field intensity between the plates of capacitor
+                   V
+              E= 
+                   0     d
+              Surface change density
+                                                                               q2
+     (viii)   Force experienced by any plate of capacitor :              F=
+                                                                              2A 0
+
+2.   DISTRIBUTION OF CHARGES ON CONNECTING TWO CHARGED
+     CAPACITORS:
+     When two capacitors are C1 and C2 are connected as shown in figure
+
+
+
+
+     (a)      Common potential :
+                   C1V1  C 2 V2     Total ch arg e
+             V=     C1  C 2
+                                 = Total capaci tan ce
+
+                               C1
+     (b)      Q 1' = C1V =            (Q 1 + Q 2)
+                             C1  C 2
+                              C2
+              Q 2' = C2 V = C  C        (Q 1 +Q 2)
+                                1    2
+
+
+                                                                          Page # 48
+     (c)     Heat loss during redistribution :
+                             1 C1C 2
+             H = Ui – Uf =              (V1 – V2)2
+                             2 C1  C 2
+     The loss of energy is in the form of Joule heating in the wire.
+
+3.   Combination of capacitor :
+     (i)   Series Combination
+               1   1   1   1                                   1 1 1
+                                           V1 : V2 : V3      :  :
+              Ceq C1 C2 C3                                     C1 C2 C3
+               +Q        –Q +Q    –Q +Q       –Q
+               C1           C2       C3
+                    V1           V2       V3
+
+
+
+     (ii)    Parallel Combination :
+
+                 Q+ –Q
+                    C1
+
+                 Q+ –Q
+                    C2
+                 Q+ –Q
+                   C3
+
+
+                     V
+
+             Ceq = C1 + C2 + C3           Q1: Q2 :Q3 = C1 : C2 : C3
+
+
+4.   Charging and Discharging of a capacitor :
+     (i)    Charging of Capacitor ( Capacitor initially uncharged ):
+                   q = q0 ( 1 – e– t /)
+                                      R
+
+
+
+                          V               C
+
+
+
+
+             q0 = Charge on the capacitor at steady state
+             q0 = CV
+
+                                                                          Page # 49
+             Time constant = CReq.
+                  q0                    V –t/
+             I=         e – t /      e
+                                       R
+
+
+
+
+     (ii)    Discharging of Capacitor :
+             q = q0 e – t / 
+             q0 = Initial charge on the capacitor
+                  q0
+             I=         e –t/
+                   
+                                            q
+                       R
+                                            q0
+
+             C
+                                        0.37v0
+
+
+                                                         t
+5.   Capacitor with dielectric :
+     (i)    Capacitance in the presence of dielectric :
+                   K0 A
+             C=          = KC0
+                    d
+             +                                   +
+                 – – – – – – – – – – – – b
+
+             V       0           b0
+
+
+                + + + + + + + + + + + + + + + b
+              –                           –
+             C0 = Capacitance in the absence of dielectric.
+
+                                                              Page # 50
+                                     b      V
+     (ii)        Ein = E – Eind =  –  = K =
+                                   0   0    0  d
+
+                      
+                 E:      Electric field in the absence of dielectric
+                      0
+                 Eind : Induced (bound) charge density.
+                              1
+     (iii)       b = (1 –     ).
+                              K
+6.   Force on dielectric
+
+                                                            0b(K  1)V 2
+     (i)         When battery is connected             F
+                                                                 2d
+                  
+             b
+                      b
+
+                                     +
+                                             
+
+
+
+                                         F         d
+
+
+                                     –
+                          x
+                                                            Q2    dC
+     (ii)        When battery is not connected         F=
+                                                            2C2   dx
+
+
+
+
+     * Force on the dielectric will be zero when the dielectric is fully inside.
+
+
+
+
+                                                                            Page # 51
+                              ALTERNATING CURRENT
+1.   AC AND DC CURRENT :
+     A current that changes its direction periodically is called alternating cur-
+     rent (AC). If a current maintains its direction constant it is called direct
+     current (DC).
+
+
+
+
+3.   ROOT MEAN SQUARE VALUE:
+     Root Mean Square Value of a function, from t1 to t2, is defined as
+                   t2
+                         2
+                    f dt
+                   t1
+     f rms =                  .
+                   t 2  t1
+
+4.   POWER CONSUMED OR SUPPLIED IN AN AC CIRCUIT:
+
+
+                                               2
+                                               
+
+                                                 Pdt 1
+                                                o
+     Average power consumed in a cycle =              =       Vm m cos 
+                                                 2       2
+                                                 
+
+
+
+
+         Vm             m
+     =         .  . cos = Vrms rms cos.
+        2     2
+     Here cos is called power factor.
+                                                                        Page # 52
+5.   SOME DEFINITIONS:
+     The factor cos  is called Power factor.
+     m sin  is called wattless current.
+                                    Vm      Vrms
+     Impedance Z is defined as Z =      =
+                                     m     rms
+     L is called inductive reactance and is denoted by XL.
+      1
+        is called capacitive reactance and is denoted by XC.
+     C
+6.   PURELY RESISTIVE CIRCUIT:
+
+          v s Vm sin t
+     I=      =          = m sin t
+          R      R
+            Vm
+     m =
+            R
+              Vrms
+     rms =
+                R
+                                         2
+                                 V
+     <P> = Vrmsrmscos  rms
+                                     R
+7.   PURELY CAPACITIVE CIRCUIT:
+              Vm
+     I= =         cos t
+              1
+               C
+          Vm
+     =       cos t = m cos t.
+          XC
+               1
+     XC =        and is called capacitive reactance.
+              C
+                         v
+                 V
+                             T
+                                         t
+
+                     i
+                     I
+                                 t
+
+
+
+                                                               Page # 53
+     IC leads by v C by /2 Diagrammatically
+     (phasor diagram) it is represented as
+           m
+              .
+     Vm
+     Since º, <P> = Vrms rmscos 
+
+     MAGNETIC EFFECT OF CURRENT & MAGNETIC FORCE ON
+                    CHARGE/CURRENT
+
+1.   Magnetic field due to a moving point charge
+       q( v  r )
+     B 0 
+        4    r3
+
+                                                                     v
+                                                                         r
+2.   Biot-savart's Law
+
+                      
+          0I  d  r 
+     dB     
+          4  r 3 
+                        
+
+                                                                          1       P
+3.   Magnetic field due to a straight wire                               r 2
+
+            0 I
+     B=          (sin 1 + sin 2)
+            4 r
+                                                                
+
+4.   Magnetic field due to infinite straight wire
+                                                                         r      P
+
+        0 I
+     B=                                                         
+        2 r
+5.   Magnetic field due to circular loop
+
+                                                              0NI
+     (i)       At centre                                B=
+                                                              2r
+
+                                     0    NR2   
+                                                    
+     (ii)      At Axis         B = 2  2 2 3/2 
+                                      (R  x ) 
+
+
+                                                                     Page # 54
+6.    Magnetic field on the axis of the solenoid
+                             2                                         0 nI
+                                         1
+                                                                 B=           (cos 1 – cos 2)
+                                                                         2
+7.    Ampere's Law
+                                               
+                                              B.d   0I
+8.    Magnetic field due to long cylinderical shell
+
+               B = 0, r < R
+                       0 I
+               =            ,r  R
+                       2 r
+9.    Magnetic force acting on a moving point charge
+                   
+      a.    F  q (  B)
+            (i)                        ×    ×   ×  ×
+                      B                      ×                 ×                ×
+                                m                                          B×
+                             r                                  ×      × r       ×
+                                                                            ×
+                                qB                                               ×
+                                                                 ×      ×    ×
+                                2m
+                             T=
+                                 qB
+                                     
+                                                             m sin 
+               (ii)                                   r
+                                         B                   qB
+
+                             2m                                  2m cos 
+                             T=                      Pitch =
+                              qB                                     qB
+                            
+      b.                 
+               F  q (  B)  E         
+10.   Magnetic force acting on a current carrying wire
+            
+           
+      F  I  B   
+11.   Magnetic Moment of a current carrying loop
+      M=N·I·A
+12.   Torque acting on a loop
+        
+        MB
+
+
+                                                                                      Page # 55
+13.   Magnetic field due to a single pole
+         0 m
+      B=   ·
+         4 r 2
+14.   Magnetic field on the axis of magnet
+          0 2M
+      B=    ·
+         4 r 3
+15.   Magnetic field on the equatorial axis of the magnet
+         0 M
+      B=    ·
+         4 r 3
+16.   Magnetic field at point P due to magnet
+           0 M
+      B=            1  3 cos 2 
+           4 r 3
+
+                                             P
+
+
+                                r
+
+
+                           
+       S                                 N
+
+
+               ELECTROMAGNETIC INDUCTION
+                                                                    
+1.    Magnetic flux is mathematically defined as          =
+                                                                  B.ds
+2.    Faraday’s laws of electromagnetic induction
+                              d
+                        E=–
+                              dt
+3.    Lenz’s Law (conservation of energy principle)
+      According to this law, emf will be induced in such a way that it will oppose
+      the cause which has produced it.
+      Motional emf
+4.    Induced emf due to rotation
+      Emf induced in a conducting rod of length l rotating with angular speed 
+      about its one end, in a uniform perpendicular magnetic field B is 1/2 B 
+      2.
+                                                                     Page # 56
+     1.     EMF Induced in a rotating disc :
+     Emf between the centre and the edge of disc of radius r rotating in a
+                       Br 2
+     magnetic field B =
+                         2
+5.   Fixed loop in a varying magnetic field
+                                                        dB
+     If magnetic field changes with the rate               , electric field is generated
+                                                        dt
+                                                                       r dB
+     whose average tangential value along a circle is given by E=
+                                                                      2 dt
+     This electric field is non conservative in nature. The lines of force associ-
+     ated with this electric field are closed curves.
+6.   Self induction
+
+      =   (Nt )    (LIt )   Lt I .
+                                                        d ( N )    d ( LI )    LdI
+     The instantaneous emf is given as  =                                
+                                                           dt          dt        dt
+     Self inductance of solenoid = µ0 n2 r2.
+     6.1     Inductor
+               It is represent by
+               electrical equivalence of loop
+
+
+
+                                    
+
+
+
+                                                                            dI
+                                                                   VA  L       VB
+                                                                            dt
+
+                                                   1 2
+               Energy stored in an inductor =        L
+                                                   2
+7.   Growth Of Current in Series R–L Circuit
+     If a circuit consists of a cell, an inductor L and a resistor R and a switch S
+     ,connected in series and the switch is closed at t = 0, the current in the
+                                                  Rt
+     circuit I will increase as I =  (1  e L )
+                                    R
+
+                                                                               Page # 57
+      The quantity L/R is called time constant of the circuit and is denoted by .
+      The variation of current with time is as shown.
+                                          
+      1. Final current in the circuit =     , which is independent of L.
+                                          R
+
+
+
+
+      2. After one time constant , current in the circuit =63% of the final current.
+      3. More time constant in the circuit implies slower rate of change of current.
+8     Decay of current in the circuit containing resistor and inductor:
+      Let the initial current in a circuit containing inductor and resistor be 0.
+                                                Rt
+      Current at a time t is given as I = 0   e L
+                                                  1
+      Current after one time constant : I = 0 e =0.37% of initial current.
+
+9.    Mutual inductance is induction of EMF in a coil (secondary) due to
+      change in current in another coil (primary). If current in primary coil is I,
+      total flux in secondary is proportional to I, i.e. N  (in secondary)  I.
+                or       N  (in secondary) = M I.
+      The emf generated around the secondary due to the current flowing around
+      the primary is directly proportional to the rate at which that current changes.
+10.   Equivalent self inductance :
+
+                                                            VA  VB
+                                                       L              ..(1)
+                                                             dI / dt
+      1.       Series combination :
+               L = L1 + L2      ( neglecting mutual inductance)
+               L = L1 + L2 + 2M (if coils are mutually coupled and they have
+                                  winding in same direction)
+               L = L1 + L2 – 2M (if coils are mutually coupled and they have
+                                  winding in opposite direction)
+      2.       Parallel Combination :
+               1 1   1
+                               ( neglecting mutual inductance)
+               L L1 L 2
+
+                                                                          Page # 58
+      For two coils which are mutually coupled it has been found that M  L1L 2
+
+      or M =k L1L 2 where k is called coupling constant and its value is less
+      than or equal to 1.
+                                                 Magnetic            Core
+       E s Ns p
+                     where denota-                                         S
+       Ep Np  s ,
+      tions have their usual mean-
+      ings.                                 EP                              ES
+               NS > NP
+              ES > EP 
+      for step up transformer.           Primary                       Secondary
+                                           coil                           coil
+12.   LC Oscillations
+               1
+       2 
+              LC
+
+
+                      GEOMETRICAL OPTICS
+
+1.    Reflection of Light
+      (b)        i = r
+      1.3      Characteristics of image due to Reflection by a Plane
+      Mirror:
+      (a) Distance of object from mirror = Distance of image from the mirror.
+      (b) The line joining a point object and its image is normal to the reflecting
+      surface.
+      (c) The size of the image is the same as that of the object.
+      (d) For a real object the image is virtual and for a virtual object the image
+      is real
+2.    Relation between velocity of object and image :
+      From mirror property : xim = - xom , yim = yom and zim = zom
+      Here xim means ‘x’ coordinate of image with respect to mirror.
+      Similarly others have meaning.
+
+
+
+
+                                                                       Page # 59
+     Differentiating w.r.t time , we get
+             v (im)x = -v(om)x ;  v (im)y = v (om)y ;        v (im)z = v (om)z ,
+3.   Spherical Mirror
+                1 1 2 1
+                 + = =                         .....         Mirror formula
+                v u R f
+               x co–ordinate of centre of Curvature and focus of Concave
+               mirror are negative and those for Convex mirror are positive.
+               In case of mirrors since light rays reflect back in - X direction,
+               therefore -ve sign of v indicates            real image and +ve
+               sign of v indicates virtual image
+     (b)       Lateral magnification (or transverse magnification)
+                     h2                                     v
+               m=                              m =           .
+                     h1                                     u
+
+                                                    dv    v2 .
+     (d)       On differentiating (a) we get           =
+                                                    du    u2
+     (e)       On dif f erentiating (a) with respect to time we get
+
+                dv   v 2 du        dv
+                    2     ,where    is the velocity of image along Principal
+                dt   u dt          dt
+                          du
+               axis and      is the velocity of object along Principal axis. Negative
+                          dt
+               sign implies that the image , in case of mirror, always moves
+               in the direction opposite to that of object.This discussion is
+               for velocity with respect to mirror and along the x axis.
+     (f)       Newton's Formula:        XY = f 2
+               X and Y are the distances ( along the principal axis ) of the object
+               and image respectively from the principal focus. This formula can
+               be used when the distances are mentioned or asked from the
+               focus.
+                                                                        1
+     (g)       Optical power of a mirror (in Diopters) =
+                                                                        f
+               f = focal length with sign and in meters.
+     (h)       If object lying along the principal axis is not of very small size, the
+                                            v 2  v1
+               longitudinal magnification = u  u                    (it will always be inverted)
+                                                        2     1
+
+
+                                                                                     Page # 60
+4.   Refraction of Light
+                             speed of light in vacuum c
+     vacuum.                                        .
+                             speed of light in medium v
+     4.1           Laws of Refraction (at any Refracting Surface)
+                    Sin i
+     (b)                 = Constant for any pair of media and for light of a given
+                   Sin r
+                   wave length. This is known as Snell's Law. More precisely,
+
+                    Sin i   n   v   
+                          = 2 = 1 = 1
+                    Sin r   n1 v2  2
+     4.2     Deviation of a Ray Due to Refraction
+     Deviation () of ray incident at i and refracted at r is given by  = |i  r|.
+
+5.   Principle of Reversibility of Light Rays
+     A ray travelling along the path of the reflected ray is reflected along the
+     path of the incident ray. A refracted ray reversed to travel back along its
+     path will get refracted along the path of the incident ray. Thus the incident
+     and refracted rays are mutually reversible.
+7.   Apparent Depth and shift of Submerged Object
+     At near normal incidence (small angle of incidence i) apparent depth (d)
+     is given by:
+                d                               n i (R .I.of medium of incidence )
+     d=                         nrelative =
+           n relative                           n r (R.I.of medium of refraction )
+
+                              1 
+     Apparent shift = d 1  n 
+                              rel 
+     Refraction through a Composite Slab (or Refraction through a
+     number of parallel media, as seen from a medium of R. I. n0)
+     Apparent depth (distance of final image from final surface)
+             t1              t2             t3                       tn
+     =                  +            +              +......... +
+           n1 rel           n2 rel        n3 rel                   n n rel
+
+
+
+
+                                                                                     Page # 61
+                                 1               1                       n 
+     Apparent shift = t1  1            + t2  1         +........+ 1  n 
+                              n 1rel        n 2 rel                 n rel 
+                                                                                    
+8.   Critical Angle and Total Internal Reflection ( T. I. R.)
+                   nr
+     C = sin 1
+                   nd
+
+     (i)     Conditions of T. I. R.
+     (a)     light is incident on the interface from denser medium.
+     (b)     Angle of incidence should be greater than the critical
+             angle (i > c).
+9.   Refraction Through Prism
+     9.1     Characteristics of a prism
+
+
+
+
+                       = (i + e)  (r1 + r2) and r1 + r2 = A
+                       = i + e  A.
+     9.2      Variation of  versus i
+
+
+
+
+                                                                          Page # 62
+      (1)        There is one and only one angle of incidence for which the angle
+                 of deviation is minimum.
+      (2)        When  = min , the angle of minimum deviation, then i = e and
+                 r1 = r2, the ray passes symmetrically w.r.t. the refracting surfaces.
+                 We can show by simple calculation that min = 2imin – A
+                 where imin = angle of incidence for minimum deviation and r = A/2.
+
+
+                  n =
+                               sin
+                                   A  m
+                                       2
+                                             , where n =          n prism
+                      rel
+                                       
+                                  sin A2                 rel
+                                                               nsurroundings
+                 Alsomin = (n  1) A (for small values of  A)
+      (3)        For a thin prism ( A 10o) and for small value of i, all values of
+                                                                     nprism
+                  = ( nrel  1 ) A               where nrel =
+                                                                   nsurrounding
+10.   Dispersion Of Light
+      The angular splitting of a ray of white light into a number of components
+      and spreading in different directions is called Dispersion of Light. This
+      phenomenon is because waves of different wavelength move with same
+      speed in vacuum but with different speeds in a medium.
+      The refractive index of a medium depends slightly on wavelength also.
+      This variation of refractive index with wavelength is given by Cauchy’s
+      formula.
+                                               b
+      Cauchy's formula n () = a                    where a and b are positive constants
+                                               2
+      of a medium.
+      Angle between the rays of the extreme colours in the refracted (dispersed) light is
+      called angle of dispersion.
+      For prism of small ‘A’ and with small ‘i’ :              = (nv – nr)A
+      Deviation of beam(also called mean deviation)            = y = (ny – 1)A
+      Dispersive power () of the medium of the material of prism is given by:
+          n v  nr
+       = n 1
+             y
+
+      For small angled prism ( A 10o ) with light incident at small angle i :
+      n v  nr    v  r   
+       ny  1  =          = y
+                           y
+
+                   angular dispersion
+      =
+            deviation of mean ray (yellow)
+
+                                                                                  Page # 63
+               n v  nr
+      [ ny =            if ny is not given in the problem ]
+                   2
+             v  r   nv  nr          n v  nr
+      =             = n  1 [take ny =          if value of ny is not given in
+               y        y                  2
+      the problem]
+      nv, nr and ny are R. I. of material for violet, red and yellow colours respectively.
+
+11.   Combination of Two Prisms
+      Two or more prisms can be combined in various ways to get different
+      combination of angular dispersion and deviation.
+      (a)    Direct Vision Combination (dispersion without deviation)
+             The condition for direct vision combination is :
+
+                   n v nr         n v  n r 
+                           1 A               1 A  n y 1 A = ny 1 A
+                   2               2             
+      (b)        Achromatic Combination (deviation without dispersion.)
+                 Condition for achromatic combination is: (nv  nr) A = (nv  nr) A
+
+12.   Refraction at Spherical Surfaces
+      For paraxial rays incident on a spherical surface separating two media:
+                           n2  n   n n1
+                               1 = 2
+                            v   u     R
+      where light moves from the medium of refractive index n1 to the medium
+      of refractive index n2.
+
+      Transverse magnification (m) (of dimension perpendicular to principal axis)
+
+                                                                      v  R  v / n 2 
+      due to refraction at spherical surface is given by m =               =           
+                                                                      u  R  u / n1 
+13.   Refraction at Spherical Thin Lens
+      A thin lens is called convex if it is thicker at the middle and it is
+      called concave if it is thicker at the ends.
+      For a spherical, thin lens having the same medium on both sides:
+      1 1                 1   1                                nlens
+           = (nrel  1)                    where nrel =
+      v   u               R1 R2                              nmedium
+
+
+
+                                                                             Page # 64
+      1               1   1
+        = (nrel  1)       
+      f               R1 R2 
+
+      1 1     1
+           =             Lens Maker's Formula
+      v   u   f
+
+           v
+     m=
+           u
+                                               1 1 1 1
+     Combination Of Lenses:                        ...
+                                               F f1 f2 f3
+
+
+OPTICAL INSTRUMENT
+
+SIMPLE MICROSCOPE
+                          D
+      Magnifying power : U
+                              0
+
+                                               D
+      when image is formed at infinity M 
+                                               f
+                                                          D
+      When change is formed at near print D. MD  1 
+                                                          f
+
+COMPOUND MICROSCOPE
+     Magnifying power                          Length of Microscope
+           V0D 0
+      M                                       L = V0 + Ue
+           U0U e
+
+             V0D
+      M                                      L = V0 + f e
+             U0 f e
+
+             V0     D                                   D.f e
+      MD        1                          LD = V0  D  f
+             U0    f e                                    e
+
+
+
+
+                                                                  Page # 65
+Astronomical Telescope
+       Magnifying power                      Length of Microscope
+          f0
+       M=                                   L = f + ue.
+              e
+
+             f
+        M  0                               L = f0 + fe
+             fe
+
+             f      f                                 Df e
+        MD  0 1  e                     LD= f 0 + D  f
+             fe     D                                         e
+
+
+Terrestrial Telescope
+        Magnifying power                     Length of Microscope
+             f0
+        M                                   L= f 0 + 4f + Ue.
+             Ue
+
+             f
+        M  0                               L = f 0 + 4f + fe.
+             fe
+
+             f  f                                           Df e
+        MD  0 1  e                     LD = f 0 + 4f + D  f
+             fe     D                                              e
+
+Galilean Telescope
+       Magnifying power                      Length of Microscope
+             f0
+        M                                   L = f 0 - Ue.
+             Ue
+
+             f
+        M  0                               L = f 0 - fe.
+             fe
+
+             f      f                                  fe D
+        MD  0 1 – e                     LD = f 0 – D – f
+             fe      d                                     e
+
+
+Resolving Power
+                              1   2 sin 
+       Microscope R            
+                             d      
+                            1    a
+       Telescope. R          
+                             1.22
+
+                                                                         Page # 66
+                         MODERN PHYSICS
+
+   Work function is minimum for cesium (1.9 eV)
+                                 hc
+   work function W = h0 =
+                                 0
+   Photoelectric current is directly proportional to intensity of incident radiation.
+    ( – constant)
+
+   Photoelectrons ejected from metal have kinetic energies ranging from 0 to
+    KEmax
+    Here     KEmax = eVs                 Vs - stopping potential
+   Stopping potential is independent of intensity of light used (-constant)
+   Intensity in the terms of electric field is
+                  1
+             I=      E2.c
+                  2 0
+                                  h
+   Momentum of one photon is       .
+                                  
+   Einstein equation for photoelectric effect is
+                                          hc   hc
+             h = w0 + kmax                 =  + eVs
+                                               0
+
+                    12400
+   Energy E =              eV
+                    ( A 0 )
+   Force due to radiation (Photon) (no transmission)
+    When light is incident perpendicularly
+    (a)    a=1 r=0
+                  A              
+             F=      , Pressure =
+                   c              c
+    (b)      r = 1, a = 0
+                2A               2
+             F=      ,       P=
+                  c               c
+    (c)      when 0 < r < 1 and a + r = 1
+                  A              
+             F=      (1 + r), P =   (1 + r)
+                   c              c
+
+
+
+                                                                         Page # 67
+    When light is incident at an angle  with vertical.
+    (a)    a = 1, r = 0
+                 A cos                                       F cos    
+            F=            ,                             P=             =   cos2 
+                     c                                            A      c
+    (b)     r = 1, a = 0
+                 2A cos 2            2 cos2 
+            F=               ,      P=
+                      c                    c
+    (c)     0 < r < 1,         a+r=1
+                  cos 2 
+            P=             (1 + r)
+                     c
+   De Broglie wavelength
+                 h   h         h
+            =     =     =
+                mv P         2mKE
+   Radius and speed of electron in hydrogen like atoms.
+                   n2
+            rn =      a0                        a0 = 0.529 Å
+                   Z
+                 Z
+            vn =   v                            v 0 = 2.19 x 106 m/s
+                 n 0
+   Energy in nth orbit
+                           Z2
+            En = E1 .              E1 = – 13.6 eV
+                     n2
+   Wavelength corresponding to spectral lines
+
+               1        1    1
+                  =R  2  2
+                       n1 n2 
+    for Lyman series            n1 = 1         n2 = 2, 3, 4...........
+    Balmer                      n1 = 2         n2 = 3, 4, 5...........
+    Paschen                     n1 = 3         n2 = 4, 5, 6...........
+   The lyman series is an ultraviolet and Paschen, Brackett and Pfund series
+    are in the infrared region.
+                                             n(n  1)
+   Total number of possible transitions, is          , (from nth state)
+                                                2
+   If effect of nucleus motion is considered,
+                              n2 m
+              rn = (0.529 Å)       .
+                               Z     
+                                Z2          
+            En = (–13.6 eV)         2
+                                        .
+                                n           m
+
+                                                                            Page # 68
+    Here µ - reduced mass
+                   Mm
+            µ=           , M - mass of nucleus
+                 (M  m)
+   Minimum wavelength for x-rays
+                    hc      12400
+            min = eV = V (volt) Å
+                      0      0
+   Moseley’s Law
+              v = a(z – b)
+    a and b are positive constants for one type of x-rays (independent of Z)
+   Average radius of nucleus may be written as
+            R = R0A1/3,      R0 = 1.1 x 10–15 M
+            A - mass number
+   Binding energy of nucleus of mass M, is given by B = (ZMp + NMN – M)C2
+   Alpha - decay process
+              A
+              Z
+                X  Az 24 Y  24 He
+    Q-value is
+                                            
+           Q = m AZ X  m Az 24 Y  m 24 He C 2            
+   Beta- minus decay
+            A       A
+            Z
+              X  z 1 Y      
+                                 A
+    Q- value = [ m ( zA X)  m ( Z1 Y )] c 2
+   Beta plus-decay
+              A
+              z X
+                     AZ 1 Y + + + 
+                                                    A
+            Q- value = [ m ( zA X)  m ( Z1 Y )  2 me] c 2
+   Electron capture : when atomic electron is captured, X-rays are emitted.
+              A                        A
+              z X + e                               +
+                                    Z 1 Y
+                                                        A
+             Q - value = [ m ( zA X)  m ( Z1 Y )] c 2
+   In radioactive decay, number of nuclei at instant t is given by N = N0 e–t ,
+    -decay constant.
+   Activity of sample :           A = A0 e–t
+   Activity per unit mass is called specific activity.
+                       0.693
+   Half life : T1/2 =
+                         
+                           T1/ 2
+   Average life : Tav =
+                          0.693
+
+                                                                     Page # 69
+   A radioactive nucleus can decay by two different processes having half
+    lives t1 and t2 respectively. Effective half-life of nucleus is given by
+     1 1 1
+         .
+     t t1 t 2
+
+                            WAVE OPTICS
+    Interference of waves of intensity 1 and 2 :
+    resultant intensity,  = 1 + 2 + 2 1 2 cos () where,  = phase
+    difference.
+    For Constructive Interference :                           
+                                                        max =        1   2
+                                                                              2
+
+
+
+                                                         =     
+                                                                              2
+    For Destructive interference :                       min          1   2
+    If sources are incoherent                  = 1 + 2 , at each point.
+    YDSE :
+    Path difference, p = S2P – S1P = d sin 
+                                      dy
+    if      d<<D                  =
+                                      D
+    if       y << D
+    for maxima,
+    p = n                      y = n                n = 0, ±1, ±2 .......
+    for minima
+                             
+                 (2n  1) 2              n  1, 2, 3.............
+    p =    p = 
+                  (2n  1)               n  -1, - 2, - 3........
+                            2
+                             
+                   (2n  1) 2            n  1, 2, 3.............
+            y= 
+                    (2n  1)             n  -1, - 2, - 3.......
+                            2
+                            D
+    where, fringe width  =
+                             d
+    Here,  = wavelength in medium.
+                                           d
+    Highest order maxima :          nmax =  
+                                           
+    total number of maxima = 2nmax + 1
+                                            d 1
+    Highest order minima :          nmax =   
+                                            2
+    total number of minima = 2nmax.
+                                                                                  Page # 70
+                                                                             2
+Intensity on screen :           = 1 + 2 + 2  1 2 cos () where,  =      p
+                                                                             
+                               
+If     1 = 2,  = 41 cos2     
+                              2 
+YDSE with two wavelengths 1 & 2 :
+The nearest point to central maxima where the bright fringes coincide:
+       y = n11 = n22 = Lcm of 1 and 2
+
+The nearest point to central maxima where the two dark fringes
+coincide,
+                  1            1
+        y = (n1 – ) 1 = n2 – ) 2
+                  2            2
+Optical path difference
+        popt = p
+               2         2
+         =      p =                  popt.
+                       vacuum
+                          D           B
+         = ( – 1) t.      = ( – 1)t .
+                          d           
+
+YDSE WITH OBLIQUE INCIDENCE
+In YDSE, ray is incident on the slit at an inclination of 0 to
+the axis of symmetry of the experimental set-up
+
+
+
+                    S1                           P1
+                          1
+
+                     0            2            O
+           dsin0   S2                           P2
+
+                                                 B0
+                                            O'
+We obtain central maxima at a point where, p = 0.
+        or     2 = 0.
+This corresponds to the point O’ in the diagram.
+Hence we have path difference.
+     d(sin 0  sin )  for points above O
+     
+      d(sin 0  sin )  for points between O & O'
+p =                                                             ... (8.1)
+     d(sin   sin  )  for points below O'
+                    0
+
+                                                                      Page # 71
+THIN-FILM INTERFERENCE
+for interference in reflected light          2d
+
+   n                 for destructiv e interference
+   
+=        1
+   (n  2 )         for constructi ve interference
+for interference in transmitted light         2d
+
+  n                   for constructive interference
+  
+=      1
+  (n  2 )            for destructive interference
+  
+                            Polarisation
+        = tan .(brewster's angle)
+          +  r = 90°(reflected and refracted rays are mutually
+         perpendicular.)
+        Law of Malus.
+         I = I 0 cos2
+         I = KA2 cos2
+        Optical activity
+
+                     
+         t 
+               C
+                    LC
+          = rotation in length L at concentration C.
+
+                             Diffraction
+        a sin  = (2m + 1) /2 for maxima.              where m = 1, 2, 3 ......
+
+                    m
+        sin  =       , m =  1,  2,  3......... for minima.
+                     a
+
+                                              2d
+        Linear width of central maxima =
+                                               a
+
+                                               2
+        Angular width of central maxima =
+                                                a
+
+
+
+                                                                    Page # 72
+                                2
+                 sin  / 2                         a sin 
+          0                   where  =
+                 /2                                  
+
+       Resolving power .
+
+                   
+        R =  –   
+             2   1
+
+
+
+                          1   2
+        where ,                  ,  = 2 - 1
+                             2
+
+
+                           GRAVITATION
+GRAVITATION :           Universal Law of Gravitation
+            m1 m 2            m m
+       F          or F = G 1 2 2
+              r2                 r
+where G = 6.67 × 10–11 Nm2 kg–2 is the universal gravitational constant.
+
+Newton's Law of Gravitation in vector form :
+     Gm1m2                        Gm1m2
+F12 =       r̂12        & F2 1 =
+       r2                              r2
+                               G m1 m2
+Now r̂12   r̂21 , Thus F21             r̂12 .
+                                  r2
+Comparing above, we get F12   F21
+                             F     GM
+Gravitational Field             = 2 E=
+                            m       r
+Gravitational potential : gravitational potential,
+                  GM                        dV
+        V=–          .              E=–        .
+                   r                        dr
+                                      GM                           GM r
+1.      Ring.      V=                2      2 1/ 2   &    E=                      r̂
+                          x or (a  r )                         (a  r 2 )3 / 2
+                                                                  2
+
+                      GM cos 
+        or E = –
+                           x2
+
+
+                                                                                  Page # 73
+        Gravitational field is maximum at a distance,
+        r=± a                 2 and it is – 2GM 3 3 a 2
+        2.               Thin Circular Disc.
+
+                  1                                                
+    2GM  2 2 2       
+V=     2   a  r   r            & E=–
+                                              2GM 
+                                                  2 
+                                                      1
+                                                            r       
+                                                                 1 = –
+                                                                        2GM
+                                                                            1  cos 
+     a                                      a                        a2
+        3.               Non conducting solid sphere
+                                                     r 2  a 2 2          
+                         (a) Point P inside the sphere. r < a, then
+       GM                                   GM r                                         3GM
+V=         3
+                (3a 2  r 2 ) & E = –      , and at the centre V = –                         and E = 0
+       2a                              a3                                                 2a
+                         (b) Point P outside the sphere .
+                                   GM             GM
+                         r > a, then V = 
+                                         & E=– 2
+                                    r             r
+        4.    Uniform Thin Spherical Shell / Conducting solid sphere
+              (a)      Point P Inside the shell.
+                                 GM
+              r < a , then V =        &       E=0
+                                  a
+              (b)      Point P outside shell.
+                                 GM              GM
+              r > a, then V =         &       E=– 2
+                                  r                r
+        VARIATION OF ACCELERATION DUE TO GRAVITY :
+        1.    Effect of Altitude
+                                    GMe                         2
+                                                         h                          2h 
+                       gh =                     = g 1                ~   g 1          when h << R.
+                               R e  h2             Re 
+                                                            
+                                                                                      R e 
+
+                                                               d 
+        2.               Effect of depth           gd = g 1    
+                                                                  
+                                                            Re 
+        3.               Effect of the surface of Earth
+                         The equatorial radius is about 21 km longer than its polar radius.
+                                                GMe
+                         We know, g =                  Hence gpole > gequator.
+                                                R 2e
+        SATELLITE VELOCITY (OR ORBITAL VELOCITY)
+                                            1                  1
+                             GM e  2       g R 2e  2
+                       v0 =             =              
+                             R e  h     R e  h 
+
+                                                                                               Page # 74
+     When h << Re then v 0 =        gRe
+                                           3  –1           1
+          v0 =9.8  6.4  10 6 = 7.92 × 10 ms = 7.92 km s
+     Time period of Satellite
+                                              1
+                                          3
+          2 R e  h     2  R e  h  2
+     T=              1
+                         =               
+                           R e     g    
+          g R 2e  2
+                      
+          R e  h 
+     Energy of a Satellite
+          GMem                GMem                                 GM e m
+     U=                K.E. =         ; then total energy E = –
+              r                  2r                                  2R e
+     Kepler's Laws
+     Law of area :
+     The line joining the sun and a planet sweeps out equal areas in equal
+     intervals of time.
+                                          1
+                                            r (rd)
+                         area swept       2            1 2 d
+     Areal velocity =                 =             =7   r      = constant .
+                            time              dt       2   dt
+             1 2                                         T2
+     Hence     r  = constant. Law of periods :                 = constant
+             2                                          R3
+
+     FLUID MECHANICS & PROPERTIES OF MATTER
+     FLUIDS, SURFACE TENSION, VISCOSITY & ELASTICITY :
+                                    f   F          A
+1.   Hydraulic press.          p=         or F   f .
+                                    a A            a
+     Hydrostatic Paradox       PA = PB = PC
+     (i) Liquid placed in elevator : When elevator accelerates upward with
+     acceleration a0 then pressure in the fluid, at depth ‘h’ may be given by,
+                               p = h [g + a0]
+
+
+     and force of buoyancy, B = m (g + a0)
+
+     (ii) Free surface of liquid in horizontal acceleration :
+                         a0
+             tan  =
+                          g
+                                                                     Page # 75
+     p1 – p2 =  a0     where p1 and p2 are pressures at points 1 & 2.
+                       a 0
+     Then h1 – h2 =
+                        g
+     (iii) Free surface of liquid in case of rotating cylinder.
+
+
+             v2    2r 2
+     h=         =
+             2g    2g
+     Equation of Continuity
+
+     a1v1 = a2v2
+     In general av = constant .
+
+
+     Bernoulli’s Theorem
+
+             P   1 2
+     i.e.      +   v + gh = constant.
+                2
+                                                        2gh
+                                                            2
+     (vi) Torricelli’s theorem – (speed of efflux) v= 1  A 22 ,A2 = area of hole
+                                                          A1
+     A1 = area of vessel.
+                                                  restoring force   F
+     ELASTICITY & VISCOSITY : stress = area of the body  A
+
+                   change in configuration
+     Strain,  =
+                    original configuration
+                                     L
+     (i)       Longitudinal strain =
+                                      L
+                                     V
+     (ii)      v = volume strain =
+                                      V
+                                             x
+     (iii)     Shear Strain : tan  or  =
+                                             
+                                             F/ A    FL
+1.   Young's modulus of elasticity Y =             
+                                             L / L AL
+                                           1                     1
+     Potential Energy per unit volume =      (stress × strain) =   (Y × strain2 )
+                                           2                     2
+     Inter-Atomic Force-Constant        k = Yr0.
+                                                                     Page # 76
+                                                     dv             dv
+        Newton’s Law of viscosity,            F A      or F = – A
+                                                     dx             dx
+                                                                    2 r 2 (  )g
+        Stoke’s Law      F = 6 r v.       Terminal velocity =
+                                                                    9       
+        SURFACE TENSION
+                                Total force on either of the imaginary line (F )
+        Surface tension(T) =                 Length of the line ( )             ;
+                                 W
+                         T=S=
+                                  A
+        Thus, surface tension is numerically equal to surface energy or work
+        done per unit increase surface area.
+                                          4T
+        Inside a bubble :         (p – pa) =  = pexcess ;
+                                           r
+                                          2T
+        Inside the drop :      (p – pa) =    = pexcess
+                                           r
+                                                  2T
+        Inside air bubble in a liquid :(p – pa) =      = pexcess
+                                                    r
+                                          2T cos 
+        Capillary Rise            h=
+                                            rg
+
+                              SOUND WAVES
+(i)     Longitudinal displacement of sound wave
+         = A sin (t – kx)
+(ii)    Pressure excess during travelling sound wave
+                  
+        Pex =  B     (it is true for travelling
+                  x
+                 = (BAk) cos(t – kx)
+        wave as well as standing waves)
+        Amplitude of pressure excess = BAk
+                             E
+(iii)   Speed of sound C =
+                             
+        Where E = Ellastic modulus for the medium
+               = density of medium
+                                                     Y
+        –       for solid                     C=
+                                                     
+
+                                                                            Page # 77
+       where Y = young's modulus for the solid
+                                   B
+       –       for liquid              C=
+                                   
+       where B = Bulk modulus for the liquid
+                                     B     P       RT
+       –       for gases                
+                                       C=       
+                                                  M0
+       where M0 is molecular wt. of the gas in (kg/mole)
+       Intensity of sound wave :
+
+                 2 2   2
+                           Pm2
+       <> = 2 f A v =                                 <>    Pm2
+                           2v
+                                                 
+(iv)   Loudness of sound :       L = 10 log10    dB
+                                                0
+       where I 0 = 10–12 W/m 2 (This the minimum intensity human ears can
+       listen)
+                                                            P
+       Intensity at a distance r from a point source =  
+                                                           4r 2
+       Interference of Sound Wave
+       if       P1 = pm1 sin (t – kx 1 + 1)
+                P2 = pm2 sin (t – kx 2 + 2)
+       resultant excess pressure at point O is
+                p = P1 + P2
+                p = p0 sin (t – kx + )
+                            2      2
+               p0 =        pm 1
+                                 pm 2
+                                        2pm1 p m2 cos 
+       where  = [k (x 2 – x 1) + (1 – 2)]
+       and     I = I 1 + I 2 + 2 1  2
+(i)    For constructive interference
+        = 2n and  p0 = pm1 + pm2 (constructive interference)
+(ii)   For destructive interfrence
+        = (2n+ 1) and  p0 = | pm1 – pm2 | (destructive interference)
+                                                   2
+       If  is due to path difference only then  =    x.
+                                                    
+       Condition for constructive interference : x = n
+                                                                     
+       Condition for destructive interference : x = (2n + 1)         
+                                                                     2
+                                                                           Page # 78
+(a)     If    pm1 = pm2 and 
+              resultant p = 0 i.e. no sound
+(b)    If     pm1 = pm2 and  = 0 , 2, 4, ...
+              p0 = 2pm & I 0 = 4I 1
+              p0 = 2pm1
+Close organ pipe :
+   v 3v 5v            (2n  1)v
+f=    , , ,..........                         n = overtone
+   4 4 4              4
+Open organ pipe :
+   v 2v 3v            nV
+f=    , , ,..........
+   2 2 2           2
+Beats : Beatsfrequency = |f 1 – f 2|.
+Doppler’s Effect
+                                                     vv   0
+        The observed frequency,               f = f  v  v 
+                                                           s 
+
+                                                      v  vs 
+        and            Apparent wavelength     =          
+                                                      v 
+
+              ELECTRO MAGNETIC WAVES
+Maxwell's equations
+
+ E  dA  Q /    0                  (Gauss's Law for electricity)
+
+ B  dA  0                          (Gauss's Law for magnetism)
+
+             – d B
+ E  d  dt                         (Faraday's Law)
+
+                               d E
+ B  d   i   
+             0 c       0   0
+                                dt
+                                      (Ampere-Maxwell Law)
+
+Oscillating electric and magnetic fields
+E= Ex(t) = E0 sin (kz - t)
+           z                   z t 
+= E0 sin 2  – vt  = E0 sin 2  – T 
+                                      
+E0/B0 = c
+
+c = 1/  0  0         c is speed of light in vaccum
+
+v  1/               v is speed of light in medium
+
+                                                                   Page # 79
+                U energy transferred to a surface in time t is U, the magnitude of
+             p
+                 c
+            the total momentum     delivered to this surface (for complete
+            absorption) is p
+            Electromagnetic spectrum
+       Type         Wavelength                   Production                     Detection
+                      range
+       Radio          > 0.1m             Rapid    acceleration    and    Receiver's aerials
+                                         decelerations of electrons in
+                                         aerials
+     Microwave      0.1m to 1mm          Klystron value or magnetron     Point contact diodes
+                                         value
+     Infra-red     1mm to 700nm          Vibration of atoms and          Thermopiles Bolometer,
+                                         molecules                       Infrared   photographic
+                                                                         film
+       Light         700nm to            Electrons in atoms emit light   The eye, photocells,
+                      400nm              when they move from one         Photographic film
+                                         energy level to a lower
+                                         energy
+     Ultraviolet   400nm to 1nm          Inner shell electrons in        photocells photographic
+                                         atoms moving from one           film
+                                         energy level to a lower level
+                               –3
+      X-rays       1nm to 10        nm   X-ray tubes or inner shell      Photograpic film, Geiger
+                                         electrons                       tubes, lonisation chamber
+                         –3
+      Gamma          < 10 nm             Radioactive decay of the        do
+       rays                              nucleus
+
+
+
+
+                          ERROR AND MEASUREMENT
+1.          Least Count
+
+
+
+            mm.scale      Vernier   Screw gauge Stop Watch Temp thermometer
+            L.C =1mm      L.C=0.1mm L.C=0.1mm L.C=0.1Sec L.C=0.1°C
+2.          Significant Figures
+                     Non-zero digits are significant
+                     Zeros occurring between two non-zeros digits are significant.
+                     Change of units cannot change S.F.
+                     In the number less than one, all zeros after decimal point and to
+                    the left of first non-zero digit are insignificant
+                     The terminal or trailing zeros in a number without a decimal
+                    point are not significant.
+                                                                            Page # 80
+3.   Permissible Error
+             Max permissible error in a measured quantity = least count of
+            the measuring instrument and if nothing is given about least count
+            then Max permissible error = place value of the last number
+             f (x,y) = x + y then (f)max = max of (  X  Y)
+                                                     f 
+             f (x,y,z) = (constant) xa yb zc then  
+                                                     f  max
+                           x    y    z 
+             = max of   a x  b y  c z 
+                                           
+
+4.   Errors in averaging
+              Absolute Error an = |amean -an|
+                                             n      
+                                             | a | 
+              Mean Absolute Error amean =      i  n
+                                             i1    
+                                  a mean
+              Relative error =   a mean
+                                  a mean
+              Percentage error = a       ×100
+                                    mean
+
+5.   Experiments
+             Reading of screw gauge
+            Thicknes of object  Re ading of screw gauge
+                main   circular 
+                                   Least 
+               scale    scale         
+                reading   reading  count 
+                                  
+
+                                                           pitch
+             least count of screw gauge =
+                                              No. of circular scale division
+              Vernier callipers
+             Thicknes of object  Re ading of vernier calliper
+                main   vernier 
+                                   Least 
+               scale    scale         
+                reading   reading  count 
+                                  
+
+             Least count of vernier calliper = 1 MSD –1 VSD
+
+                                                                      Page # 81
+                   PRINCIPLE OF COMMUNICATION
+
+Transmission from tower of height h
+
+
+
+
+         the distance to the horizon dT =       2RhT
+
+         dM =    2RhT  2RhR
+
+Amplitude Modulation
+        The modulated signal cm (t) can be written as
+                               A c                   A c
+        cm(t) = Ac sin ct +        cos (C - m) t –      cos (C + m)
+                                2                      2
+                                      Change in amplitude of carrier wave kA m
+         Modulation index ma                                            
+                                       Amplitude of original carrier wave   Ac
+        where k = A factor which determines the maximum change in the
+        amplitude for a given amplitude Em of the modulating. If k = 1 then
+                 A m A max – A min
+        ma =        
+                 Ac   A max – A min
+         If a carrier wave is modulated by several sine waves the total modulated
+
+        index mt is given by mt =      m12  m22  m23  .........
+         Side band frequencies
+        (f c + f m) = Upper side band (USB) frequency
+       (fc - f m) = Lower side band (LBS) frequency
+
+         Band width = (fc + fm) - (f c - f m) = 2fm
+                                         2
+                                       Vrms
+         Power in AM waves : P 
+                                        R
+                                       2
+                                Ac 
+                                   
+        (i) carrier power         2   A2
+                          Pc         c
+                                  R    2R
+
+
+                                                                           Page # 82
+                                                              2
+                                              ma A c    ma A c 
+                                                                  2 2
+        (ii) Total power of side bands Psb =  2 2        2 2  ma A c
+                                                                  
+                                                 R          2R        4R
+
+                                                         A c2  ma2 
+        (iii) Total power of AM wave PTotal = Pc + Pab = 2R  1  2 
+                                                                     
+
+             Pt  ma2           Psb     ma2 / 2
+        (iv) P    1              
+              c
+                  
+                       2  and Pt     ma2 
+                                       1       
+                                             2 
+                                       
+        (v) Maximum power in the AM (without distortion) will occur when
+        ma = 1 i.e., Pt = 1.5 P = 3Pab
+
+        (vi) If Ic = Unmodulated current and It = total or modulated current
+
+            Pt   2t   t           m2 
+         P    2  
+                                1  a 
+                 c                  2 
+             c           c       
+Frequency Modulation
+                                                                      Em
+         Frequency deviation  = = (fmax - fc) = f c - fmin = kf .
+                                                                      2
+         Carrier swing (CS) = CS = 2 × f
+         Frequency modulation index (mf)
+                   fmax – fc fc – fmin k f Em
+        =. mf = f     f
+                             
+                                 f
+                                       
+                                           f
+                  m        m            m           m
+         Frequency spectrum = FM side band modulated signal consist of infi-
+        nite number of side bands whose frequencies are (fc ± f m), (f c ± 2f m),
+        (f c ± 3fm).........
+                             (f )max
+         Deviation ratio = (f )
+                               m max
+                              ( f )actual
+ Percent modulation , m = (f )
+                                     max
+
+
+
+
+                                                                           Page # 83
+                               SEMICONDUCTOR
+
+Conductivity and resistivity
+                      P (– m)                                     (–1m–1)
+      Metals           10–2 -10–6                                    102 – 108
+
+        semiconductors 10–5 -10–6                                    105 – 10–6
+
+        Insulators          1011 –1019                               10–11 – 10–19
+Charge concentration and current
+       [ n = e]  In case of intrinsic semiconductors
+        P type              n >> e
+        i = ie + ih
+         e n = i2
+         Number of electrons reaching from valence bond to conduction bond.
+        = A T 3 / 2 e – Eg / 2kT (A is positive constant)
+          = e ( e me + n n)
+        for  hype               n = Na >> e.
+        for  – type             e = Na >> h
+                                                                                  V
+         Dynamic Resistance of P-N junction in forward biasing =
+                                                                                  
+Transistor
+         CB amplifier
+                                 Samll change in collector current (ic )
+        (i) ac current gain c = Samll change in collector current ( i )
+                                                                                  e
+
+                                   Collector current (ic )
+        (ii) dc current gain dc = Emitter current (i ) value of dc lies
+                                                      e
+        between 0.95 to 0.99
+                                Change in output voltage ( V0 )
+        (iii) Voltage gain AV = Change in input voltage ( V )
+                                                                     f
+        AV = aac × Resistance gain
+                          Change in output power ( P0 )
+        (iv) Power gain = Change in input voltage ( P )
+                                                                 C
+         Power gain = a2ac × Resistance gain
+        (v) Phase difference (between output and input) : same phase
+        (vi) Application : For High frequency
+
+
+                                                                                      Page # 84
+CE Amplifier
+                                    i c 
+        (i) ac current gain ac =  i  VCE = constant
+                                    b
+
+                                   ic
+        (ii) dc current gain dc = i
+                                    b
+
+                                  V0
+        (iii) Voltage gain : AV = V = ac × Resistance gain
+                                    i
+
+                          P0
+        (iv) Power gain = P = 2ac × Resistance
+                                i
+        (v) Transconductance (gm) : The ratio of the change in collector in
+        collector current to the change in emitter base voltage is called trans
+                               i c                      AV
+        conductance i.e. gm = V             . Also gm = R RL = Load resistance.
+                                        EB                L
+
+                                                               
+         Relation between  and  :                or  =
+                                               1–            1  
+         (v) Transconductance (gm) : The ratio of the change in collector in collec-
+tor current to the change in    emitter base voltage is called trans conductance
+i.e. gm = . Also gm = RL = Load resistance.
+
+
+
+
+                                                                         Page # 85
+ROUGH WORK
+
+
+
+
+             Page # 86
+

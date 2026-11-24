@@ -1,0 +1,674 @@
+(11)    Red Phosphorus and HI
+        Almost all functional groups contaning compounds converts into
+        corresponding alkane by red P + HI.
+        • R–CH2OH  R – CH3                     • R–CHO  R – CH3
+        • R2CO  R2CH2 (Alkane)
+(12)    DIABAL-H reduction
+                       DIBAL H
+                         RCH=O + R’OH
+                     
+                         Cold
+
+
+                   DIBAL H
+        R–CN   
+                    R–CH=O
+
+At ordinary temperature esters reduced to alcohols but at low temperature esters
+reduced to aldehyde.
+
+
+ Points to remember in Oxidation Reaction
+(1)     KMnO4 (in both medium) or
+        K2Cr2O7 (in acidic medium)
+        Aldehyde           Acid
+
+                                                                     Page # 132
+      1° Alcohol        Acid
+      2° Alcohol        Ketone
+      3° Alcohol        No reaction
+
+      Alkene :              R2C=O + R’COOH
+
+      Alkyne : R–CC–R’  RCOOH + R’COOH
+      Oxidation of aromatic side chain :
+
+
+                     
+
+(2)   PCC (Pyridinium chloro chromate)
+      CrO3/HCl/Pyridine
+      1° ROH  Aldehyde
+      2° ROH  Ketone
+      3° ROH  No reaction
+
+(3)   Cu/573 K
+      1°Alcohol  Aldehyde
+      2° Alcohol  Ketone
+      3° Alcohol  Alkene
+
+(4)   HIO4 (Periodic Acid)
+      Condition : Vicinal diol, - Hydroxy ketone &
+      -diketone can oxidise by HIO4
+
+
+                    2
+
+
+
+                    –COOH +
+
+
+
+                  2 –COOH
+
+                                                      Page # 133
+(5) Baeyer’s reagent and OsO4 + NaHSO3
+                                         stereospecific syn addition
+
+
+
+        –C  C– 
+
+(6) Baeyer–Villiger oxidation
+  (m-CPBA or CH3CO3H)
+                     CH CO H
+                      3 
+                        3
+                    
+
+        Priority of shift (O accepting aptitude)
+        R’ = Ph > Ethyl > Methyl
+
+(7) Prilezhaev reaction
+                    MCPBA
+                    
+
+        Anti hydroxylation :
+                                    OH
+                           
+                     H O
+                   3  –C–C–
+                                 OH
+
+(8) oxidation by HNO3
+        Aldehyde                Acid
+        1° Alcohol              Acid
+        2° Alcohol              no recation
+        3° Alcohol              No reaction
+
+(9) oxidation by MnO2
+        1° Alcohol              Aldehyde
+        2° Alcohol              Ketone
+       3° Alcohol         No reaction
+Note : Only allylic and benzylic alcohols are oxidised by MnO2.
+
+                                                                          Page # 134
+ Points to remember in Aldehyde & ketone
+        Aldol condensation :
+        Carbonyl compounds having acidic sp3 -H shows this reaction in presence
+        of dil. NaOH or dil. acid.
+
+               H
+                |                   OH
+                         Dil        |             H , 
+        2CH3  C  O NaOH
+                              CH  C  CH  CHO    CH3 CH  CHCHO
+                                 3        2        H2O
+                                    |
+                                    H
+        Crossed aldol condensation
+                           Dil. NaOH                     H / H2O
+(i)     CH3CHO + HCHO    HOCH2–CH2–CHO   CH2=CH–CHO
+
+                               Dil. NaOH            2        H / H O
+(ii)    CH3COCH3 + HCHO    CH3CO–CH2CH2OH  
+                                                                
+                                                                    CH3CO–CH=CH2
+        Cannizzaro reaction :
+        Carbonyl compounds not having sp3-H shows following disproportion reaction
+             O
+             ||
+        2H  C  H  NaOH           CH3  OH      +      HCOONa
+                       (50%)
+
+        2 C6H5 CHO + NaOH  C6H5CH2OH + C6H5 COONa
+                     (50%)                Sol. benzoate
+        Crossed Cannizzaro reaction :
+
+                      + HCHO + NaOH                                  + HCOONa
+                                   (50%)                                 Sod. formate
+        Formation of hydrzones and azines
+
+                                   NHNH2                      CO
+                                           –H2O
+       C=O + NH2NH2            C                  C= NNH2               C= N–N = C
+                                   OH
+
+        Perkin reaction :
+        When benzaldehyde (or any other aromatic aldehyde) is heated with the
+
+                                                                           Page # 135
+anhydride of an aliphatic acid (containing two -hydrogen atoms) in the
+presence of its sodium salt, condensation takes place to form a
+-arylacrylic acid ; e.g., with acetic anhydride and sodium acetate, cinnamic
+acid is formed.
+                     CH3 CO 2Na
+C6H5CHO + (CH3CO)2O    C6H5CH = CHCO2H
+Mechanism :
+                                      –
+CH3COOCOCH3 + CH3CO2–                 C H2COOCOCH3  CH3CO 2H
+
+    O                                  O
+                                                            H+
+C6H5C + CH2COOCOCH3                C6H5CCH2COOCOCH3
+    H                                  H
+    OH
+                       –H O                                 H O
+C6H5CCH2COOCOCH3  2 C6H5CH=CHCOOCOCH3 2
+                                            
+    H
+                                             C6H5CH = CHCO2H + CH3CO2H
+
+Haloform reaction :
+Acetaldehyde and methylalkyl ketones react rapidly with halogen (Cl2, Br2 or
+I2) in the presence of alkali to give haloform and acid salt.
+       O                      O
+       ||                     ||
+                Br / NaOH
+   R  C  CH3 2   R  C  ONa  CHBr3 (Bromoform)
+
+                                O
+                                ||
+In this reaction – CH3 of CH3  C  group is converted into haloform as it
+contains acidic hydrogen atom and rest-part of alkyl methyl ketone give acid
+salt having carbon atom corresponding to alkyl ketone.
+Preparation of haloform from methylketone involves two steps.
+(a) Halogenation
+       O                  O
+       ||                 ||
+                Br2
+   R  C  CH3    R  C  CBr3 (Halogenation)
+
+
+
+
+                                                                  Page # 136
+      (b) Alkalihydrolysis
+             O                           O
+             ||                          ||
+                       NaOH
+         R  C  CBr3   CHBr3 + R  C  ONa (Alkalihydrolysis)
+
+                                                                         O
+                                                                         ||
+      Note : This reaction is used to distinguish the presence of CH 3  C   group.
+      Other reactions :
+
+
+
+
+(1)
+
+
+
+
+(2)
+
+
+
+
+(3)
+
+
+
+
+                                                                        Page # 137
+(4)
+
+
+
+
+(5)
+
+
+
+
+(6)
+
+
+
+
+      Page # 138
+ Points to remember in Carboxylic acid & Derivative
+Summary of reactions of carboxylic acids :
+
+
+
+
+                                                Page # 139
+Summary of reactions of acid halide
+
+
+
+
+Summary of reaction of amide:
+
+
+
+
+                                      Page # 140
+Summary of reaction of esters :
+
+
+
+
+ Points to remember in Aromatic Compounds
+Electrophilic aromatic substitution :
+        (a) Bromination of Benzene :
+        Bromination follows the general mechanism for electrophilic aromatic
+        substitution. Bromine itself is not sufficiently electrophilic to react with benzene,
+        but a strong Lewis acid such as FeBr3 catalyzes the reaction.
+        Step 1 : Formation of a stronger electrophile.
+                                                            
+                          : :
+
+
+
+
+                                                     : :
+
+                                                           : :
+
+                                                                 :
+                                : :
+
+
+
+
+                          :Br – Br : + FeBr3         :Br – Br – FeBr3
+
+        Step 2 : Electrophilic attack and formation of the sigma complex.
+    H
+H         H    +
+              : :
+
+                    : :
+
+
+
+
+              :Br – Br: FeBr3
+                                                                             + FeBr4¯
+H         H
+    H
+
+
+
+
+                                                                                 Page # 141
+Step 3 : Loss of a proton gives the products.
+                                                                H
+                                                           H         Br
+                                                                           + HBr + FeBr3
+                                                            H        H
+                                                               H
+                                                           bromobenzene
+
+                                      T .S1
+         reactants                                  T .S2
+               + Br2
+               + FeBr3
+                                                H
+energy                                          Br¯FeBr4
+                                          +
+                                 intermediate                             products
+                                                                                     Br + HBr
+                     -10.8 kcal/mol                                                  + FeBr 3
+
+
+
+                            reaction coordinate
+
+
+
+(b) Nitration :
+
+                                                                                     H3 O  +
+
+                                                                                                         H
+                                                                                           +
+                                                                                     NO2                 NO2
+                                                                                                     +
+                                                                    ( -complex)
+                                                                                                ( - complex)
+
+
+
+
+                       H+ +
+
+
+(c) Sulphonation :
+The electrophilic reagent, SO3, attacks the benzene ring to form the
+intermediate carbocation.
+           2H2SO4          SO3 +      +
+
+
+
+
+                                                                                                     Page # 142
+(d) Friedel Craft reaction :
+Alkylation mechanism :
+(i)
+
+
+(ii)
+
+
+
+
+(iii)                  + AlCl4¯
+
+Acylation mechanism :
+Acylation of benzene may be brought about with acid chlorides or anhydrides
+in presence of Lewis acids.
+Step 1 : Formation of an acylium ion.
+   :O :                         :O:
+    || ..                        || ..+    -
+R – C – Cl:
+          .. + AlCl 3       R  – C    .. – AlCl3
+                                   – Cl
+        acylchloride
+                                            complex
+
+                                    -            +   ..                       +
+                                    AlCl4 + [R – C = O
+                                                     ..               R – C  O:]
+                                                              acylium ion
+Step 2 : Electrophilic attack.
+                                           O
+                   O                       ||
+                   ||                      C
+                   C+                           R
+                                           H
+                   |                   +
+                                           H
+                   R
+                                   sigma complex
+
+Step 3 : Loss of a proton. Complexation of the product.
+                                                      .. ..
+                 O                                     O
+                 ||                                    ||
+                              .. -
+                 C           :Cl
+                              .. – AlCl3               C
+                        R                                     R
+             +   H
+                 H
+                                           acylbenzene
+         sigma complex
+
+
+
+
+                                                                                  Page # 143
+                                                                      O       CH3
+                                        O                                 C
+                                        ||
+    e.g.                      +   CH3 – C – Cl
+                                  acetyl chloride
+                  CH2CH3                                                  CH2 CH3
+               ethylbenzene                                          p-ethyl-acetophenone
+                                                                         (70 – 80%)
+
+    Note : Friedal-Crafts acylations are generally free from rearrangements and
+    multiple substitution. They do not go on strongly deactivated rings.
+
+       e.g.
+
+
+Chemical Reactions of Benzene :
+                Conc. HNO 3
+                                                    + H2 O
+                  H2SO 4
+
+
+                Conc. H2 SO 4  SO 3
+                                                     + H2 O
+
+
+                 Cl
+                2
+                                                  + HCl
+                FeCl3
+
+
+                 RCl
+                 
+                                                  + HCl     Friedel-Crafts alkylation
+                AlCl3
+
+
+
+
+                 RCOCl
+                  
+                  AlCl3                              + HCl Friedel-Crafts acylation
+     C6 H6
+               D  / D2O
+                                             + H+
+
+                                                N=N – Ar
+                ArN2  X –
+                                                      + HX
+
+
+
+                                                                                     Page # 144
+ Points to remember in Polymers
+       Biodegradable Polymers :
+       A large number of polymers are quite resistant to the environmental degra-
+       dation processes and are thus responsible for the accumulation of poly-
+       meric soild waste materials. These soild wastes cause acute environ-
+       mental problems and remain undegraded for quite a long time. In view of
+       the general awareness and concern for the problems created by the poly-
+       meric soild wastes, certain new biodegradable synthetic polymers have
+       been designed and developed. These polymers contain functional groups
+       similar to the functional groups present in biopolymers.
+       Aliphatic polyesters are one of the important classes of biodegradable
+       poylmers. Some examples are given below :
+(a)    Poly -hydroxybutyrate – co–-hydroxy valerate (PHBV) :
+                It is obtained by the copolymerisation of 3-hydroxybutanoic acid
+       and 3-hydroxypentanoic acid.
+              OH                              OH
+              |                                |
+       CH3  CH  CH2  COOH + CH3  CH2  CH  CH2  COOH
+       (3  Hydroxybutanoic acid) (3  Hydroxypentanoic acid)
+
+
+                        
+
+
+
+
+       PHBV is used in speciality packaging, orthopaedic devices and in
+       controlled release of drugs. PHBV undergoes bacterial degradation in the
+       environment.
+(b)    Nylon–2–nylon–6 :
+       It is an alternating polyamide copolymer of glycine (H2N–CH2–COOH)
+       and amino caproic acid
+       (H2N(CH2)5COOH) and it is also biodegradable polymer.
+
+nH2N–CH 2–COOH + nH2N–(CH2 )5 –COOH           —NH–CH2 –CO–NH–(CH2 )5 –CO—
+                                                                               n
+
+
+
+
+                                                                      Page # 145
+                           Some common addition polymers/chain growth polymer
+S.
+               Name(s)              Formula                     Monomer                  Uses
+No.
+      Polyethylene                                                    CH2=CH2            Film wrap,
+1.                                  –(CH2-CH2)n–
+      (low density (LDPE))                                            (ethylene)         Plastic Bags
+                                                                                         Electrical
+      Polyethylene                                                    CH2=CH2
+2.                                  –(CH2-CH2)n–                                         insulation bottles,
+      (high density (HDPE))                                           (ethylene)
+                                                                                         toys
+                                      CH 3                                               Manufacture of
+      Polypropylene                                                 CH2=CHCH3
+3.                                    CH     CH 2                                        ropes, toys,
+      (PP) different grades                                         (propylene)
+                                                     n
+                                                                                         pipes, fibres etc.
+                                                                                         Manufacture of
+                                      Cl                                                 rain coats, hand
+                                                                     CH2=CHCl
+4.    Poly vinyl chloride (PVC)       CH     CH2                                         bags, vinyl
+                                                                   (vinyl chloride)
+                                                     n                                   flooring, water
+                                                                                         Pipes etc.
+                                      Cl
+      Poly vinylidene chloride        C    CH2                         CH2=CCl2          Seat covers,
+5.
+      (Saran A)                                  n               (vinylidene chloride)   films & fibers
+                                      Cl
+                                                                                         As insulator,
+                                       CH2      CH                                       wrapping
+                                                     n                                   material,
+      Polystyrene                                                   CH2=CHC6H5
+6.                                                                                       manufactures of
+      (Styron)                                                       (styrene)
+                                                                                         toys, radio and
+                                                                                         Television
+                                                                                         cabinets
+                                      CN
+      Polyacrylonitrile                                              CH2=CHCN            Rugs, Blankets
+7.
+      (PAN, Orlon, Acrilan)         —CH–CH2—n                       (acrylonitrile)      clothing
+
+                                                                                         Non-stick
+      Polytetrafluoroethylene                                           CF2=CF2          surfaces
+8.                                  –(CF2-CF2)n–
+      (PTFE, Teflon)                                             (tetrafluoroethylene)   electrical
+                                                                                         insulation
+      Poly methyl methacrylate                                                           Lighting covers,
+                                                                CH2=C(CH3)CO2CH3
+9.    (PMMA, Lucite, Plexiglas,     –[CH2C(CH3)CO2CH3]n–                                 signs
+                                                                (methylmethacrylate)
+      perspex)                                                                           skylights
+      Poly vinyl acetate                                          CH2=CHOCOCH3           Latex paints,
+10.                                 –(CH2-CHOCOCH3)n–
+      (PVAc)                                                       (vinyl acetate)       Adhesives
+                                                                                         Requires
+                                    –[CH2-CH=C(CH3)-CH2]n–      CH2=CH–C(CH3)=CH2
+11.   Natural Rubber                                                                     vulcanization for
+                                            (cis)                       (isoprene)
+                                                                                         practical use
+                                                                                         Synthetic rubber,
+                                                                 CH2=CH-CCl=CH2          oil resistant seal,
+12.   Neoprene                      –[CH2-CH=CCl-CH2]n–
+                                                                   (chloroprene)         gaskets, hoses &
+                                                                                         conveyor belts
+                                    -[CH2-CH-CH2-CH=CH-CH2 ]-                            Tyres, floortiles,
+      SBR styrene butadiene                                     H2C=CHC6H5 and
+13.                                                                                      foot wear & cable
+      rubber (Buna-S)                      Ph                   H2C=CH-CH=CH2
+                                                                                         insulation
+
+                                    -[CH2-CH-CH2-CH=CH-CH2 ]-                            Making oil seals,
+                                                                H2C=CHCN and
+14.     Nitrile Rubber (Buna-N)                                                          tank lining and
+                                           CN                   H2C=CH-CH=CH2
+                                                                                         hoses
+
+
+
+
+                                                                                             Page # 146
+                               Some condensation polymers/step growth polymers
+ S.
+           Name(s)                              Formula                                                        Monomer                     Uses
+
+
+                               O                        O                                   HO2C C6H4 CO2H
+      Polyester/Dacron/                                             O                       (Terephthalic acid)
+1.                                                                                                                                 Fabric, Tyrecord
+      Terylene/Mylar                                    O                                   HO–CH2CH2–OH
+                                                                                n           Ethylene glycol
+                                                            O           O
+                               O–CH 2–CH 2–O–C                          C                   HO2C–C6H4–CO2H
+      Glyptal or Alkyds                                                                                                            Paints and
+2.                                                                                          (Phthalic acid)
+              resin                                                                                                                Lacquers
+                                                                                            HO–CH2CH2–OH
+                                                                                n
+      Polyamide                                                                             HO2C–(CH2)4–CO2H                       Parachutes
+3.                        ~[CO(CH2)4CO–NH(CH2)6NH]n~
+      (Nylon 6,6)                                                                           H2N–(CH2)6–NH2                         & Clothing
+                           O                    O
+                                                                                            HOOC–(CH2)8–COOH
+4.    Nylon 6,10
+                          (
+                          —C–(CH 2)6)–C–NH–(CH2) 6–NH—
+                                                     )n                                     H2N–(CH2)6–NH2
+      Polyamide
+5.    Nylon 6,            ~[CO(CH2)5NH]n~                                                                  O                       Rope & Tyrecord
+      Perlon-L                                                                                     NH
+                                                                                                                                   Electrical
+                                   O–H                      O–H                                                                    Switch, combs,
+                                           CH2                                                                                     Handle of
+6.    Bakelite                                                      CH2                     PhOH + HCHO in (excess)                Utensils,
+                                                                                n
+                                                                                                                                   computer
+                                                                                                                                   discs and
+                                                                                                                                   Bowling Balls
+                                                                                                                                   Making
+      Urea-formaldehyle                                                                     H2N–CO–NH2 (Urea)                      unbreakable
+7.                        (–NH–CO–NH–CH2–)n
+      resin                                                                                 HCHO (Formaldehyde)                    cups and
+                                                                                                                                   laminated sheets.
+                                       N                                                    H2N         N       NH2
+                           HN                  HN–CH2–
+      Melamine                                                                                                             +HCHO
+                                   N       N                                                       N        N (melamine)           Unbreakabl
+8.    formaldehyde
+                                                                                                                                   e crockery
+      resin                            NH                                                               NH2
+                                                                n                                        (formaldehyde)
+                           O                        O
+      Polyamide
+9.                                                  N                   N                   Para HO2C–C6H4–CO2H                    Tyre
+      Kevlar
+                                                H                       H
+                                                                                    n
+                            O               O
+                                                                                            Meta HO2C–C6H4–CO2H
+10.   Polyamide Nomex                              N                N
+                                                                                            Meta H2N–C6H4–NH2
+                                                   H                H       n
+                                                                                            HOCH2CH2OH
+                                                       CH3                                  H 3C                O
+                                                                                                            C                      Foams, Shoes,
+      Polyurethane         O                            O                                              N                           Automobile
+11.
+               Spandex              N          N                                                                                   seats and
+                                                        O–(CH2)2–O                                     N                           components
+                                    H          H                                                            C
+                                                                                    n                           O
+                                                    CH 3                        O
+                               O                    C                   O–C                 (HO–C6H4–)2C(CH3)2                     Bike helmet,
+      Polycarbonate
+12.                                                                                         (Bisphenol A)                          goggles,     bullet
+              Lexan                                 CH 3
+                                                                                        n   X2C=O (X = OCH3 or Cl)                 proof glass
+
+
+
+
+                                                                                                                                          Page # 147

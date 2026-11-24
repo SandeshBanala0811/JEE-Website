@@ -1,0 +1,602 @@
+  1201→                     0          0
+  1202→      (iii) PB = P XB = P
+  1203→                    B          B
+  1204→                                        [Since, XB = 1].
+  1205→                                               PA0     nA                   PA0       W A MB
+  1206→      (iv) Ptotal = P + P 0    0
+  1207→                                        (v)          = n             (vi)         
+  1208→                         A    B
+  1209→                                               PB0       B                  PB0       M A WB
+  1210→                    n A RT         nBRT
+  1211→            PA0 =          ; PB0 =
+  1212→                       V             V
+  1213→             TA                    TB
+  1214→
+  1215→
+  1216→
+  1217→                     Tsoln.
+  1218→
+  1219→      B.P. of solution is less than the individual B.P.’s of both the liquids.
+  1220→      Henry Law :
+  1221→      This law deals with dissolution of gas in liquid i.e. mass of any gas dissolved
+  1222→      in any solvent per unit volume is proportional to pressure of gas in equilibrium
+  1223→      with liquid.
+  1224→           mp
+  1225→           m = kp
+  1226→           weight of gas
+  1227→      m  Volume of liquid
+  1228→
+  1229→                                                                                        Page # 26
+  1230→                                    SOLID STATE
+  1231→           Classification of Crystal into Seven System
+  1232→Crystal System Unit Cell Dimensions                      Bravais           Example
+  1233→               and Angles                                Lattices
+  1234→Cubic                 a = b = c ;  =  =  = 90°        SC, BCC, FCC          NaCl
+  1235→Orthorhombic          a  b  c ;  =  =  = 90°        SC, BCC, end
+  1236→                                                         centred & FCC          SR
+  1237→Tetragonal            a = b  c ;  =  =  = 90°        SC, BCC           Sn, ZnO2
+  1238→Monoclinic            a  b  c ;  =  = 90°          SC, end centred       SM
+  1239→Rhombohedral          a = b = c ;  =  =   90°        SC                    Quartz
+  1240→Triclinic             a  b  c ;       90°        SC                    H3BO3
+  1241→Hexagonal             a = b  c ;  =  = 90°; = 120°   SC                    Graphite
+  1242→
+  1243→           ANALYSIS OF CUBICAL SYSTEM
+  1244→                Property                 SC              BCC               FCC
+  1245→
+  1246→                                          a                                    a
+  1247→(i)         atomic radius (r)                             3a
+  1248→                                          2               4                2 2
+  1249→            a = edge length
+  1250→(ii)        No. of atoms per
+  1251→            unit cell (Z)                1                2                4
+  1252→(iii)       C.No.                        6                8                12
+  1253→(iv)        Packing efficiency           52%             68%               74%
+  1254→(v)         No. voids
+  1255→            (a) octahedral (Z)           __              __                4
+  1256→            (b) Tetrahderal (2Z)         __              __                8
+  1257→
+  1258→           NEIGHBOUR HOOD OF A PARTICLE :
+  1259→(I)         Simple Cubic (SC) Structure :
+  1260→            Type of neighbour     Distance no.of neighbours
+  1261→            nearest                  a     6 (shared by 4 cubes)
+  1262→            (next)1                        a 2           12 (shared by 2 cubes)
+  1263→
+  1264→            (next)2                        a 3           8 (unshared)
+  1265→
+  1266→                                                                                   Page # 27
+  1267→(II)    Body Centered Cubic (BCC) Structure :
+  1268→        Type of neighbour    Distance       no.of neighbours
+  1269→                                            3
+  1270→        nearest                   2r = a                     8
+  1271→                                            2
+  1272→        (next)1                   =a                         6
+  1273→        (next)2                   = a 2                      12
+  1274→(III)   Face Centered Cubic (FCC) Structure :
+  1275→        Type of neighbour    Distance       no. of neighbours
+  1276→                                    a                       38 
+  1277→        nearest                                       12 =      
+  1278→                                       2                    2 
+  1279→                                                          38 
+  1280→        (next)1                    a                  6=      
+  1281→                                                          4 
+  1282→                                        3
+  1283→        (next)2                    a                         24
+  1284→                                        2
+  1285→                                             Z  M
+  1286→       DENSITY OF LATTICE MATTER (d) = NA  3 
+  1287→                                               a 
+  1288→        where NA = Avogadro’s No. M = atomic mass or molecular mass.
+  1289→
+  1290→       IONIC CRYSTALS
+  1291→                                                 r 
+  1292→        C.No.             Limiting radius ratio   
+  1293→                                                  r– 
+  1294→         3        0.155 – 0.225 (Triangular)
+  1295→         4        0.225 – 0.414 (Tetrahedral)
+  1296→         6        0.414 – 0.732 (Octahedral)
+  1297→         8        0.732 – 0.999 (Cubic).
+  1298→       EXAMPLES OF A IONIC CRYSTAL
+  1299→        (a) Rock Salt (NaCl) Coordination number (6 : 6)
+  1300→        (b) CsCl C.No. (8 : 8)
+  1301→        Edge length of unit cell :-
+  1302→              2
+  1303→        asc =    (r  r– )
+  1304→               3
+  1305→                                                                   4
+  1306→        (c) Zinc Blende (ZnS) C.No. (4 : 4)               afcc =         (rZn2   rs2  )
+  1307→                                                                    3
+  1308→                                                                   4
+  1309→        (d) Fluorite structure (CaF2) C.No. (8 : 4)       afcc =        (rCa 2   rF – )
+  1310→                                                                   3
+  1311→
+  1312→                                                                                 Page # 28
+  1313→            Crystal Defects (Imperfections)
+  1314→
+  1315→
+  1316→
+  1317→
+  1318→Page # 29
+  1319→     CHEMICAL KINETICS & REDIOACTIVITY
+  1320→RATE/VELOCITY OF CHEMICAL REACTION :
+  1321→               c   mol / lit.
+  1322→      Rate =      =            = mol lit–1 time–1 = mol dm–3 time–1
+  1323→               t    sec
+  1324→
+  1325→      Types of Rates of chemical reaction :
+  1326→      For a reaction R  P
+  1327→
+  1328→                         Total change in concentrat ion
+  1329→      Average rate =            Total time taken
+  1330→
+  1331→
+  1332→
+  1333→
+  1334→                             c     dc    d [R]   d [P]
+  1335→      Rinstantaneous = tlim
+  1336→                         0       =    =–       =
+  1337→                              
+  1338→                              t     dt     dt      dt
+  1339→
+  1340→      RATE LAW (DEPENDENCE OF RATE ON CONCENTRATION OF
+  1341→      REACTANTS) :
+  1342→      Rate = K (conc.)order – differential rate equation or rate expression
+  1343→      Where K = Rate constant = specific reaction rate = rate of reaction when
+  1344→      concentration is unity
+  1345→      unit of K = (conc)1– order time–1
+  1346→      Order of reaction :
+  1347→           m1A + m2B  products.
+  1348→      R  [A]P [B]q     Where p may or may not be equal to m1 & similarly q
+  1349→      may or may not be equal to m2.
+  1350→      p is order of reaction with respect to reactant A and q is order of reaction
+  1351→      with respect to reactant B and (p + q) is overall order of the reaction.
+  1352→
+  1353→
+  1354→                                                                        Page # 30
+  1355→INTEGRATED RATE LAWS :
+  1356→      C0 or 'a' is initial concentration and Ct or a – x is concentration at time 't'
+  1357→(a)   zero order reactions :
+  1358→      Rate = k [conc.]º = constant
+  1359→                            C0  Ct
+  1360→        Rate = k =                       or   Ct = C0 – kt
+  1361→                              ' t'
+  1362→                                                                           C0
+  1363→        Unit of K = mol lit–1 sec–1, Time for completion =
+  1364→                                                                           k
+  1365→                     C0              C0                               C0
+  1366→        at t1/2 , Ct =  , so kt1/2 =                        t1/2 =                 t1/2  C0
+  1367→                     2               2                                2k
+  1368→(b)     First Order Reactions :
+  1369→        (i) Let a 1st order reaction is, A           Products
+  1370→
+  1371→               2.303      a                             2.303     C0
+  1372→        t=           log                 or      k=           log C
+  1373→                 k       ax                              t         t
+  1374→
+  1375→                  n 2   0.693
+  1376→       t1/2 =         =       = Independent of initial concentration.
+  1377→                   k       k
+  1378→                      1
+  1379→        tAvg. =         = 1.44 t1/2 .
+  1380→                      k
+  1381→Graphical Representation :
+  1382→            2.303          2.303
+  1383→       t=        log Ct +       log C0
+  1384→              k              k
+  1385→
+  1386→
+  1387→                           tan= 2.303                            tan= 2.303
+  1388→         't'                                                             k
+  1389→                                   k
+  1390→                                                 't'
+  1391→                                                                           
+  1392→               log C0/Ct
+  1393→               or log a/a-x                             log Ct
+  1394→(c)     Second order reaction :
+  1395→                         2nd order Reactions
+  1396→                              Two types
+  1397→        A + A  products                                    A + B  products.
+  1398→        a        a                                           a      b                0
+  1399→        (a – x) (a –x)                                       a–x b–x
+  1400→           dx                                                dx
+  1401→               = k (a–x)2                                       = k (a – x) (b – x)
+  1402→            dt                                                dt
+  1403→               1       1                                               2.303         b(a  x )
+  1404→                    –   = kt                                k=       t( a  b )
+  1405→                                                                                 log a(b  x )
+  1406→            (a  x )   a
+  1407→                                                                                        Page # 31
+  1408→METHODS TO DETERMINE ORDER OF A REACTION
+  1409→(a)  Initial rate method :
+  1410→     r = k [A]a [B]b [C]c        if      [B] = constant
+  1411→                                         [C] = constant
+  1412→     then for two different initial concentrations of A we have
+  1413→        r01 = k [A0]1a , r02 = k [A0]2a
+  1414→
+  1415→                                 a
+  1416→             r01    [A ] 
+  1417→                 0 1 
+  1418→             r02  [ A 0 ] 2 
+  1419→
+  1420→(b)     Using integrated rate law :              It is method of trial and error.
+  1421→(c)     Method of half lives :
+  1422→                                                   1
+  1423→        for nth order reaction        t1/2 
+  1424→                                               [R 0 ]n 1
+  1425→(d)     Ostwald Isolation Method :
+  1426→        rate = k [A]a [B]b [C]c = k 0 [A]a
+  1427→
+  1428→METHODS TO MONITOR THE PROGRESS OF THE REACTION :
+  1429→(a)  Progress of gaseous reaction can be monitored by measuring total
+  1430→     pressure at a fixed volume & temperature or by measuring total volume
+  1431→     of mixture under constant pressure and temperature.
+  1432→                   2.303     P0 (n  1)
+  1433→         k=             log nP  P
+  1434→                      t         0     t
+  1435→
+  1436→        {Formula is not applicable when n = 1, the value of n can be fractional also.}
+  1437→(b)     By titration method :
+  1438→                                                                 2.303     V0
+  1439→1.       a  V0                 a – x  Vt                k=         log V
+  1440→                                                                    t       t
+  1441→
+  1442→2.      Study of acid hydrolysis of an easter.
+  1443→
+  1444→             2.303     V  V0
+  1445→        k=         log V  V
+  1446→               t            t
+  1447→
+  1448→(c)     By measuring optical rotation produced by the reaction mixture :
+  1449→
+  1450→             2.303       0    
+  1451→        k=         log     
+  1452→               t         t      
+  1453→
+  1454→
+  1455→
+  1456→                                                                                    Page # 32
+  1457→EFFECT OF TEMPERATURE ON RATE OF REACTION.
+  1458→                              K t 10
+  1459→               T.C. =                  2 to 3 ( for most of the reactions)
+  1460→                               Kt
+  1461→
+  1462→Arhenius theroy of reaction rate.
+  1463→
+  1464→                                                                            S HR = Summation of enthalpies of reactants
+  1465→                                                            Threshold enthalpy
+  1466→Enthalpy (H)            Ea1                           Ea2   or energy          S HP = Summation of enthalpies of reactants
+  1467→                                                                            DH = Enthalpy change during the reaction
+  1468→       S HR
+  1469→               Reactants                                                    Ea1 = Energy of activation of the forward reaction
+  1470→                                   DH = S Hp – S HR = Ea1 – Ea2             Ea2 = Energy of activation of the backward reaction
+  1471→       S HP
+  1472→                                          Products
+  1473→
+  1474→
+  1475→      Progress of reaction (or reaction coordinate)
+  1476→
+  1477→
+  1478→
+  1479→               EP > Er                                 endothermic
+  1480→               EP < Er                                 exothermic
+  1481→               H = ( EP – Er ) = enthalpy change
+  1482→               H = Eaf – Eab
+  1483→               Ethreshold = Eaf + Er = Eb + Ep
+  1484→Arhenius equation
+  1485→               k  AeE aRT                                                 r = k [conc.]order
+  1486→
+  1487→                d ln k    Ea                                      Ea  1
+  1488→                       =     2                     log k =                log A
+  1489→                 dT       RT                                 2.303 R  T
+  1490→               If k1 and k2 be the rate constant of a reaction at two different temperature
+  1491→               T1 and T2 respectively, then we have
+  1492→                                k2       Ea       1   1 
+  1493→                        log                   .      
+  1494→                                k1   2 . 303 R  T1 T2 
+  1495→
+  1496→
+  1497→
+  1498→
+  1499→                                                                InA
+  1500→                            Ea                                                               Ea
+  1501→              lnk = ln A –                                                     slope = –                      Ea  O
+  1502→                            RT                                                               R
+  1503→
+  1504→                                                                  InK
+  1505→
+  1506→                                                                                     1/T
+  1507→
+  1508→              T   , K  A.
+  1509→
+  1510→
+  1511→                                                                                                                     Page # 33
+  1512→               INORGANIC CHEMISTRY
+  1513→           PERIODIC TABLE & PERIODICITY
+  1514→
+  1515→Development of Modern Periodic Table :
+  1516→      (a) Dobereiner’s Triads : He arranged similar elements in the groups of
+  1517→      three elements called as triads
+  1518→      (b) Newland’s Law of Octave : He was the first to correlate the chemical
+  1519→      properties of the elements with their atomic masses.
+  1520→      (c) Lother Meyer’s Classification : He plotted a graph between atomic
+  1521→      masses against their respective atomic volumes for a number of elements.
+  1522→      He found the observations ; (i) elements with similar properties occupied
+  1523→      similar positions on the curve, (ii) alkali metals having larger atomic volumes
+  1524→      occupied the crests, (iii) transitions elements occupied the troughs, (iv)
+  1525→      the halogens occupied the ascending portions of the curve before the
+  1526→      inert gases and
+  1527→      (v) alkaline earth metals occupied the positions at about the mid points of
+  1528→      the descending portions of the curve. On the basis of these observations
+  1529→      he concluded that the atomic volumes (a physical property) of the elements
+  1530→      are the periodic functions of their atomic masses.
+  1531→      (d) Mendeleev’s Periodic Table :
+  1532→      Mendeleev’s Periodic’s Law
+  1533→      the physical and chemical properties of the elements are the periodic
+  1534→      functions of their atomic masses.
+  1535→
+  1536→         Periods            Number of Elements               Called as
+  1537→        (1)st n = 1                  2                    Very short period
+  1538→        (2)nd n = 2                  8                      Short period
+  1539→        (3)rd n = 3                  8                      Short period
+  1540→        (4)th n = 4                 18                       Long period
+  1541→        (5)th n = 5                 18                       Long period
+  1542→        (6)th n = 6                 32                    Very long period
+  1543→        (7)th n = 7                 19                    Incomplete period
+  1544→
+  1545→
+  1546→      Merits of Mendeleev’s Periodic table:
+  1547→             It has simplified and systematised the study of elements and
+  1548→              their compounds.
+  1549→             It has helped in predicting the discovery of new elements on the
+  1550→              basis of the blank spaces given in its periodic table.
+  1551→
+  1552→
+  1553→                                                                              Page # 34
+  1554→Demerits in Mendeleev’s Periodic Table :
+  1555→      Position of hydrogen is uncertain .It has been placed in lA and VIIA groups
+  1556→      No separate positions were given to isotopes.
+  1557→      Anomalous positions of lanthanides and actinides in periodic table.
+  1558→      Order of increasing atomic weights is not strictly followed in the arrangement
+  1559→       of elements in the periodic table.
+  1560→      Similar elements were placed in different groups.
+  1561→      It didn’t explained the cause of periodicity.
+  1562→
+  1563→(e) Long form of the Periodic Table or Moseley’s Periodic Table :
+  1564→MODERN PERIODIC LAW (MOSELEY’S PERIODIC LAW) :
+  1565→     If the elements are arranged in order of their increasing atomic number,
+  1566→     after a regular interval, elements with similar properties are repeated.
+  1567→PERIODICITY :
+  1568→      The repetition of the properties of elements after regular intervals when the
+  1569→      elements are arranged in the order of increasing atomic number is called
+  1570→      periodicity.
+  1571→CAUSE OF PERIODICITY :
+  1572→       The periodic repetition of the properties of the elements is due to the
+  1573→       recurrence of similar valence shell electronic configurations after certain
+  1574→       regular intervals.
+  1575→       The modern periodic table consists of horizontal rows (periods) and vertical
+  1576→       column (groups).
+  1577→Periods :
+  1578→       There are seven periods numbered as 1, 2, 3, 4, 5, 6 and 7.
+  1579→      Each period consists of a series of elements having same valence shell.
+  1580→      Each period corresponds to a particular principal quantum number of the
+  1581→       valence shell present in it.
+  1582→      Each period starts with an alkali metal having outermost electronic
+  1583→       configuration as ns1.
+  1584→      Each period ends with a noble gas with outermost electronic configuration
+  1585→       ns2np6 except helium having outermost electronic configuration as 1s2.
+  1586→       Each period starts with the filling of new energy level.
+  1587→       The number of elements in each period is twice the number of atomic
+  1588→        orbitals available in energy level that is being filled.
+  1589→        Groups :
+  1590→        There are eighteen groups numbered as 1, 2, 3, 4, 5, ........... 13, 14, 15,
+  1591→        16, 17, 18.
+  1592→        Group consists of a series of elements having similar valence shell
+  1593→        electronic configuration.
+  1594→
+  1595→                                                                           Page # 35
+  1596→Page # 36
+  1597→CLASSIFICATION OF THE ELEMENTS :
+  1598→(a) s-Block Elements
+  1599→         Group 1 & 2 elements constitute the s-block. General electronic
+  1600→         configuration is [inert gas] ns1-2
+  1601→         s-block elements lie on the extreme left of the periodic table.
+  1602→(b) p-Block Elements
+  1603→        Group 13 to 18 elements constitute the p-block. General electronic
+  1604→        configuration is [inert gas] ns2 np1-6
+  1605→(c) d-Block Elements
+  1606→         Group 3 to 12 elements constitute the d-block. General electronic
+  1607→         configuration is [inert gas] (n – 1) d1-10 ns1-2
+  1608→(d) f-Block Elements
+  1609→         General electronic configuration is (n – 2) f1-14 (n – 1) d0-1 ns2. All f-block
+  1610→         elements belong to 3rd group.
+  1611→         Elements of f-blocks have been classified into two series. (1) st inner
+  1612→         transition or 4 f-series, contains 14 elements 58Ce to 71Lu. (2). IInd inner
+  1613→         transition or 5 f-series, contains 14 elements 90Th to 103Lr.
+  1614→Prediction of period, group and block :
+  1615→        Period of an element corresponds to the principal quantum number of the
+  1616→         valence shell.
+  1617→        The block of an element corresponds to the type of subshell which receives
+  1618→         the last electron.
+  1619→        The group is predicted from the number of electrons in the valence shell
+  1620→         or/and penultimate shell as follows.
+  1621→         (a) For s-block elements ;           Group no. = the no. of valence electrons
+  1622→         (b) For p-block elements ;           Group no. = 10 + no. of valence electrons
+  1623→         (c) For d-block elements ; Group no. = no. of electrons in (n – 1) d sub shell
+  1624→         + no. of electrons in valence shell.
+  1625→Metals and nonmetals :
+  1626→        The metals are characterised by their nature of readily giving up the
+  1627→         electron(s) and from shinning lustre. Metals comprises more than 78% of
+  1628→         all known elements and appear on the left hand side of the periodic table.
+  1629→         Metals are usually solids at room temperature (except mercury, gallium).
+  1630→         They have high melting and boiling points and are good conductors of heat
+  1631→         and electricity. Oxides of metals are generally basic in nature (some metals
+  1632→         in their higher oxidation state form acid oxides e.g. CrO3).
+  1633→
+  1634→
+  1635→                                                                             Page # 37
+  1636→      Nonmetals do not lose electrons but take up electrons to form corresponding
+  1637→       anions. Nonmetals are located at the top right hand side of the periodic
+  1638→       table. Nonmetals are usually solids, liquids or gases at room temperature
+  1639→       with low melting and boiling points. They are poor conductors of heat and
+  1640→       electricity. Oxides of nonmetals are generally acidic in nature.
+  1641→
+  1642→Metalloids (Semi metals) :
+  1643→       The metalloids comprise of the elements B, Si, Ge, As, Sb and Te.
+  1644→Diagonal relationship :
+  1645→                2nd period        Li       Be        B        C
+  1646→
+  1647→
+  1648→                   3rd period      Na       Mg      Al       Si
+  1649→       Diagonal relationship arises because of ;
+  1650→       (i) on descending a group, the atoms and ions increase in size. On
+  1651→            moving from left to right in the periodic table, the size decreases.
+  1652→            Thus on moving diagonally, the size remains nearly the same.
+  1653→            (Li = 1.23 Å & Mg = 1.36 Å ; Li+ = 0.76 Å & Mg2+ = 0.72 Å)
+  1654→       (ii) it is sometimes suggested that the diagonal relationship arises because
+  1655→            of diagonal similarity in electronegativity values.
+  1656→            (Li = 1.0 & Mg = 1.2 ; Be = 1.5 & Al = 1.5 ; B = 2.0 & Si = 1.8)
+  1657→The periodicity of atomic properties :
+  1658→(i)    Effective nuclear charge :
+  1659→       The effective nuclear charge (Zeff) = Z – , (where Z is the actual nuclear
+  1660→       charge (atomic number of the element) and  is the shielding (screening)
+  1661→       constant). The value of  i.e. shielding effect can be determined using the
+  1662→       Slater’s rules.
+  1663→(ii)   Atomic radius :
+  1664→(A)    Covalent radius : It is one-half of the distance between the centres of
+  1665→       two nuclei (of like atoms) bonded by a single covalent bond. Covalent
+  1666→       radius is generally used for nonmetals.
+  1667→(B)    Vander Waal’s radius (Collision radius) : It is one-half of the internuclear
+  1668→       distance between two adjacent atoms in two nearest neighbouring
+  1669→       molecules of the substance in solid state.
+  1670→(C)    Metallic radius (Crystal radius) :
+  1671→       It is one-half of the distance between the nuclei of two adjacent metal atoms in
+  1672→       the metallic crystal lattice.
+  1673→      Thus, the covalent, vander Wall’s and metallic radius magnitude wise follows
+  1674→       the order,
+  1675→                            rcovalent < rcrystal < rvander Walls
+  1676→                                                                            Page # 38
+  1677→   Variation in a Period                                   Variation in a Group
+  1678→
+  1679→   In a period left to right :                             In a group top to bottom :
+  1680→
+  1681→   Nuclear charge (Z) increases by one unit                Nuclear charge (Z) increases by more than one unit
+  1682→
+  1683→                                                           Effective nuclear charge (Zef f ) almost remains
+  1684→   Effective nuclear charge (Zef f ) also increases        constant because of increased screening effect of
+  1685→                                                           inner shells electrons.
+  1686→   But number of orbitals (n) remains constant             But number of orbitals (n) increases.
+  1687→
+  1688→
+  1689→   As a result, the electrons are pulled closer to the     The effect of increased number of atomic shells
+  1690→                                                           overweighs the effect of increased nuclear charge. As
+  1691→   nucleus by the increased Zef f .
+  1692→                                                           a result of this the size of atom increases from top to
+  1693→                 1                                         bottom in a given group.
+  1694→        rn 
+  1695→                 Z*
+  1696→   Hence atomic radii decrease with increase in
+  1697→   atomic number in a period from left to right.
+  1698→
+  1699→(iii)             Ionic radius :
+  1700→                  The effective distance from the centre of nucleus of the ion up to which it
+  1701→                  has an influence in the ionic bond is called ionic radius.
+  1702→                           Cation                                                    Anion
+  1703→ It is formed by the lose of one or more electrons from It is formed by the gain of one or more electrons in the
+  1704→ the valence shell of an atom of an element.              valence shell of an atom of an element.
+  1705→ Cations are smaller than the parent atoms because,        Anions are larger than the parent atoms because
+  1706→ (i) the whole of the outer shell of electrons is usually (i) anion is formed by gain of one or more electrons in the
+  1707→ removed.                                                 neutral atom and thus number of electrons increases but
+  1708→ (ii) in a cation, the number of positive charges on the magnitude of nuclear charge remains the same.
+  1709→ nucleus is greater than number of orbital electrons (ii) nuclear charge per electrons is thus reduced and the
+  1710→ leading to incresed inward pull of remaining electrons electrons cloud is held less tightly by the nucleus leading to
+  1711→ causing contraction in size of the ion.                  the expansion of the outer shell. Thus size of anion is
+  1712→                                                          increased.
+  1713→
+  1714→
+  1715→(iv)              Ionisation Energy :
+  1716→                  Ionisation energy (IE) is defined as the amount of energy required to remove
+  1717→                  the most loosely bound electron from an isolated gaseous atom to form a
+  1718→                  cation.
+  1719→                        (IE1 )
+  1720→                  M(g)    M+(g) + e– ;                   M+ (g) + IE2  M2+ (g) + e–
+  1721→                  M2+ (g) + IE3  M+3 (g) + e–
+  1722→                  IE1, IE2 & IE3 are the Ist, IInd & IIIrd ionization energies to remove electron
+  1723→                  from a neutral atom, monovalent and divalent cations respectively. In
+  1724→                  general, (IE)1 < (IE)2 < (IE)3 < ..............
+  1725→                 Factors Influencing Ionisation energy
+  1726→(A)               Size of the Atom : Ionisation energy decreases with increase in atomic
+  1727→                  size.
+  1728→(B)               Nuclear Charge : The ionisation energy increases with increase in the
+  1729→                  nuclear charge.
+  1730→                                                                               Page # 39
+  1731→(C)    Shielding or screening effect : The larger the number of electrons in
+  1732→       the inner shells, greater is the screening effect and smaller the force of
+  1733→       attraction and thus ionization energy (IE) decreases.
+  1734→(D)    Penetration effect of the electron : Penetration effect of the electrons
+  1735→       follows the order s > p > d > f for, the same energy level. Higher the
+  1736→       penetration of electron higher will be the ionisation energy.
+  1737→(E)    Electronic Configuration : If an atom has exactly half-filled or completely
+  1738→       filled orbitals, then such an arrangement has extra stability.
+  1739→(V)    Electron Gain Enthalphy : (CHANGED TOPIC NAME)
+  1740→       The electron gain enthalpy egH, is the change in standard molar enthalpy
+  1741→       when a neutral gaseous atom gains an electron to form an anion.
+  1742→                 X (g) + e– (g)  X– (g)
+  1743→       The second electron gain enthalpy, the enthalpy change for the addition of
+  1744→       a second electron to an initially neutral atom, invariably positive because
+  1745→       the electron repulsion out weighs the nuclear attraction.
+  1746→
+  1747→      Group 17 elements (halogens) have very high negative electron gain
+  1748→       enthalpies (i.e. high electron affinity) because they can attain stable noble
+  1749→       gas electronic configuration by picking up an electron.
+  1750→      Across a period, with increase in atomic number, electron gain enthalpy
+  1751→       becomes more negative
+  1752→      As we move in a group from top to bottom, electron gain enthalpy becomes
+  1753→       less negative
+  1754→      Noble gases have large positive electron gain enthalpies
+  1755→      Negative electron gain enthalpy of O or F is less than S or Cl.
+  1756→      Electron gain enthalpies of alkaline earth metals are very less or positive
+  1757→      Nitrogen has very low electron affinity
+  1758→                                     1
+  1759→      (i) Electron affinity                (ii) Electron affinity  Effective nuclear
+  1760→                                 Atomic size
+  1761→       charge (zeff)
+  1762→                                          1
+  1763→       (iii) Electron affinity  Screening effect . (iv) Stability of half filled and
+  1764→       completely filled orbitals of a subshell is comparatively more and the
+  1765→       addition of an extra electron to such an system is difficult and hence the
+  1766→       electron affinity value decreases.
+  1767→(VI)   Electronegativity :
+  1768→       Electronegativity is a measure of the tendency of an element to attract
+  1769→       shared electrons towards itself in a covalently bonded molecules.
+  1770→(a)    Pauling’s scale :
+  1771→        = XA – XB = O.208       E.A B  E A  A  EB B
+  1772→
+  1773→                                                                            Page # 40
+  1774→                        EA-B = Bond enthalpy/ Bond energy of A – B bond.
+  1775→                        EA - A = Bond energy of A – A bond
+  1776→                        EB –B = Bond energy of B – B bond
+  1777→                        (All bond energies are in kcal / mol)
+  1778→                         = XA – XB = O.1017 E.A B  E A  A  EB B
+  1779→                        All bond energies are in kJ / mol.
+  1780→(b)                     Mulliken’s scale :
+  1781→                                      IE  EA
+  1782→                                M =
+  1783→                                         2
+  1784→                        Paulings’s electronegativity P isrelated to Mulliken’s electronegativity M
+  1785→                        as given below.
+  1786→
+  1787→                                             P = 1.35 (M)1/2 – 1.37
+  1788→                        Mulliken’s values were about 2.8 times larger than the Pauling’s values.
+  1789→(VII)                   Periodicity of Valence or Oxidation States :
+  1790→                        There are many elements which exhibit variable valence. This is particularly
+  1791→                        characteristic of transition elements and actinoids.
+  1792→(VIII)                  Periodic Trends and Chemical Reactivity :
+  1793→                       In a group, basic nature of oxides increases or acidic nature decreases.
+  1794→                        Oxides of the metals are generally basic and oxides of the nonmetals are
+  1795→                        acidic. The oxides of the metalloids are generally amphoteric in nature.
+  1796→                        The oxides of Be, Al, Zn, Sn, As, Pb and Sb are amphoteric.
+  1797→          In a period the nature of the oxides varies from basic to acidic.
+  1798→          Na2O              MgO         Al2O3              SiO2         P4O10
+  1799→           SO3               Cl2O7
+  1800→      Strongly basic        Basic amphoteric          Weakly acidic Acidic
+
+[showing lines 1201-1800 of 5824; use offset=1801 with limit to continue reading]

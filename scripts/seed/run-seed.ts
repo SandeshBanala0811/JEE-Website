@@ -1,16 +1,20 @@
 /**
- * Seeds the global formula library (753 formulas) and a fully-populated
- * demo account (demo@apexjee.app / demo1234). Idempotent: re-running skips
- * already-seeded data.
+ * Seeds the global formula library (Gyaan Sutra booklets + standard JEE library)
+ * and a fully-populated demo account (demo@apexjee.app / demo1234).
+ * Idempotent and additive: re-running inserts only formulas not yet present
+ * (unique key subject+chapter+title, skipDuplicates).
  */
 import { PrismaClient } from '@prisma/client'
 import { hashPassword } from '../../src/lib/password'
 import { physicsA } from './physics-a'
 import { physicsB } from './physics-b'
+import { physicsBooklet } from './physics-booklet'
 import { chemistryA } from './chemistry-a'
 import { chemistryB } from './chemistry-b'
+import { chemistryBooklet } from './chemistry-booklet'
 import { mathA } from './math-a'
 import { mathB } from './math-b'
+import { mathBooklet } from './math-booklet'
 import { CHAPTERS } from '../../src/lib/chapters'
 import type { FormulaSeed } from './types'
 
@@ -98,15 +102,11 @@ const MISTAKES: Array<{
 const decodeEscapes = (s: string) => s.replace(/\\u\{([0-9A-Fa-f]{4})\}|\\u([0-9A-Fa-f]{4})/g, (_m, a, b) => String.fromCharCode(parseInt(a ?? b, 16)))
 
 async function seedFormulas() {
-  const existing = await db.formula.count()
-  if (existing > 0) {
-    console.log(`Formulas already seeded (${existing}). Skipping.`)
-    return
-  }
+  const before = await db.formula.count()
   const sets: [string, FormulaSeed[]][] = [
-    ['PHYSICS', [...physicsA, ...physicsB]],
-    ['CHEMISTRY', [...chemistryA, ...chemistryB]],
-    ['MATHEMATICS', [...mathA, ...mathB]],
+    ['PHYSICS', [...physicsA, ...physicsB, ...physicsBooklet]],
+    ['CHEMISTRY', [...chemistryA, ...chemistryB, ...chemistryBooklet]],
+    ['MATHEMATICS', [...mathA, ...mathB, ...mathBooklet]],
   ]
   let i = 0
   for (const [subject, list] of sets) {
@@ -120,11 +120,19 @@ async function seedFormulas() {
       kind: f.kind ?? 'formula',
       sortOrder: i++,
     }))
-    for (let c = 0; c < rows.length; c += 200) {
-      await db.formula.createMany({ data: rows.slice(c, c + 200) })
+    let inserted = 0
+    for (const row of rows) {
+      await db.formula.upsert({
+        where: { subject_chapter_title: { subject: row.subject, chapter: row.chapter, title: row.title } },
+        update: {}, // keep user state (bookmarks/revisions) intact on re-seed
+        create: row,
+      })
+      inserted++
     }
-    console.log(`Seeded ${subject}: ${rows.length} formulas`)
+    console.log(`${subject}: processed ${inserted} entries`)
   }
+  const after = await db.formula.count()
+  console.log(`Formula library: ${before} -> ${after} (+${after - before})`)
 }
 
 async function seedDemoUser() {

@@ -1,0 +1,702 @@
+     1→          PHYSICS
+     2→FORMULA BOOKLET - GYAAN SUTRA
+     3→                         INDEX
+     4→ S.No.       Topic                                Page No.
+     5→
+     6→ 1.      Unit and Dimension                    2
+     7→ 2.      Rectilinear Motion                    3–4
+     8→ 3.      Projectile Motion & Vector            5–5
+     9→ 4.      Relavitve Motion                      5–7
+    10→ 5.      Newton’s Laws of Motion               7–9
+    11→ 6.      Friction                              9–9
+    12→ 7.      Work, Power & Energy                  10 – 11
+    13→ 8.      Circular Motion                       11 – 14
+    14→ 9.      Centre of Mass                        14 – 18
+    15→ 10.     Rigid Body Dynamics                   18 – 25
+    16→ 11.     Simple Harmonic Motion                26 – 28
+    17→ 12.     Sting Wave                            29 – 31
+    18→ 13.     Heat & Thermodynamics                 31 – 37
+    19→ 14.     Electrostatics                        37 – 40
+    20→ 15.     Current Electricity                   41 – 47
+    21→ 16.     Capacitance                           47 – 51
+    22→ 17.     Alternating Current                   52 – 54
+    23→ 18.     Magnetic Effect of Current & Magnetic
+    24→         force on charge                       54 – 56
+    25→ 19.     Electromagnetic Induction                56 – 59
+    26→ 20.     Geometrical Optics                       59 – 66
+    27→ 21.     Modern Physics                           67 – 70
+    28→ 22.     Wave Optics                              70 – 73
+    29→ 23.     Gravitation                              73 – 75
+    30→ 24.     Fluid Mechanics & Properties of Matter   75 – 77
+    31→ 25.     Sound Wave                               77 – 79
+    32→ 26.     Electro Magnetic Waves                   79 – 80
+    33→ 27.     Error and Measurement                    80 – 81
+    34→ 28.     Principle of Communication               82 – 83
+    35→ 29.     Semiconductor                            84 – 85
+    36→
+    37→                                                            Page # 1
+    38→                      PHYSICS
+    39→           FORMULA BOOKLET - GYAAN SUTRAA
+    40→                          UNIT AND DIMENSIONS
+    41→               Unit :
+    42→               Measurement of any physical quantity is expressed in terms of an
+    43→               internationally accepted certain basic standard called unit.
+    44→*              Fundamental Units.
+    45→
+    46→    S.No.                 Physical Quantity              SI Unit       Symbol
+    47→       1                           Length                 Metre           m
+    48→       2                           Mass                 Kilogram         Kg
+    49→       3                           Time                  Second           S
+    50→       4                    Electric Current             Ampere           A
+    51→       5                     Temperature                  Kelvin          K
+    52→       6                  Luminous Intensity             Candela         Cd
+    53→       7                 Amount of Substance              Mole           mol
+    54→*              Supplementary Units :
+    55→    S.No.                  Physical Quantity              SI Unit      Symbol
+    56→       1                      Plane Angle                  radian          r
+    57→       2                      Solid Angle                Steradian        Sr
+    58→
+    59→
+    60→*              Metric Prefixes :
+    61→
+    62→    S .N o .                       P re fix               S ym b o l    V a lu e
+    63→       1                           C e n ti                   c          1 0 –2
+    64→       2                            M ili                    m           1 0 –3
+    65→       3                           M icro                     µ          1 0 –6
+    66→       4                           Nano                       n          1 0 –9
+    67→                                                                             –12
+    68→       5                            P ico                     p         10
+    69→                                                                               3
+    70→       6                            K ilo                     K          10
+    71→                                                                               6
+    72→       7                           M ega                     M           10
+    73→
+    74→
+    75→
+    76→
+    77→                                                                       Page # 2
+    78→                          RECTILINEAR MOTION
+    79→
+    80→Average Velocity (in an interval) :
+    81→
+    82→                       Total displacement   r  ri
+    83→         v av = v = <v> =                 = f
+    84→                         Total time taken     t
+    85→Average Speed (in an interval)
+    86→                                      Total distance travelled
+    87→         Average Speed =
+    88→                                         Total time taken
+    89→Instantaneous Velocity (at an instant) :
+    90→                             
+    91→                         r 
+    92→        v inst = lim    
+    93→                   t  0  t 
+    94→                                
+    95→
+    96→Average acceleration (in an interval):
+    97→                                 
+    98→                v         v f  vi
+    99→        a av =         =
+   100→                 t            t
+   101→Instantaneous Acceleration (at an instant):
+   102→             
+   103→           dv           v 
+   104→                            
+   105→        a =    = lim
+   106→            dt     t 0  t 
+   107→                            
+   108→
+   109→Graphs in Uniformly Accelerated Motion along a straight line
+   110→(a  0)
+   111→       x is a quadratic polynomial in terms of t. Hence x  t graph is a
+   112→parabola.
+   113→              x
+   114→                                                                     x
+   115→                                                                         a<0
+   116→         xi                                                  xi
+   117→                   a>0
+   118→
+   119→                                  t                                            t
+   120→          0                                                      0
+   121→                                x-t graph
+   122→ v is a linear polynomial in terms of t. Hence vt graph is a straight line of
+   123→slope a.
+   124→              v                                 v
+   125→                          a
+   126→                      =                             slo
+   127→                  e                         u             pe
+   128→                op                                           =
+   129→              sl                                                 a
+   130→         u
+   131→                  a is positive                     a is negative
+   132→                                  t                                        t
+   133→         0                                  0
+   134→
+   135→                                                                                   Page # 3
+   136→                                 v-t graph
+   137→ at graph is a horizontal line because a is constant.
+   138→         a                              a
+   139→              positive
+   140→              acceleration
+   141→         a
+   142→                                        0
+   143→                                             negative
+   144→                                             acceleration
+   145→                             t          a
+   146→         0
+   147→
+   148→                                 a-t graph
+   149→Maxima & Minima
+   150→ dy      d  dy 
+   151→    =0 &         < 0 at maximum
+   152→ dx      dx  dx 
+   153→      dy     d  dy 
+   154→and      =0&         > 0 at minima.
+   155→      dx     dx  dx 
+   156→Equations of Motion (for constant acceleration)
+   157→(a)    v = u + at
+   158→                   1 2            1 2                               1 2
+   159→(b)      s = ut +     at s = vt    at             xf = xi + ut +     at
+   160→                   2              2                                 2
+   161→(c)      v 2 = u2 + 2as
+   162→              (u  v )                                        a
+   163→(d)      s=            t            (e)            sn = u +     (2n  1)
+   164→                 2                                            2
+   165→For freely falling bodies : (u = 0)
+   166→(taking upward direction as positive)
+   167→(a)      v = – gt
+   168→                1 2                     1 2                               1 2
+   169→(b)      s=–       gt        s = vt      gt                  hf = hi –     gt
+   170→                2                       2                                 2
+   171→(c)      v 2 = – 2gs
+   172→                  g
+   173→(d)      sn = –     (2n  1)
+   174→                  2
+   175→
+   176→
+   177→
+   178→
+   179→                                                                            Page # 4
+   180→                 PROJECTILE MOTION & VECTORS
+   181→                                            2u sin 
+   182→       Time of flight :               T=       g
+   183→
+   184→                                              u 2 sin 2
+   185→       Horizontal range :             R=
+   186→                                                   g
+   187→
+   188→                                              u 2 sin 2 
+   189→       Maximum height :               H=
+   190→                                                  2g
+   191→       Trajectory equation (equation of path) :
+   192→
+   193→                                                      gx 2                           x
+   194→                             y = x tan  –          2        2    = x tan  (1 –       )
+   195→                                                2u cos                              R
+   196→       Projection on an inclined plane
+   197→
+   198→                       y
+   199→                             
+   200→                                 
+   201→
+   202→                 x
+   203→
+   204→                                       Up the Incline                      Down the Incline
+   205→                                     2u 2 sin  cos(    )               2u 2 sin  cos(   )
+   206→         Range
+   207→                                            g cos 2 
+   208→                                                                                 g cos 2 
+   209→
+   210→                                           2u sin                               2u sin 
+   211→      Time of flight
+   212→                                           g cos                                g cos 
+   213→  Angle of projection with
+   214→                                                                                   
+   215→incline plane for maximum                                                           
+   216→           range                             4 2                                    4 2
+   217→                                              u2                                    u2
+   218→    Maximum Range
+   219→                                          g(1  sin  )                         g(1  sin  )
+   220→
+   221→
+   222→                                 RELATIVE MOTION
+   223→                                                      
+   224→       v AB ( velocity of A with respect to B )  v A  v B
+   225→
+   226→                                                         
+   227→       a AB (acceleration of A with respect to B )  a A  aB
+   228→
+   229→                                                                            
+   230→       Relative motion along straight line -                     x BA  x B  x A
+   231→
+   232→                                                                                             Page # 5
+   233→CROSSING RIVER
+   234→A boat or man in a river always moves in the direction of resultant velocity
+   235→of velocity of boat (or man) and velocity of river flow.
+   236→
+   237→1.      Shortest Time :
+   238→
+   239→
+   240→
+   241→
+   242→        Velocity along the river, v x = v R.
+   243→        Velocity perpendicular to the river, v f = v mR
+   244→                                                2
+   245→        The net speed is given by v m =       v mR  v R2
+   246→
+   247→2.      Shortest Path :
+   248→        velocity along the river, v x = 0
+   249→                                                          2
+   250→        and velocity perpendicular to river v y =       v mR  v R2
+   251→
+   252→                                               2
+   253→        The net speed is given by v m =      v mR  v R2
+   254→
+   255→
+   256→
+   257→
+   258→        at an angle of 90º with the river direction.
+   259→        velocity v y is used only to cross the river,
+   260→
+   261→
+   262→                                                                      Page # 6
+   263→                                             d              d
+   264→     therefore time to cross the river, t = v =          2
+   265→                                               y       v mR  v R2
+   266→     and velocity v x is zero, therefore, in this case the drift should be zero.
+   267→            v R – v mR sin  = 0         or        v R = v mR sin 
+   268→                        vR 
+   269→     or      = sin–1       
+   270→                              
+   271→                        v mR 
+   272→     RAIN PROBLEMS
+   273→                
+   274→     v Rm = v R – v m           or       v Rm =    v R2  v m
+   275→                                                            2
+   276→
+   277→
+   278→
+   279→
+   280→                 NEWTON'S LAWS OF MOTION
+   281→1.   From third law of motion
+   282→     F AB  FBA
+   283→
+   284→     F AB = Force on A due to B
+   285→
+   286→     FBA = Force on B due to A
+   287→
+   288→2.   From second law of motion
+   289→            dPx                        dPy                             dPz
+   290→     Fx =       = max           Fy =         = may              Fz =       = maz
+   291→             dt                        dt                               dt
+   292→
+   293→5.   WEIGHING MACHINE :
+   294→     A weighing machine does not measure the weight but measures the
+   295→     force exerted by object on its upper surface.
+   296→                                                     
+   297→6.   SPRING FORCE                               F  kx
+   298→     x is displacement of the free end from its natural length or deformation
+   299→     of the spring where K = spring constant.
+   300→7.   SPRING PROPERTY K ×  = constant
+   301→                                      = Natural length of spring.
+   302→
+   303→8.   If spring is cut into two in the ratio m : n then spring constant is given
+   304→     by
+   305→                     m                 n.
+   306→              1 =       ;      2 =                    k  = k 11 = k 22
+   307→                     mn               mn
+   308→
+   309→
+   310→                                                                              Page # 7
+   311→                                                     1    1   1
+   312→      For series combination of springs                         .......
+   313→                                                    k eq k 1 k 2
+   314→      For parallel combination of spring         keq = k1 + k2 + k3 ............
+   315→
+   316→9.    SPRING BALANCE:
+   317→      It does not measure the weight. t measures the force exerted by the
+   318→      object at the hook.
+   319→      Remember :
+   320→                                                     V1  V2
+   321→                                             Vp =
+   322→                                                        2
+   323→                                                     a1  a2
+   324→                                             aP =
+   325→                                                        2
+   326→
+   327→
+   328→
+   329→           (m 2  m1 )g
+   330→11.   a
+   331→            m1  m 2
+   332→           2m1m2g
+   333→      T
+   334→           m1  m2
+   335→
+   336→
+   337→
+   338→
+   339→12.   WEDGE CONSTRAINT:
+   340→
+   341→
+   342→
+   343→
+   344→      Components of velocity along perpendicular direction to the contact
+   345→      plane of the two objects is always equal if there is no deformations
+   346→      and they remain in contact.
+   347→
+   348→
+   349→
+   350→                                                                     Page # 8
+   351→13.   NEWTON’S LAW FOR A SYSTEM
+   352→                            
+   353→      Fext  m1a1  m2 a2  m3 a3  ......
+   354→      
+   355→      Fext  Net external force on the system.
+   356→      m 1, m 2, m 3 are the masses of the objects of the system and
+   357→        
+   358→      a1,a2 ,a3 are the acceleration of the objects respectively.
+   359→14.   NEWTON’S LAW FOR NON INERTIAL FRAME :
+   360→                                 
+   361→               FRe al  FPseudo  ma
+   362→      Net sum of real and pseudo force is taken in the resultant force.
+   363→               
+   364→               a = Acceleration of the particle in the non inertial frame
+   365→               
+   366→               FPseudo =  m a
+   367→                                Frame
+   368→      (a) Inertial reference frame: Frame of reference moving with con-
+   369→      stant velocity.
+   370→      (b) Non-inertial reference frame: A frame of reference moving with
+   371→      non-zero acceleration.
+   372→
+   373→                                 FRICTION
+   374→      Friction force is of two types.
+   375→      (a)     Kinetic          (b)    Static
+   376→
+   377→      KINETIC FRICTION : f k = k N
+   378→      The proportionality constant k is called the coefficient of kinetic friction
+   379→      and its value depends on the nature of the two surfaces in contact.
+   380→      STATIC FRICTION :
+   381→      It exists between the two surfaces when there is tendency of relative mo-
+   382→      tion but no relative motion along the two contact surfaces.
+   383→      This means static friction is a variable and self adjusting force.
+   384→      However it has a maximum value called limiting friction.
+   385→                        f max = sN
+   386→                        0  f s  f smax
+   387→                                         Friction
+   388→
+   389→
+   390→
+   391→
+   392→                                                                      fstatic maximum
+   393→                                                                  n
+   394→                                                                io
+   395→                                                             ct
+   396→                                                         f ri
+   397→
+   398→
+   399→
+   400→
+   401→                                                                      s N               kN
+   402→                                                         ic
+   403→                                                      at
+   404→                                                    st
+   405→
+   406→
+   407→
+   408→
+   409→                                                                                        Applied Force
+   410→
+   411→                                                                                               Page # 9
+   412→                 WORK, POWER & ENERGY
+   413→WORK DONE BY CONSTANT FORCE :
+   414→          
+   415→     W= F . S
+   416→WORK DONE BY MULTIPLE FORCES
+   417→                    
+   418→      F = F 1 + F 2 + F 3 + .....
+   419→                 
+   420→     W = [ F ] . S             ...(i)
+   421→                                  
+   422→     W = F 1 . S + F 2 . S + F 3 . S + .....
+   423→or   W = W 1 + W 2 + W 3 + ..........
+   424→WORK DONE BY A VARIABLE FORCE
+   425→                    
+   426→        dW = F.ds
+   427→
+   428→RELATION BETWEEN MOMENTUM AND KINETIC ENERGY
+   429→                              p2
+   430→                       K=        and P =          2 m K ; P = linear momentum
+   431→                              2m
+   432→POTENTIAL ENERGY
+   433→            U2                r2                                  r2    
+   434→        U1
+   435→                 dU      r1
+   436→                                  F dr   i.e.,     U 2  U1      F  dr  W
+   437→                                                                    r1
+   438→
+   439→                   r         
+   440→        U        F  d r  W
+   441→                   
+   442→
+   443→
+   444→CONSERVATIVE FORCES
+   445→                                  U
+   446→                       F= –
+   447→                                  r
+   448→WORK-ENERGY THEOREM
+   449→     W C + W NC + W PS = K
+   450→Modified Form of Work-Energy Theorem
+   451→       W C = U
+   452→       W NC + W PS = K + U
+   453→       W NC + W PS = E
+   454→
+   455→
+   456→
+   457→
+   458→                                                                           Page # 10
+   459→     POWER
+   460→     The average power ( P or pav) delivered by an agent is given by P or
+   461→             W
+   462→     pav =
+   463→             t
+   464→                   
+   465→        F  dS    dS     
+   466→     P        = F    = F . v
+   467→          dt        dt
+   468→
+   469→                         CIRCULAR MOTION
+   470→                                                            2  1   
+   471→1.   Average angular velocity                     av =            =
+   472→                                                           t 2  t1   t
+   473→
+   474→                                                                                    
+   475→
+   476→                                                        d                                   
+   477→2.   Instantaneous angular velocity               =
+   478→                                                        dt
+   479→
+   480→                                                                    2  1 
+   481→3.   Average angular acceleration                           av = t  t =
+   482→                                                                     2    1 t
+   483→
+   484→                                                        d      d
+   485→4.   Instantaneous angular acceleration                     =
+   486→                                                            =
+   487→                                                        dt      d
+   488→                                                                
+   489→5.   Relation between speed and angular velocity  v = r and v    r
+   490→7.   Tangential acceleration (rate of change of speed)
+   491→                               dV    d     dr
+   492→                       at =      =r    = 
+   493→                               dt    dt     dt
+   494→
+   495→                                                                     v2
+   496→8.   Radial or normal or centripetal acceleration        ar =       = 2r
+   497→                                                                      r
+   498→9.   Total acceleration
+   499→                                                                                     at
+   500→             a  a t  a r  a = (at2 + ar2)1/2                            a
+   501→                                                                                            v
+   502→                                                                       O
+   503→                                                              ar or a c           P
+   504→     Where a t    r and a r    v
+   505→
+   506→
+   507→
+   508→
+   509→                                                                                Page # 11
+   510→10.   Angular acceleration
+   511→                            
+   512→                          d                                                      
+   513→                       =    (Non-uniform circular motion)              W
+   514→                           dt                                          ACotation
+   515→                                                                          R
+   516→
+   517→
+   518→
+   519→                                                  v2   mv 2                dy  2 
+   520→                                                                                         3/2
+   521→12.   Radius of curvature R =                        =
+   522→                                                  a   F                1    
+   523→                                                                           dx  
+   524→      If y is a function of x.                    i.e. y = f(x)      R=
+   525→                                                                               d2 y
+   526→                                                                               dx 2
+   527→13.   Normal reaction of road on a concave bridge
+   528→                                                   mv 2
+   529→                      N = mg cos  +
+   530→                                                    r
+   531→                                         O
+   532→
+   533→                                 
+   534→
+   535→                       N
+   536→
+   537→
+   538→
+   539→               
+   540→                           V                     concave
+   541→      mgcos                                     bridge
+   542→               mg
+   543→
+   544→14.   Normal reaction on a convex bridge
+   545→                                                  mv 2
+   546→                      N = mg cos  –
+   547→                                                   r
+   548→      N                    V
+   549→
+   550→
+   551→                                                 convex
+   552→                       mgcos                   bridge
+   553→
+   554→          mg
+   555→                                     
+   556→
+   557→                                             O
+   558→
+   559→
+   560→15.   Skidding of vehicle on a level road                                    v safe    gr
+   561→
+   562→16.   Skidding of an object on a rotating platform                           max =     g / r
+   563→
+   564→                                                                                   Page # 12
+   565→                                                        v2
+   566→17.   Bending of cyclist                    tan  =
+   567→                                                        rg
+   568→                                                                  v2
+   569→18.   Banking of road without friction               tan  =
+   570→                                                                  rg
+   571→
+   572→                                  v2     tan 
+   573→19.                                  
+   574→      Banking of road with friction 
+   575→                                  rg 1   tan 
+   576→20.   Maximum also minimum safe speed on a banked frictional road
+   577→                                    1/ 2                                         1/ 2
+   578→               rg (   tan )                             rg (tan   ) 
+   579→      Vmax                                      Vmin                  
+   580→               (1   tan  )                              (1   tan ) 
+   581→
+   582→21.   Centrifugal force (pseudo force)  f = m2 r, acts outwards when the
+   583→      particle itself is taken as a frame.
+   584→
+   585→22.   Effect of earths rotation on apparent weight  N = mg – mR2 cos2  ;
+   586→
+   587→      where  latitude at a place
+   588→
+   589→23.   Various quantities for a critical condition in a vertical loop at different
+   590→      positions
+   591→             C
+   592→
+   593→
+   594→            O         B
+   595→      D
+   596→                    P
+   597→                  N
+   598→             A
+   599→
+   600→
+   601→                  ×
+   602→      (1)                                  (2)                          (3)
+   603→
+   604→
+   605→          Vmin  4gL                       Vmin  4gL                    Vmin  4gL
+   606→      (for completing the circle)            (for completing the circle) (for completing the circle)
+   607→
+   608→
+   609→
+   610→
+   611→                                                                                        Page # 13
+   612→24.   Conical pendulum :
+   613→
+   614→                                      fixed pointor
+   615→                                      suspension
+   616→                                      O
+   617→                                /////////////
+   618→
+   619→                                    
+   620→      T cos            T                      L
+   621→                                        h
+   622→                    
+   623→                                r
+   624→
+   625→
+   626→
+   627→            mg
+   628→
+   629→                            T cos  = mg
+   630→                            T sin  = m2 r
+   631→
+   632→                                                         2
+   633→                                                                L cos 
+   634→                           Time period =                          g
+   635→25.   Relations amoung angular variables :
+   636→      0  Initial ang. velocity            = 0 + t
+   637→                        d ,  or 
+   638→
+   639→
+   640→
+   641→                                            (Perpendicular
+   642→                                            to plane of paper
+   643→                r           O               directed outwards
+   644→                     a                     for ACW rotation)
+   645→                            r
+   646→
+   647→
+   648→
+   649→      at or V
+   650→
+   651→
+   652→                                                                                     1 2
+   653→        Find angular velocity                                            = 0t +    t
+   654→                                                                                     2
+   655→        Const. angular acceleration                                     2 = 02 + 2 
+   656→        Angular displacement
+   657→
+   658→
+   659→                                                   CENTRE OF MASS
+   660→                         
+   661→      Mass Moment : M = m r
+   662→      CENTRE OF MASS OF A SYSTEM OF 'N' DISCRETE PARTICLES
+   663→
+   664→                                         
+   665→           m1r1  m 2 r2  ........  m n rn   
+   666→      rcm =                                   ; rcm
+   667→             m1  m 2  ........  mn
+   668→
+   669→
+   670→                                                                                            Page # 14
+   671→         n
+   672→                     
+   673→        m r     i i                n
+   674→                                           
+   675→                              1
+   676→    =
+   677→        i 1
+   678→           n             rcm =
+   679→                               M
+   680→                                   m r   i i
+   681→                                   i 1
+   682→        m
+   683→        i 1
+   684→                 i
+   685→
+   686→
+   687→
+   688→
+   689→    CENTRE OF MASS OF A CONTINUOUS MASS DISTRIBUTION
+   690→
+   691→
+   692→    x cm =
+   693→                x dm , y =  y dm , z =  z dm
+   694→                            cm                  cm
+   695→                 dm          dm          dm
+   696→     dm = M (mass of the body)
+   697→    CENTRE OF MASS OF SOME COMMON SYSTEMS
+   698→   A system of two point masses m1 r1 = m2 r2
+   699→
+   700→
+
+[showing lines 1-700 of 3963; use offset=701 with limit to continue reading]
