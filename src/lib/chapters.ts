@@ -1,0 +1,153 @@
+// Canonical JEE chapter lists — single source of truth for the Formula Hub,
+// Revision Tracker and Question Practice. Subject keys: PHYSICS | CHEMISTRY | MATHEMATICS
+
+export const SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS'] as const
+export type Subject = (typeof SUBJECTS)[number]
+
+export const SUBJECT_META: Record<
+  string,
+  { label: string; short: string; color: string; solid: string; text: string; border: string; bg: string; soft: string }
+> = {
+  PHYSICS: {
+    label: 'Physics',
+    short: 'PHY',
+    color: '#f59e0b',
+    solid: 'bg-amber-500',
+    text: 'text-amber-500 dark:text-amber-400',
+    border: 'border-amber-500/25',
+    bg: 'bg-amber-500/10',
+    soft: 'bg-amber-500/[0.07]',
+  },
+  CHEMISTRY: {
+    label: 'Chemistry',
+    short: 'CHE',
+    color: '#10b981',
+    solid: 'bg-emerald-500',
+    text: 'text-emerald-600 dark:text-emerald-400',
+    border: 'border-emerald-500/25',
+    bg: 'bg-emerald-500/10',
+    soft: 'bg-emerald-500/[0.07]',
+  },
+  MATHEMATICS: {
+    label: 'Mathematics',
+    short: 'MATH',
+    color: '#8b5cf6',
+    solid: 'bg-violet-500',
+    text: 'text-violet-600 dark:text-violet-400',
+    border: 'border-violet-500/25',
+    bg: 'bg-violet-500/10',
+    soft: 'bg-violet-500/[0.07]',
+  },
+}
+
+export const CHAPTERS: Record<Subject, string[]> = {
+  PHYSICS: [
+    'Units, Dimensions & Measurement',
+    'Vectors & Basic Maths',
+    'Kinematics',
+    'Laws of Motion & Friction',
+    'Work, Power & Energy',
+    'Circular Motion',
+    'Centre of Mass & Collisions',
+    'Rotational Mechanics',
+    'Gravitation',
+    'Simple Harmonic Motion',
+    'Fluid Mechanics & Elasticity',
+    'Thermodynamics & Kinetic Theory',
+    'Heat Transfer & Thermal Properties',
+    'Waves & Sound',
+    'Electrostatics',
+    'Capacitance',
+    'Current Electricity',
+    'Magnetic Effects of Current',
+    'Electromagnetic Induction',
+    'Alternating Current',
+    'Electromagnetic Waves',
+    'Ray Optics & Optical Instruments',
+    'Wave Optics',
+    'Modern Physics',
+    'Semiconductors & Devices',
+    'Physical Constants',
+  ],
+  CHEMISTRY: [
+    'Atomic Structure',
+    'Stoichiometry & Mole Concept',
+    'Gaseous State',
+    'Thermodynamics & Thermochemistry',
+    'Chemical Equilibrium',
+    'Ionic Equilibrium',
+    'Electrochemistry',
+    'Solutions & Colligative Properties',
+    'Solid State',
+    'Chemical Kinetics & Radioactivity',
+    'Periodic Table & Periodicity',
+    'Chemical Bonding',
+    'Coordination Compounds',
+    'Metallurgy',
+    's-Block Elements',
+    'p-Block Elements',
+    'd & f-Block Elements',
+    'Salt Analysis',
+    'IUPAC Nomenclature',
+    'Isomerism',
+    'GOC - Electronic Effects',
+    'Hydrocarbons',
+    'Alkyl Halides & Grignard Reagent',
+    'Alcohols, Phenols & Ethers',
+    'Aldehydes & Ketones',
+    'Carboxylic Acids & Derivatives',
+    'Amines',
+    'Aromatic Compounds',
+    'Biomolecules & Polymers',
+    'Practical Organic Chemistry',
+  ],
+  MATHEMATICS: [
+    'Straight Lines',
+    'Circles',
+    'Parabola',
+    'Ellipse',
+    'Hyperbola',
+    'Limits & Continuity',
+    'Differentiation',
+    'Application of Derivatives',
+    'Indefinite Integration',
+    'Definite Integration',
+    'Differential Equations',
+    'Sets, Relations & Functions',
+    'Quadratic Equations',
+    'Sequence & Series',
+    'Binomial Theorem',
+    'Permutations & Combinations',
+    'Probability',
+    'Complex Numbers',
+    'Vectors',
+    '3D Geometry',
+    'Matrices & Determinants',
+    'Trigonometric Ratios & Identities',
+    'Trigonometric Equations',
+    'Inverse Trigonometric Functions',
+    'Statistics',
+    'Mathematical Reasoning',
+  ],
+}
+
+// "Physical Constants" is reference material — exclude it from revision tracking
+export const REVISION_EXCLUDED = new Set(['Physical Constants'])
+
+export const MISTAKE_TYPES = ['CONCEPTUAL', 'CALCULATION', 'SILLY', 'TIME'] as const
+export const MISTAKE_TYPE_LABELS: Record<string, string> = {
+  CONCEPTUAL: 'Conceptual',
+  CALCULATION: 'Calculation',
+  SILLY: 'Silly Mistake',
+  TIME: 'Time Management',
+}
+
+export const GOAL_CATEGORIES = ['DAILY', 'WEEKLY', 'CHAPTER', 'MOCK', 'REVISION', 'OTHER'] as const
+export const GOAL_CATEGORY_LABELS: Record<string, string> = {
+  DAILY: 'Daily Target',
+  WEEKLY: 'Weekly Goal',
+  CHAPTER: 'Chapter Completion',
+  MOCK: 'Mock Test',
+  REVISION: 'Revision',
+  OTHER: 'Other',
+}

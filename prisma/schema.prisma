@@ -1,0 +1,196 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  name             String
+  passwordHash     String
+  examTarget       String    @default("BOTH")
+  examDateMain     DateTime?
+  examDateAdvanced DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  mockTests        MockTest[]
+  formulaStates    FormulaUserState[]
+  collections      Collection[]
+  revisionChapters RevisionChapter[]
+  revisionLogs     RevisionLog[]
+  practiceEntries  PracticeEntry[]
+  mistakes         Mistake[]
+  goals            Goal[]
+}
+
+// Global formula library (seeded, shared across users)
+model Formula {
+  id        String @id @default(cuid())
+  subject   String // PHYSICS | CHEMISTRY | MATHEMATICS
+  chapter   String
+  title     String
+  latex     String
+  notes     String?
+  tags      String @default("")
+  kind      String @default("formula") // formula | constant | reaction | fact
+  sortOrder Int    @default(0)
+
+  states FormulaUserState[]
+  items  CollectionItem[]
+
+  @@unique([subject, chapter, title])
+  @@index([subject, chapter])
+}
+
+model FormulaUserState {
+  id         String    @id @default(cuid())
+  userId     String
+  formulaId  String
+  bookmarked Boolean   @default(false)
+  revised    Boolean   @default(false)
+  revisedAt  DateTime?
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  formula Formula @relation(fields: [formulaId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, formulaId])
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  user  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CollectionItem[]
+}
+
+model CollectionItem {
+  id           String   @id @default(cuid())
+  collectionId String
+  formulaId    String
+  addedAt      DateTime @default(now())
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  formula    Formula    @relation(fields: [formulaId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, formulaId])
+}
+
+model MockTest {
+  id            String   @id @default(cuid())
+  userId        String
+  name          String
+  date          DateTime
+  examType      String // MAIN | ADVANCED
+  physics       Float
+  chemistry     Float
+  math          Float
+  maxPerSubject Float    @default(100)
+  attempted     Int
+  correct       Int
+  incorrect     Int
+  unattempted   Int
+  timeTaken     Int // minutes
+  remarks       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+model RevisionChapter {
+  id             String    @id @default(cuid())
+  userId         String
+  subject        String
+  chapter        String
+  status         String    @default("NOT_STARTED") // NOT_STARTED | IN_PROGRESS | COMPLETED
+  revisionCount  Int       @default(0)
+  lastRevisedAt  DateTime?
+  targetDate     DateTime?
+  formulaRevised Boolean   @default(false)
+  notes          String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, subject, chapter])
+}
+
+model RevisionLog {
+  id      String   @id @default(cuid())
+  userId  String
+  subject String
+  chapter String
+  kind    String   @default("CHAPTER") // CHAPTER | FORMULA | TARGET
+  detail  String?
+  date    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PracticeEntry {
+  id           String   @id @default(cuid())
+  userId       String
+  date         DateTime
+  subject      String
+  chapter      String
+  topic        String?
+  difficulty   String   @default("MEDIUM") // EASY | MEDIUM | HARD
+  examCategory String   @default("MAIN") // MAIN | ADVANCED
+  attempted    Int      @default(0)
+  correct      Int      @default(0)
+  incorrect    Int      @default(0)
+  bookmarked   Boolean  @default(false)
+  questionRef  String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, subject, chapter])
+}
+
+model Mistake {
+  id          String    @id @default(cuid())
+  userId      String
+  date        DateTime
+  subject     String
+  chapter     String
+  questionRef String?
+  type        String // CONCEPTUAL | CALCULATION | SILLY | TIME
+  description String
+  solution    String?
+  source      String? // MOCK | PRACTICE
+  status      String    @default("OPEN") // OPEN | RESOLVED
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Goal {
+  id           String    @id @default(cuid())
+  userId       String
+  title        String
+  category     String    @default("WEEKLY") // DAILY | WEEKLY | CHAPTER | MOCK | REVISION | OTHER
+  targetValue  Int?
+  currentValue Int       @default(0)
+  unit         String?
+  deadline     DateTime?
+  status       String    @default("ACTIVE") // ACTIVE | COMPLETED
+  createdAt    DateTime  @default(now())
+  completedAt  DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

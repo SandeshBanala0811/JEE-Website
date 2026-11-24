@@ -1,0 +1,389 @@
+'use client'
+
+import { useMemo } from 'react'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { useMockTests, useProfile, useRevision, useGoals, usePractice } from '@/hooks/use-data'
+import { computeOverallStats, computeRevisionStats, computeGoalStats, computePracticeStats, nextExam, daysUntil } from '@/lib/analytics'
+import { StatCard, SectionCard, ProgressBar, EmptyState, StatSkeleton, fmtDate, ExamTypeBadge } from '@/components/jee/primitives'
+import { ScoreAreaChart, SubjectBarH, Sparkline, subjectColor } from '@/components/jee/charts'
+import { Button } from '@/components/ui/button'
+import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
+import { cn } from '@/lib/utils'
+import type { ViewId } from '@/lib/store'
+import {
+  Trophy,
+  Gauge,
+  Activity,
+  ClipboardList,
+  Plus,
+  Target,
+  RefreshCcw,
+  ArrowUpRight,
+  CalendarDays,
+  BookOpenCheck,
+} from 'lucide-react'
+
+export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
+  const { data: tests = [], isLoading: tl } = useMockTests()
+  const { data: profile, isLoading: pl } = useProfile()
+  const { data: revData, isLoading: rl } = useRevision()
+  const { data: goals = [], isLoading: gl } = useGoals()
+  const { data: practice = [] } = usePractice()
+
+  const stats = useMemo(() => computeOverallStats(tests), [tests])
+  const revStats = useMemo(() => computeRevisionStats(revData?.chapters ?? []), [revData])
+  const goalStats = useMemo(() => computeGoalStats(goals), [goals])
+  const prStats = useMemo(() => computePracticeStats(practice), [practice])
+  const exam = nextExam(profile)
+
+  const hour = new Date().getHours()
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  const firstName = (profile?.name ?? 'Student').split(' ')[0]
+
+  const activeGoals = goalStats.active.slice(0, 4)
+  const recentTests = [...tests].slice(0, 5)
+  const sparkData = stats.points.map((p) => ({ v: p.total }))
+
+  const subjectOf = (s: 'physics' | 'chemistry' | 'math') =>
+    stats.subjects.find((x) => x.subject === s)
+
+  return (
+    <div className="space-y-5">
+      {/* Greeting strip */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-lg font-semibold tracking-tight md:text-xl">
+            {greeting}, {firstName}
+          </p>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            {tl
+              ? 'Loading your preparation snapshot…'
+              : tests.length
+                ? `${stats.count} mock ${stats.count === 1 ? 'test' : 'tests'} recorded · overall accuracy ${stats.overallAccuracy}%`
+                : 'Set up your first mock test to unlock your analytics.'}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {exam ? (
+            <div className="flex items-center gap-2 rounded-xl border bg-card px-3.5 py-2">
+              <CalendarDays className="size-4 text-amber-500" />
+              <div className="leading-tight">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{exam.label}</p>
+                <p className="tabular text-sm font-semibold">
+                  {exam.days} days <span className="text-xs font-normal text-muted-foreground">to go</span>
+                </p>
+              </div>
+            </div>
+          ) : pl ? (
+            <div className="h-12 w-36 animate-pulse rounded-xl bg-muted" />
+          ) : (
+            <Button variant="outline" size="sm" onClick={() => onNavigate('settings')} className="gap-1.5">
+              <CalendarDays className="size-3.5" /> Set exam date
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Stat cards */}
+      {tl ? (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <StatSkeleton key={i} />
+          ))}
+        </div>
+      ) : tests.length === 0 ? (
+        <EmptyState
+          icon={ClipboardList}
+          title="No mock tests yet"
+          description="Log your first mock test and this dashboard will fill up with live analytics — score trends, accuracy, subject strengths and more."
+          action={
+            <Button onClick={() => onNavigate('mock-tests')} className="gap-1.5">
+              <Plus className="size-4" /> Log your first mock test
+            </Button>
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            label="Latest score"
+            value={stats.latestTotal}
+            suffix={`/ ${stats.latest ? stats.latest.maxPerSubject * 3 : 300}`}
+            icon={Activity}
+            iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10"
+            trend={stats.latestDelta}
+            trendLabel={`vs previous · ${stats.latest ? fmtDate(stats.latest.date) : ''}`}
+          />
+          <StatCard
+            label="Personal best"
+            value={stats.bestTotal}
+            suffix={`/ ${stats.best ? stats.best.maxPerSubject * 3 : 300}`}
+            icon={Trophy}
+            iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10"
+            sub={stats.best ? `${stats.best.name} · ${fmtDate(stats.best.date)}` : undefined}
+          />
+          <StatCard
+            label="Average score"
+            value={stats.avgTotal}
+            suffix={`/ 300`}
+            icon={Gauge}
+            iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10"
+            sub={`Average ${stats.avgPercent}% across ${stats.count} tests`}
+          >
+            <div className="-mb-1 mt-2">
+              <Sparkline data={sparkData} height={30} />
+            </div>
+          </StatCard>
+          <StatCard
+            label="Overall accuracy"
+            value={stats.overallAccuracy}
+            suffix="%"
+            icon={ClipboardList}
+            iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10"
+            sub={`${stats.totalCorrect}/${stats.totalQuestionsAttempted} questions correct`}
+          />
+        </div>
+      )}
+
+      {/* Progression + subject mix */}
+      {tests.length > 0 && (
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          <SectionCard
+            title="Score progression"
+            subtitle="Total marks in every mock"
+            className="lg:col-span-2"
+            actions={
+              <Link
+                href="#/analytics"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate('analytics')
+                }}
+                className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+              >
+                Full analytics <ArrowUpRight className="size-3" />
+              </Link>
+            }
+          >
+            <ScoreAreaChart data={stats.points} />
+          </SectionCard>
+
+          <SectionCard title="Subject-wise average" subtitle="Mean marks per subject">
+            <SubjectBarH
+              data={stats.subjects.map((s) => ({ label: s.label, value: s.avg, color: subjectColor(s.subject) }))}
+              max={100}
+              height={190}
+            />
+            <div className="mt-3 space-y-2">
+              {stats.subjects.map((s) => {
+                const meta = SUBJECT_META[s.subject === 'math' ? 'MATHEMATICS' : s.subject.toUpperCase()]
+                return (
+                  <div key={s.subject} className="flex items-center justify-between text-xs">
+                    <span className="flex items-center gap-1.5">
+                      <span className="size-1.5 rounded-full" style={{ background: meta.color }} />
+                      <span className="text-muted-foreground">{s.label} best</span>
+                    </span>
+                    <span className="tabular font-medium">{s.best}/100</span>
+                  </div>
+                )
+              })}
+            </div>
+          </SectionCard>
+        </div>
+      )}
+
+      {/* Subject cards */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {SUBJECTS.map((subject) => {
+          const meta = SUBJECT_META[subject]
+          const key = subject === 'MATHEMATICS' ? 'math' : subject.toLowerCase()
+          const st = subjectOf(key as 'physics' | 'chemistry' | 'math')
+          const rev = revStats.bySubject.find((r) => r.subject === subject)
+          const pct = rev?.percent ?? 0
+          return (
+            <motion.div
+              key={subject}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className={cn('flex size-8 items-center justify-center rounded-lg border text-xs font-bold', meta.bg, meta.text, meta.border)}>
+                    {meta.short}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold">{meta.label}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {st && st.avg > 0 ? `Avg ${st.avg} · Best ${st.best}` : 'No mock data yet'}
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="tabular text-lg font-semibold leading-none">{pct}%</p>
+                  <p className="text-[10px] text-muted-foreground">revised</p>
+                </div>
+              </div>
+              <div className="mt-3">
+                <ProgressBar value={pct} barClass={meta.solid} height="h-1.5" />
+                <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
+                  <span>{rev ? `${rev.completed}/${rev.total} chapters done` : '—'}</span>
+                  <span>{rev && rev.inProgress > 0 ? `${rev.inProgress} in progress` : ''}</span>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })}
+      </div>
+
+      {/* Bottom row */}
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <SectionCard
+          title="Recent mock tests"
+          subtitle="Your last five attempts"
+          className="lg:col-span-2"
+          actions={
+            tests.length > 0 ? (
+              <Button variant="outline" size="sm" onClick={() => onNavigate('mock-tests')}>
+                View all
+              </Button>
+            ) : null
+          }
+          contentClass="p-0"
+        >
+          {tests.length === 0 ? (
+            <div className="p-5 text-sm text-muted-foreground">No tests recorded yet.</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+                    <th className="px-4 py-2.5 font-medium">Test</th>
+                    <th className="px-3 py-2.5 font-medium">Date</th>
+                    <th className="px-3 py-2.5 font-medium">Type</th>
+                    <th className="hidden px-3 py-2.5 text-right font-medium md:table-cell">P / C / M</th>
+                    <th className="px-3 py-2.5 text-right font-medium">Total</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Acc.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentTests.map((t) => {
+                    const total = t.physics + t.chemistry + t.math
+                    const acc = Math.round((t.correct / Math.max(1, t.attempted)) * 100)
+                    return (
+                      <tr key={t.id} className="border-b last:border-0 transition-colors hover:bg-accent/40">
+                        <td className="max-w-44 truncate px-4 py-2.5 font-medium">{t.name}</td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-muted-foreground">{fmtDate(t.date)}</td>
+                        <td className="px-3 py-2.5">
+                          <ExamTypeBadge type={t.examType} />
+                        </td>
+                        <td className="tabular hidden whitespace-nowrap px-3 py-2.5 text-right text-muted-foreground md:table-cell">
+                          {Math.round(t.physics)} / {Math.round(t.chemistry)} / {Math.round(t.math)}
+                        </td>
+                        <td className="tabular whitespace-nowrap px-3 py-2.5 text-right font-semibold">
+                          {total}
+                          <span className="text-xs font-normal text-muted-foreground">/{t.maxPerSubject * 3}</span>
+                        </td>
+                        <td className="px-4 py-2.5 text-right">
+                          <span
+                            className={cn(
+                              'tabular rounded-full px-2 py-0.5 text-xs font-medium',
+                              acc >= 70
+                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                : acc >= 50
+                                  ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
+                                  : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                            )}
+                          >
+                            {acc}%
+                          </span>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </SectionCard>
+
+        <div className="space-y-3">
+          <SectionCard
+            title="Active targets"
+            subtitle="From your goal planner"
+            actions={
+              <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => onNavigate('goals')}>
+                All goals
+              </Button>
+            }
+          >
+            {gl ? (
+              <div className="space-y-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-9 animate-pulse rounded bg-muted" />
+                ))}
+              </div>
+            ) : activeGoals.length === 0 ? (
+              <div className="flex flex-col items-center gap-2 py-3 text-center">
+                <Target className="size-5 text-muted-foreground/60" />
+                <p className="text-xs text-muted-foreground">No active goals. Plan your week in the Goals section.</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {activeGoals.map((g) => (
+                  <div key={g.id}>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="truncate font-medium">{g.title}</span>
+                      <span className="tabular shrink-0 text-muted-foreground">
+                        {g.currentValue}
+                        {g.targetValue ? `/${g.targetValue}` : ''} {g.unit ?? ''}
+                      </span>
+                    </div>
+                    <ProgressBar value={goalStats.progressOf(g)} className="mt-1.5" height="h-1" />
+                  </div>
+                ))}
+              </div>
+            )}
+          </SectionCard>
+
+          <SectionCard title="Revision pulse" subtitle="Completion and practice accuracy">
+            {rl ? (
+              <div className="space-y-3">
+                {[0, 1].map((i) => (
+                  <div key={i} className="h-9 animate-pulse rounded bg-muted" />
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-3 text-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <RefreshCcw className="size-3.5 text-primary" /> Chapter completion
+                  </div>
+                  <span className="tabular text-sm font-semibold">{revStats.percent}%</span>
+                </div>
+                <ProgressBar value={revStats.percent} height="h-1.5" />
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <div className="rounded-lg border bg-secondary/40 px-3 py-2">
+                    <p className="tabular text-base font-semibold">{revStats.dueChapters.length}</p>
+                    <p className="text-[10px] text-muted-foreground">chapters due</p>
+                  </div>
+                  <div className="rounded-lg border bg-secondary/40 px-3 py-2">
+                    <p className="tabular text-base font-semibold">{prStats.accuracy}%</p>
+                    <p className="text-[10px] text-muted-foreground">practice accuracy</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => onNavigate('revision')}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed py-2 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                >
+                  <BookOpenCheck className="size-3.5" /> Open revision tracker
+                </button>
+              </div>
+            )}
+          </SectionCard>
+        </div>
+      </div>
+    </div>
+  )
+}
