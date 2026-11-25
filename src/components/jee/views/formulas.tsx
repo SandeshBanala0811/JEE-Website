@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useFormulas, useFormulaState, useCollections, useCreateCollection, useDeleteCollection, useCollectionFormula } from '@/hooks/use-data'
 import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
+import { chapterPdfs, hasDedicatedSheet } from '@/lib/chapter-pdfs'
 import { Latex } from '@/components/jee/latex'
 import { PageHeader, EmptyState, BlockSkeleton, StatCard } from '@/components/jee/primitives'
 import { Button } from '@/components/ui/button'
@@ -24,6 +25,10 @@ import {
   BookmarkCheck,
   ListChecks,
   FlaskConical,
+  FileText,
+  BookOpen,
+  ExternalLink,
+  ChevronLeft,
 } from 'lucide-react'
 import type { Formula } from '@/lib/types'
 
@@ -46,6 +51,9 @@ export function FormulaHubView() {
   const [collectionsOpen, setCollectionsOpen] = useState(false)
   const [newColName, setNewColName] = useState('')
   const [addToFormula, setAddToFormula] = useState<Formula | null>(null)
+  const [viewMode, setViewMode] = useState<'pdf' | 'cards'>('pdf')
+  const [pdfIdx, setPdfIdx] = useState(0)
+  const [pdfLoading, setPdfLoading] = useState(true)
 
   const chapters = useMemo(() => {
     const counts = new Map<string, { total: number; bookmarked: number; revised: number }>()
@@ -114,11 +122,25 @@ export function FormulaHubView() {
   const colsFor = (formulaId: string) =>
     (collections.data ?? []).filter((c) => c.items.some((i) => i.formulaId === formulaId))
 
+  const openChapter = (name: string | null) => {
+    setChapter(name)
+    setPdfIdx(0)
+    setViewMode('pdf')
+    setPdfLoading(true)
+  }
+  const openFromCard = (f: Formula) => {
+    setSubject(f.subject)
+    openChapter(f.chapter)
+  }
+
+  const pdfs = useMemo(() => (chapter ? chapterPdfs(subject, chapter) : []), [subject, chapter])
+  const activePdf = pdfs[Math.min(pdfIdx, Math.max(pdfs.length - 1, 0))]
+
   return (
     <div className="space-y-4">
       <PageHeader
         title="Formula Hub"
-        subtitle={`${formulas.length} curated formulas across Physics, Chemistry and Mathematics — search, bookmark, collect and revise.`}
+        subtitle={`Pick a chapter to open its formula sheet right here — plus ${formulas.length} quick-reference cards with search, bookmarks and collections.`}
         actions={
           <Button variant="outline" onClick={() => setCollectionsOpen(true)} className="gap-1.5">
             <Layers className="size-4" /> Collections
@@ -202,7 +224,7 @@ export function FormulaHubView() {
               </p>
               <div className="max-h-[430px] overflow-y-auto p-1.5">
                 <button
-                  onClick={() => setChapter(null)}
+                  onClick={() => openChapter(null)}
                   className={cn(
                     'flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] transition-colors',
                     !chapter ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -214,7 +236,7 @@ export function FormulaHubView() {
                 {chapters.map((c) => (
                   <button
                     key={c.name}
-                    onClick={() => setChapter(c.name === chapter ? null : c.name)}
+                    onClick={() => openChapter(c.name === chapter ? null : c.name)}
                     className={cn(
                       'flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors',
                       chapter === c.name ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -222,6 +244,9 @@ export function FormulaHubView() {
                   >
                     <span className="truncate">{c.name}</span>
                     <span className="flex shrink-0 items-center gap-1.5">
+                      {hasDedicatedSheet(subject, c.name) && (
+                        <FileText className="size-3 text-emerald-500/80" aria-label="Dedicated sheet available" />
+                      )}
                       {c.bookmarked > 0 && <Star className="size-3 fill-amber-400 text-amber-400" />}
                       <span className="tabular text-[11px]">{c.total}</span>
                     </span>
@@ -234,6 +259,90 @@ export function FormulaHubView() {
 
         {/* Main list */}
         <div className="min-w-0 space-y-3">
+          {chapter ? (
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card px-3 py-2">
+              <button
+                onClick={() => openChapter(null)}
+                className="flex items-center gap-0.5 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                <ChevronLeft className="size-3.5" /> All chapters
+              </button>
+              <h2 className="min-w-0 truncate text-sm font-semibold">{chapter}</h2>
+              <div className="ml-auto flex flex-wrap items-center gap-1.5">
+                {pdfs.map((p, i) => (
+                  <button
+                    key={`${p.url}#${p.page ?? ''}`}
+                    onClick={() => {
+                      setPdfIdx(i)
+                      setViewMode('pdf')
+                      setPdfLoading(true)
+                    }}
+                    className={cn(
+                      'flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
+                      viewMode === 'pdf' && pdfIdx === i
+                        ? 'border-primary/40 bg-primary/10 text-primary'
+                        : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                    )}
+                  >
+                    {p.kind === 'sheet' ? <FileText className="size-3" /> : <BookOpen className="size-3" />}
+                    {p.label}
+                    {p.kind === 'booklet' && p.page ? <span className="text-[10px] opacity-70">p.{p.page}</span> : null}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setViewMode('cards')}
+                  className={cn(
+                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
+                    viewMode === 'cards'
+                      ? 'border-primary/40 bg-primary/10 text-primary'
+                      : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                  )}
+                >
+                  <ListChecks className="size-3" /> Formula cards
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {chapter && viewMode === 'pdf' && activePdf ? (
+            <div className="relative overflow-hidden rounded-xl border bg-card shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+              <div className="flex items-center justify-between gap-2 border-b bg-secondary/30 px-3 py-2">
+                <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+                  <FileText className="size-3.5 shrink-0" />
+                  <span className="truncate">
+                    {activePdf.label}
+                    {activePdf.page ? ` · opening at page ${activePdf.page}` : ''}
+                  </span>
+                </p>
+                <a
+                  href={`${activePdf.url}${activePdf.page ? `#page=${activePdf.page}` : ''}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                >
+                  <ExternalLink className="size-3" /> Open in new tab
+                </a>
+              </div>
+              <div className="relative">
+                {pdfLoading ? (
+                  <div className="absolute inset-0 z-10 grid place-items-center bg-card">
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <FileText className="size-6 animate-pulse" />
+                      <p className="text-xs">Loading sheet…</p>
+                    </div>
+                  </div>
+                ) : null}
+                <iframe
+                  key={`${subject}|${chapter}|${pdfIdx}`}
+                  src={`${activePdf.url}${activePdf.page ? `#page=${activePdf.page}` : ''}`}
+                  title={`${chapter} — ${activePdf.label}`}
+                  onLoad={() => setPdfLoading(false)}
+                  className="h-[calc(100vh-250px)] min-h-[560px] w-full bg-white"
+                />
+              </div>
+            </div>
+          ) : (
+          <>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -255,7 +364,7 @@ export function FormulaHubView() {
                 value={subject}
                 onValueChange={(v) => {
                   setSubject(v as Subject)
-                  setChapter(null)
+                  openChapter(null)
                 }}
               >
                 <SelectTrigger className="w-[132px]" aria-label="Subject">
@@ -269,7 +378,7 @@ export function FormulaHubView() {
                   ))}
                 </SelectContent>
               </Select>
-              <Select value={chapter ?? 'ALL'} onValueChange={(v) => setChapter(v === 'ALL' ? null : v)}>
+              <Select value={chapter ?? 'ALL'} onValueChange={(v) => openChapter(v === 'ALL' ? null : v)}>
                 <SelectTrigger className="w-[170px]" aria-label="Chapter">
                   <SelectValue placeholder="All chapters" />
                 </SelectTrigger>
@@ -329,10 +438,14 @@ export function FormulaHubView() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[13px] font-semibold leading-snug">{f.title}</p>
-                        <p className={cn('mt-0.5 truncate text-[11px]', meta.text)}>
+                        <button
+                          onClick={() => openFromCard(f)}
+                          title={`Open the ${f.chapter} sheet`}
+                          className={cn('mt-0.5 block max-w-full truncate text-left text-[11px] hover:underline', meta.text)}
+                        >
                           {f.chapter}
                           {f.kind !== 'formula' ? ` · ${f.kind}` : ''}
-                        </p>
+                        </button>
                       </div>
                       <div className="flex shrink-0 items-center gap-0.5">
                         <Tooltip>
@@ -417,6 +530,8 @@ export function FormulaHubView() {
           )}
           {!searching && shown.length > 120 && (
             <p className="text-center text-xs text-muted-foreground">Showing first 120 — refine your search or pick a chapter to see more.</p>
+          )}
+          </>
           )}
         </div>
       </div>
