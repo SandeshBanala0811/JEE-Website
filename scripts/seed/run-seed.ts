@@ -5,6 +5,7 @@
  * (unique key subject+chapter+title, skipDuplicates).
  */
 import { PrismaClient } from '@prisma/client'
+import type { Prisma } from '@prisma/client'
 import { hashPassword } from '../../src/lib/password'
 import { physicsA } from './physics-a'
 import { physicsB } from './physics-b'
@@ -120,26 +121,26 @@ async function seedFormulas() {
       kind: f.kind ?? 'formula',
       sortOrder: i++,
     }))
-    let inserted = 0
-    for (const row of rows) {
-      await db.formula.upsert({
-        where: { subject_chapter_title: { subject: row.subject, chapter: row.chapter, title: row.title } },
-        update: {}, // keep user state (bookmarks/revisions) intact on re-seed
-        create: row,
-      })
-      inserted++
-    }
-    console.log(`${subject}: processed ${inserted} entries`)
+    const res = await db.formula.createMany({ data: rows, skipDuplicates: true })
+    console.log(`${subject}: inserted ${res.count} / ${rows.length} (rest already present)`)
   }
   const after = await db.formula.count()
   console.log(`Formula library: ${before} -> ${after} (+${after - before})`)
 }
 
 async function seedDemoUser() {
-  const existing = await db.user.findUnique({ where: { email: DEMO_EMAIL }, include: { _count: { select: { mockTests: true } } } })
-  if (existing && existing._count.mockTests > 0) {
+  const existing = await db.user.findUnique({
+    where: { email: DEMO_EMAIL },
+    include: { _count: { select: { mockTests: true, goals: true } } },
+  })
+  if (existing && (existing._count.mockTests > 0 || existing._count.goals > 0)) {
     console.log('Demo user already seeded. Skipping.')
     return
+  }
+  if (existing) {
+    // Partial seed from an interrupted run — wipe and rebuild (cascades to all children).
+    await db.user.delete({ where: { id: existing.id } })
+    console.log('Removed partial demo user; rebuilding.')
   }
 
   const user = await db.user.upsert({
@@ -156,68 +157,62 @@ async function seedDemoUser() {
   })
 
   // Mock tests
-  for (const t of MOCKS) {
-    await db.mockTest.create({
-      data: {
-        userId: user.id,
-        name: t.name,
-        date: dateOn(t.date),
-        examType: t.examType,
-        physics: t.p,
-        chemistry: t.c,
-        math: t.m,
-        maxPerSubject: 100,
-        attempted: t.att,
-        correct: t.corr,
-        incorrect: t.inc,
-        unattempted: t.unatt,
-        timeTaken: t.time,
-        remarks: t.remarks ?? null,
-      },
-    })
-  }
+  await db.mockTest.createMany({
+    data: MOCKS.map((t) => ({
+      userId: user.id,
+      name: t.name,
+      date: dateOn(t.date),
+      examType: t.examType,
+      physics: t.p,
+      chemistry: t.c,
+      math: t.m,
+      maxPerSubject: 100,
+      attempted: t.att,
+      correct: t.corr,
+      incorrect: t.inc,
+      unattempted: t.unatt,
+      timeTaken: t.time,
+      remarks: t.remarks ?? null,
+    })),
+  })
   console.log(`Seeded ${MOCKS.length} mock tests`)
 
   // Practice entries
-  for (const p of PRACTICE) {
-    await db.practiceEntry.create({
-      data: {
-        userId: user.id,
-        date: daysAgo(p.d),
-        subject: p.s,
-        chapter: p.ch,
-        topic: p.topic,
-        difficulty: p.diff,
-        examCategory: p.cat,
-        attempted: p.att,
-        correct: p.corr,
-        incorrect: p.att - p.corr,
-        bookmarked: p.bm ?? false,
-        questionRef: p.ref ?? null,
-        notes: p.notes ?? null,
-      },
-    })
-  }
+  await db.practiceEntry.createMany({
+    data: PRACTICE.map((p) => ({
+      userId: user.id,
+      date: daysAgo(p.d),
+      subject: p.s,
+      chapter: p.ch,
+      topic: p.topic,
+      difficulty: p.diff,
+      examCategory: p.cat,
+      attempted: p.att,
+      correct: p.corr,
+      incorrect: p.att - p.corr,
+      bookmarked: p.bm ?? false,
+      questionRef: p.ref ?? null,
+      notes: p.notes ?? null,
+    })),
+  })
   console.log(`Seeded ${PRACTICE.length} practice entries`)
 
   // Mistakes
-  for (const mk of MISTAKES) {
-    await db.mistake.create({
-      data: {
-        userId: user.id,
-        date: daysAgo(mk.d),
-        subject: mk.s,
-        chapter: mk.ch,
-        questionRef: mk.ref ?? null,
-        type: mk.type,
-        description: mk.desc,
-        solution: mk.sol,
-        source: mk.src,
-        status: mk.resolved ? 'RESOLVED' : 'OPEN',
-        resolvedAt: mk.resolved ? daysAgo(mk.d - 3) : null,
-      },
-    })
-  }
+  await db.mistake.createMany({
+    data: MISTAKES.map((mk) => ({
+      userId: user.id,
+      date: daysAgo(mk.d),
+      subject: mk.s,
+      chapter: mk.ch,
+      questionRef: mk.ref ?? null,
+      type: mk.type,
+      description: mk.desc,
+      solution: mk.sol,
+      source: mk.src,
+      status: mk.resolved ? 'RESOLVED' : 'OPEN',
+      resolvedAt: mk.resolved ? daysAgo(mk.d - 3) : null,
+    })),
+  })
   console.log(`Seeded ${MISTAKES.length} mistakes`)
 
   // Goals
@@ -231,15 +226,14 @@ async function seedDemoUser() {
     { title: 'Score 220+ in the next full mock', category: 'MOCK', targetValue: 220, currentValue: 215, unit: 'marks', deadline: daysAgo(-5), status: 'ACTIVE', completedAt: null },
     { title: '2nd revision of all Physics formula sheets', category: 'REVISION', targetValue: 26, currentValue: 12, unit: 'chapters', deadline: daysAgo(-20), status: 'ACTIVE', completedAt: null },
   ]
-  for (const g of goalRows) {
-    await db.goal.create({ data: { ...g, userId: user.id } })
-  }
+  await db.goal.createMany({ data: goalRows.map((g) => ({ ...g, userId: user.id })) })
   console.log(`Seeded ${goalRows.length} goals`)
 
   // Revision chapters — deterministic realistic spread
   const now = Date.now()
-  let rc = 0
   const weakChapters = new Set(['Rotational Mechanics', '3D Geometry', 'Coordination Compounds', 'Definite Integration'])
+  const rcRows: Prisma.RevisionChapterCreateManyInput[] = []
+  const rlRows: Prisma.RevisionLogCreateManyInput[] = []
   for (const subject of ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS'] as const) {
     const list = CHAPTERS[subject].filter((c) => c !== 'Physical Constants')
     for (let idx = 0; idx < list.length; idx++) {
@@ -250,37 +244,34 @@ async function seedDemoUser() {
       const revisionCount = status === 'COMPLETED' ? (idx % 3 === 0 ? 2 : idx % 5 === 0 ? 3 : 1) : status === 'IN_PROGRESS' ? 1 : 0
       const lastRevisedAt = revisionCount > 0 ? new Date(now - (3 + idx * 2 + (subject === 'CHEMISTRY' ? 5 : 0)) * 86400000) : null
       const isWeak = weakChapters.has(chapter)
-      await db.revisionChapter.create({
-        data: {
-          userId: user.id,
-          subject,
-          chapter,
-          status,
-          revisionCount,
-          lastRevisedAt,
-          targetDate: status !== 'COMPLETED' && idx % 4 === 1 ? new Date(now + (7 + idx) * 86400000) : null,
-          formulaRevised: revisionCount >= 2,
-          notes: isWeak ? 'Marked weak from mock analysis — prioritise.' : null,
-        },
+      rcRows.push({
+        userId: user.id,
+        subject,
+        chapter,
+        status,
+        revisionCount,
+        lastRevisedAt,
+        targetDate: status !== 'COMPLETED' && idx % 4 === 1 ? new Date(now + (7 + idx) * 86400000) : null,
+        formulaRevised: revisionCount >= 2,
+        notes: isWeak ? 'Marked weak from mock analysis — prioritise.' : null,
       })
       if (revisionCount > 0) {
         for (let r = 0; r < revisionCount; r++) {
-          await db.revisionLog.create({
-            data: {
-              userId: user.id,
-              subject,
-              chapter,
-              kind: r === 0 ? 'CHAPTER' : 'FORMULA',
-              detail: r === 0 ? 'Full chapter revision' : 'Formula sheet revision',
-              date: new Date((lastRevisedAt?.getTime() ?? now) - (revisionCount - 1 - r) * 14 * 86400000),
-            },
+          rlRows.push({
+            userId: user.id,
+            subject,
+            chapter,
+            kind: r === 0 ? 'CHAPTER' : 'FORMULA',
+            detail: r === 0 ? 'Full chapter revision' : 'Formula sheet revision',
+            date: new Date((lastRevisedAt?.getTime() ?? now) - (revisionCount - 1 - r) * 14 * 86400000),
           })
         }
-        rc++
       }
     }
   }
-  console.log(`Seeded revision chapters + ${rc} chapters with revision history`)
+  await db.revisionChapter.createMany({ data: rcRows })
+  await db.revisionLog.createMany({ data: rlRows })
+  console.log(`Seeded ${rcRows.length} revision chapters + ${rlRows.length} revision logs`)
 
   // Collections — populated from the real formula library
   const pickFormulas = async (subject: string, chapter: string, take: number) => {
@@ -319,17 +310,15 @@ async function seedDemoUser() {
     take: 24,
     orderBy: { sortOrder: 'asc' },
   })
-  for (let i = 0; i < bookmarkTargets.length; i++) {
-    await db.formulaUserState.create({
-      data: {
-        userId: user.id,
-        formulaId: bookmarkTargets[i].id,
-        bookmarked: i % 3 !== 2,
-        revised: i % 4 === 0,
-        revisedAt: i % 4 === 0 ? daysAgo(4 + i) : null,
-      },
-    })
-  }
+  await db.formulaUserState.createMany({
+    data: bookmarkTargets.map((f, i) => ({
+      userId: user.id,
+      formulaId: f.id,
+      bookmarked: i % 3 !== 2,
+      revised: i % 4 === 0,
+      revisedAt: i % 4 === 0 ? daysAgo(4 + i) : null,
+    })),
+  })
   console.log(`Bookmarked ${bookmarkTargets.length} formulas`)
 }
 
