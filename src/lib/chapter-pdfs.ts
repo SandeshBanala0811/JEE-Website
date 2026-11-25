@@ -1,6 +1,8 @@
 // Chapter → PDF mapping for the Formula Hub reader.
 // Every chapter opens at least its subject booklet (deep-linked to the chapter's
 // start page); chapters with dedicated uploaded sheets list those first.
+// Dedicated chapter sheets (user-uploaded, one file per chapter) also live in
+// public/pdfs/*.pdf — physics-thermodynamics.pdf spans both thermal chapters.
 // Booklet page numbers verified against each PDF's printed index:
 //   PHY.pdf  (86pp): PDF page = printed page        | physics-booklet.pdf
 //   CHem.pdf (148pp): PDF page = printed page + 1   | chemistry-booklet.pdf
@@ -17,16 +19,33 @@ export interface ChapterPdf {
 
 const SHEETS = {
   PHYSICS: {
+    'Units, Dimensions & Measurement': [{ url: '/pdfs/units-dimensions.pdf', label: 'Units & dimensions sheet' }],
+    'Kinematics': [{ url: '/pdfs/kinematics.pdf', label: 'Kinematics sheet' }],
+    'Laws of Motion & Friction': [{ url: '/pdfs/nlm-friction.pdf', label: 'NLM & friction sheet' }],
+    'Work, Power & Energy': [{ url: '/pdfs/work-power-energy.pdf', label: 'Work, power & energy sheet' }],
     'Circular Motion': [{ url: '/pdfs/circular-motion.pdf', label: 'Circular motion sheet' }],
+    'Centre of Mass & Collisions': [{ url: '/pdfs/centre-of-mass-collisions.pdf', label: 'Centre of mass sheet' }],
     'Rotational Mechanics': [{ url: '/pdfs/rotational-mechanics.pdf', label: 'Rotational mechanics sheet' }],
+    'Simple Harmonic Motion': [{ url: '/pdfs/shm.pdf', label: 'SHM sheet' }],
     'Fluid Mechanics & Elasticity': [{ url: '/pdfs/mechanical-properties.pdf', label: 'Mechanical properties sheet' }],
-    'Thermodynamics & Kinetic Theory': [{ url: '/pdfs/thermal-ktg.pdf', label: 'Thermal + KTG sheet' }],
-    'Heat Transfer & Thermal Properties': [{ url: '/pdfs/thermal-ktg.pdf', label: 'Thermal + KTG sheet' }],
+    'Thermodynamics & Kinetic Theory': [
+      { url: '/pdfs/thermal-ktg.pdf', label: 'Thermal + KTG sheet' },
+      { url: '/pdfs/physics-thermodynamics.pdf', label: 'Thermal physics sheet' },
+    ],
+    'Heat Transfer & Thermal Properties': [
+      { url: '/pdfs/thermal-ktg.pdf', label: 'Thermal + KTG sheet' },
+      { url: '/pdfs/physics-thermodynamics.pdf', label: 'Thermal physics sheet' },
+    ],
   },
   CHEMISTRY: {
+    'Atomic Structure': [{ url: '/pdfs/atomic-structure.pdf', label: 'Atomic structure sheet' }],
+    'Stoichiometry & Mole Concept': [{ url: '/pdfs/some-basic-concepts.pdf', label: 'Some basic concepts sheet' }],
+    'Gaseous State': [{ url: '/pdfs/gaseous-state.pdf', label: 'Gaseous state sheet' }],
     'Thermodynamics & Thermochemistry': [{ url: '/pdfs/thermodynamics-chemistry.pdf', label: 'Thermodynamics sheet' }],
     'Chemical Equilibrium': [{ url: '/pdfs/equilibrium.pdf', label: 'Equilibrium sheet' }],
     'Ionic Equilibrium': [{ url: '/pdfs/equilibrium.pdf', label: 'Equilibrium sheet' }],
+    'Periodic Table & Periodicity': [{ url: '/pdfs/periodic-table.pdf', label: 'Periodic table short notes' }],
+    'Chemical Bonding': [{ url: '/pdfs/chemical-bonding.pdf', label: 'Chemical bonding short notes' }],
     'GOC - Electronic Effects': [
       { url: '/pdfs/goc.pdf', label: 'GOC formula sheet' },
       { url: '/pdfs/goc-electronic-effects.pdf', label: 'Electronic effects short notes' },
