@@ -105,9 +105,15 @@ export function AuthScreen() {
             ))}
           </motion.div>
         </div>
-        <p className="relative text-xs text-[oklch(0.5_0.006_130)]">
-          Built for JEE Main & Advanced aspirants · Physics · Chemistry · Mathematics
-        </p>
+        <div className="relative">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium tracking-wide text-[oklch(0.85_0.02_155)]">
+            <Sparkles className="size-3 text-emerald-400" />
+            Made By <span className="font-semibold text-emerald-300">Sandesh</span>
+          </span>
+          <p className="mt-3 text-xs text-[oklch(0.5_0.006_130)]">
+            Built for JEE Main &amp; Advanced aspirants · Physics · Chemistry · Mathematics
+          </p>
+        </div>
       </div>
 
       {/* Auth panel */}
@@ -230,6 +236,13 @@ export function AuthScreen() {
           <div className="mt-8 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <ShieldCheck className="size-3.5" />
             Passwords are salted &amp; hashed. Data is stored per-account in a secure database.
+          </div>
+
+          <div className="mt-4 flex items-center justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1 text-[11px] font-medium tracking-wide text-muted-foreground">
+              <Sparkles className="size-3 text-primary" />
+              Made By <span className="font-semibold text-primary">Sandesh</span>
+            </span>
           </div>
         </motion.div>
       </div>

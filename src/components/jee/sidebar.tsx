@@ -22,6 +22,7 @@ import {
   PanelLeftOpen,
   ChevronsLeft,
   Flame,
+  Sparkles,
 } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
@@ -164,10 +165,42 @@ export function SidebarContent({
         ))}
       </nav>
       {!collapsed && <CountdownWidget />}
+      <MadeByTag collapsed={collapsed} />
       <div className={cn('flex items-center gap-1 border-t p-2', collapsed && 'flex-col')}>
         <ThemeToggle />
         <CollapseButton />
       </div>
+    </div>
+  )
+}
+
+/** Small credit tag shown above the sidebar footer on every screen, for every user. */
+function MadeByTag({ collapsed }: { collapsed: boolean }) {
+  if (collapsed) {
+    return (
+      <div className="mb-1.5 flex justify-center">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <div
+              className="flex size-7 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-[11px] font-bold text-primary"
+              aria-label="Made By Sandesh"
+            >
+              S
+            </div>
+          </TooltipTrigger>
+          <TooltipContent side="right" className="text-xs">
+            Made By Sandesh
+          </TooltipContent>
+        </Tooltip>
+      </div>
+    )
+  }
+  return (
+    <div className="mx-2 mb-2 flex items-center justify-center gap-1.5 rounded-lg border border-primary/20 bg-primary/5 px-2 py-1.5">
+      <Sparkles className="size-3 shrink-0 text-primary" />
+      <p className="truncate text-[10px] font-medium tracking-wide text-muted-foreground">
+        Made By <span className="font-semibold text-primary">Sandesh</span>
+      </p>
     </div>
   )
 }
