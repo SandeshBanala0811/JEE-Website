@@ -14,15 +14,15 @@ import { LineChart, BookMarked, Target, Loader2, ArrowRight, Sparkles, ShieldChe
 export function AuthScreen() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-  const [signin, setSignin] = useState({ email: '', password: '' })
-  const [signup, setSignup] = useState({ name: '', email: '', password: '' })
+  const [signin, setSignin] = useState({ username: '', password: '' })
+  const [signup, setSignup] = useState({ name: '', username: '', password: '' })
 
-  const doSignIn = async (email: string, password: string) => {
+  const doSignIn = async (username: string, password: string) => {
     setLoading(true)
-    const res = await signIn('credentials', { email, password, redirect: false })
+    const res = await signIn('credentials', { username, password, redirect: false })
     setLoading(false)
     if (res?.error) {
-      toast.error('Invalid email or password.')
+      toast.error('Invalid username or password.')
     } else {
       toast.success('Welcome back!')
       router.refresh()
@@ -43,7 +43,7 @@ export function AuthScreen() {
         setLoading(false)
         return
       }
-      await doSignIn(signup.email, signup.password)
+      await doSignIn(signup.username, signup.password)
     } catch {
       toast.error('Network error. Please try again.')
       setLoading(false)
@@ -51,8 +51,8 @@ export function AuthScreen() {
   }
 
   const fillDemo = () => {
-    setSignin({ email: 'demo@apexjee.app', password: 'demo1234' })
-    void doSignIn('demo@apexjee.app', 'demo1234')
+    setSignin({ username: 'demo', password: 'demo1234' })
+    void doSignIn('demo', 'demo1234')
   }
 
   return (
@@ -130,19 +130,19 @@ export function AuthScreen() {
                 className="space-y-4"
                 onSubmit={(e) => {
                   e.preventDefault()
-                  void doSignIn(signin.email, signin.password)
+                  void doSignIn(signin.username, signin.password)
                 }}
               >
                 <div className="space-y-1.5">
-                  <Label htmlFor="si-email">Email</Label>
+                  <Label htmlFor="si-username">Username</Label>
                   <Input
-                    id="si-email"
-                    type="email"
+                    id="si-username"
+                    type="text"
                     required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={signin.email}
-                    onChange={(e) => setSignin({ ...signin, email: e.target.value })}
+                    autoComplete="username"
+                    placeholder="e.g. arjun07"
+                    value={signin.username}
+                    onChange={(e) => setSignin({ ...signin, username: e.target.value })}
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -190,16 +190,20 @@ export function AuthScreen() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="su-email">Email</Label>
+                  <Label htmlFor="su-username">Username</Label>
                   <Input
-                    id="su-email"
-                    type="email"
+                    id="su-username"
+                    type="text"
                     required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={signup.email}
-                    onChange={(e) => setSignup({ ...signup, email: e.target.value })}
+                    autoComplete="username"
+                    minLength={3}
+                    maxLength={24}
+                    pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,23}"
+                    placeholder="e.g. arjun07"
+                    value={signup.username}
+                    onChange={(e) => setSignup({ ...signup, username: e.target.value })}
                   />
+                  <p className="text-xs text-muted-foreground">3-24 characters — letters, numbers, dot, underscore or hyphen. You will sign in with this.</p>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="su-password">Password</Label>

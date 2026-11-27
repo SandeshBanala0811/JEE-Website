@@ -11,7 +11,7 @@ export async function GET() {
       select: {
         id: true,
         name: true,
-        email: true,
+        username: true,
         examTarget: true,
         examDateMain: true,
         examDateAdvanced: true,
@@ -53,7 +53,7 @@ export async function PATCH(req: Request) {
       select: {
         id: true,
         name: true,
-        email: true,
+        username: true,
         examTarget: true,
         examDateMain: true,
         examDateAdvanced: true,

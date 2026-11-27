@@ -21,7 +21,7 @@ export interface MockTest {
 export interface Profile {
   id: string
   name: string
-  email: string
+  username: string
   examTarget: 'MAIN' | 'ADVANCED' | 'BOTH'
   examDateMain?: string | null
   examDateAdvanced?: string | null

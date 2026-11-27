@@ -110,7 +110,7 @@ export function SettingsView() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-medium">{session?.user?.name}</p>
-            <p className="text-xs text-muted-foreground">{session?.user?.email}</p>
+            <p className="text-xs text-muted-foreground">{session?.user?.username ? `@${session.user.username}` : ''}</p>
           </div>
           <Button
             variant="destructive"

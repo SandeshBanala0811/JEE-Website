@@ -1,6 +1,6 @@
 /**
  * Seeds the global formula library (Gyaan Sutra booklets + standard JEE library)
- * and a fully-populated demo account (demo@apexjee.app / demo1234).
+ * and a fully-populated demo account (username: demo / password: demo1234).
  * Idempotent and additive: re-running inserts only formulas not yet present
  * (unique key subject+chapter+title, skipDuplicates).
  */
@@ -24,7 +24,7 @@ import type { FormulaSeed } from './types'
 
 const db = new PrismaClient()
 
-const DEMO_EMAIL = 'demo@apexjee.app'
+const DEMO_USERNAME = 'demo'
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86400000)
 const dateOn = (iso: string) => new Date(`${iso}T10:00:00.000Z`)
@@ -133,7 +133,7 @@ async function seedFormulas() {
 
 async function seedDemoUser() {
   const existing = await db.user.findUnique({
-    where: { email: DEMO_EMAIL },
+    where: { username: DEMO_USERNAME },
     include: { _count: { select: { mockTests: true, goals: true } } },
   })
   if (existing && (existing._count.mockTests > 0 || existing._count.goals > 0)) {
@@ -147,10 +147,10 @@ async function seedDemoUser() {
   }
 
   const user = await db.user.upsert({
-    where: { email: DEMO_EMAIL },
+    where: { username: DEMO_USERNAME },
     update: {},
     create: {
-      email: DEMO_EMAIL,
+      username: DEMO_USERNAME,
       name: 'Arjun Mehta',
       passwordHash: hashPassword('demo1234'),
       examTarget: 'BOTH',

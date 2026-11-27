@@ -26,7 +26,7 @@ export async function GET(req: Request) {
     if (format === 'json') {
       const user = await db.user.findUnique({
         where: { id: session.user.id },
-        select: { id: true, name: true, email: true, examTarget: true, examDateMain: true, examDateAdvanced: true, createdAt: true },
+        select: { id: true, name: true, username: true, examTarget: true, examDateMain: true, examDateAdvanced: true, createdAt: true },
       })
       const payload = {
         exportedAt: new Date().toISOString(),

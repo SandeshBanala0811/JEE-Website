@@ -3,23 +3,28 @@ import { db } from '@/lib/db'
 import { hashPassword } from '@/lib/password'
 import { badRequest, serverError } from '@/lib/api-helpers'
 
+// 3-24 chars, starts with a letter/number; lowercase letters, digits, dot, underscore, hyphen
+const USERNAME_RE = /^[a-z0-9][a-z0-9._-]{2,23}$/
+
 export async function POST(req: Request) {
   try {
     const body = await req.json()
     const name = typeof body.name === 'string' ? body.name.trim() : ''
-    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+    const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : ''
     const password = typeof body.password === 'string' ? body.password : ''
 
     if (!name || name.length > 60) return badRequest('Please enter your name (max 60 characters).')
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return badRequest('Please enter a valid email address.')
+    if (!USERNAME_RE.test(username)) {
+      return badRequest('Username must be 3-24 characters: letters, numbers, dot, underscore or hyphen, starting with a letter or number.')
+    }
     if (password.length < 8) return badRequest('Password must be at least 8 characters long.')
 
-    const existing = await db.user.findUnique({ where: { email } })
-    if (existing) return badRequest('An account with this email already exists. Try signing in instead.')
+    const existing = await db.user.findUnique({ where: { username } })
+    if (existing) return badRequest('This username is already taken. Try another one.')
 
     const user = await db.user.create({
-      data: { name, email, passwordHash: hashPassword(password) },
-      select: { id: true, email: true, name: true },
+      data: { name, username, passwordHash: hashPassword(password) },
+      select: { id: true, username: true, name: true },
     })
 
     return NextResponse.json({ ok: true, user }, { status: 201 })
