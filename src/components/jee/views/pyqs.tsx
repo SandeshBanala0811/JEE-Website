@@ -27,7 +27,7 @@ import {
 type SubjectFilter = 'ALL' | SheetSubject
 type ExamFilter = 'ALL' | PyqExam
 
-const MAX_PDF_MB = 25
+const MAX_PDF_MB = 50
 const SUBJECT_ORDER: Record<SheetSubject, number> = { PHYSICS: 0, CHEMISTRY: 1, MATHEMATICS: 2, GENERAL: 3 }
 
 const SUBJECT_LABELS: Record<SheetSubject, string> = {

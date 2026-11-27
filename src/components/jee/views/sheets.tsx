@@ -33,7 +33,7 @@ type SubjectFilter = 'ALL' | SheetSubject
 type KindFilter = 'ALL' | 'PDF' | 'NOTE'
 type ChapterOption = { value: string; label: string }
 
-const MAX_PDF_MB = 25
+const MAX_PDF_MB = 50
 const SUBJECT_ORDER: Record<SheetSubject, number> = { PHYSICS: 0, CHEMISTRY: 1, MATHEMATICS: 2, GENERAL: 3 }
 
 const GENERAL_META = {

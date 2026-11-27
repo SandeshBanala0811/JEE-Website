@@ -2,7 +2,7 @@
 
 export const PYQ_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
 export const PYQ_EXAMS = ['MAIN', 'ADVANCED', 'OTHER']
-export const MAX_PDF_BYTES = 25 * 1024 * 1024 // 25 MB
+export const MAX_PDF_BYTES = 50 * 1024 * 1024 // 50 MB
 
 export const PYQ_SELECT = {
   id: true,

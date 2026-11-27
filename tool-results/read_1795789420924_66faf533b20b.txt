@@ -1,0 +1,796 @@
+     1→'use client'
+     2→
+     3→import { useMemo, useRef, useState } from 'react'
+     4→import { useSheets, useCreateSheet, useUpdateSheet, useDeleteSheet } from '@/hooks/use-data'
+     5→import { CHAPTERS, SUBJECTS, SUBJECT_META } from '@/lib/chapters'
+     6→import { Latex } from '@/components/jee/latex'
+     7→import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, fmtDate } from '@/components/jee/primitives'
+     8→import { Button } from '@/components/ui/button'
+     9→import { Input } from '@/components/ui/input'
+    10→import { Label } from '@/components/ui/label'
+    11→import { Textarea } from '@/components/ui/textarea'
+    12→import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+    13→import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+    14→import { cn } from '@/lib/utils'
+    15→import type { Sheet, SheetSubject } from '@/lib/types'
+    16→import {
+    17→  Search,
+    18→  FileText,
+    19→  FileStack,
+    20→  NotebookPen,
+    21→  ExternalLink,
+    22→  Download,
+    23→  Upload,
+    24→  Plus,
+    25→  Eye,
+    26→  HardDrive,
+    27→  MapPin,
+    28→  Pencil,
+    29→  X,
+    30→} from 'lucide-react'
+    31→
+    32→type SubjectFilter = 'ALL' | SheetSubject
+    33→type KindFilter = 'ALL' | 'PDF' | 'NOTE'
+    34→type ChapterOption = { value: string; label: string }
+    35→
+    36→const MAX_PDF_MB = 25
+    37→const SUBJECT_ORDER: Record<SheetSubject, number> = { PHYSICS: 0, CHEMISTRY: 1, MATHEMATICS: 2, GENERAL: 3 }
+    38→
+    39→const GENERAL_META = {
+    40→  bg: 'bg-slate-500/10',
+    41→  text: 'text-slate-600 dark:text-slate-400',
+    42→  border: 'border-slate-500/25',
+    43→  solid: 'bg-slate-400',
+    44→  label: 'General',
+    45→}
+    46→
+    47→const ALL_SUBJECT_FILTERS: Array<{ id: SubjectFilter; label: string }> = [
+    48→  { id: 'ALL', label: 'All' },
+    49→  { id: 'PHYSICS', label: 'Physics' },
+    50→  { id: 'CHEMISTRY', label: 'Chemistry' },
+    51→  { id: 'MATHEMATICS', label: 'Maths' },
+    52→  { id: 'GENERAL', label: 'General' },
+    53→]
+    54→
+    55→function subjectMeta(subject: SheetSubject) {
+    56→  return subject === 'GENERAL' ? GENERAL_META : SUBJECT_META[subject]
+    57→}
+    58→
+    59→/** Subject chip that also handles the GENERAL subject (SUBJECT_META has no entry for it). */
+    60→function SubjectChip({ subject }: { subject: SheetSubject }) {
+    61→  const meta = subjectMeta(subject)
+    62→  return (
+    63→    <span className={cn('inline-flex items-center gap-1 rounded-full border px-1.5 py-px text-[10px] font-medium', meta.bg, meta.text, meta.border)}>
+    64→      <span className={cn('size-1.5 rounded-full', meta.solid)} />
+    65→      {meta.label}
+    66→    </span>
+    67→  )
+    68→}
+    69→
+    70→function fmtBytes(n: number): string {
+    71→  if (n < 1024) return `${n} B`
+    72→  if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`
+    73→  return `${(n / (1024 * 1024)).toFixed(1)} MB`
+    74→}
+    75→
+    76→function chapterOptions(subject: SheetSubject, current?: string | null): ChapterOption[] {
+    77→  const options: ChapterOption[] = [{ value: 'NONE', label: 'Whole syllabus / general' }]
+    78→  const list = subject === 'GENERAL' ? [] : (CHAPTERS[subject] ?? [])
+    79→  for (const c of list) options.push({ value: c, label: c })
+    80→  // keep an existing tag selectable even if it is not in the canon list
+    81→  if (current && !options.some((o) => o.value === current)) options.push({ value: current, label: current })
+    82→  return options
+    83→}
+    84→
+    85→/** Renders note text as paragraphs; inline $...$ segments go through KaTeX. */
+    86→function NoteContent({ text }: { text: string }) {
+    87→  const blocks = useMemo(() => text.split(/\n{2,}/).filter((b) => b.trim()), [text])
+    88→  return (
+    89→    <div className="space-y-3">
+    90→      {blocks.map((block, bi) => (
+    91→        <p key={bi} className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
+    92→          {block.split(/(\$[^$\n]+\$)/g).map((part, pi) =>
+    93→            part.length > 2 && part.startsWith('$') && part.endsWith('$') ? (
+    94→              <Latex key={pi} tex={part.slice(1, -1)} display={false} />
+    95→            ) : (
+    96→              <span key={pi}>{part}</span>
+    97→            )
+    98→          )}
+    99→        </p>
+   100→      ))}
+   101→    </div>
+   102→  )
+   103→}
+   104→
+   105→export function SheetsView() {
+   106→  const { data, isLoading } = useSheets()
+   107→  const sheets = data?.sheets ?? []
+   108→  const createSheet = useCreateSheet()
+   109→  const updateSheet = useUpdateSheet()
+   110→  const deleteSheet = useDeleteSheet()
+   111→
+   112→  const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('ALL')
+   113→  const [kindFilter, setKindFilter] = useState<KindFilter>('ALL')
+   114→  const [query, setQuery] = useState('')
+   115→
+   116→  // dialogs
+   117→  const [uploadOpen, setUploadOpen] = useState(false)
+   118→  const [noteDialog, setNoteDialog] = useState<{ mode: 'create' } | { mode: 'edit'; sheet: Sheet } | null>(null)
+   119→  const [pdfEditing, setPdfEditing] = useState<Sheet | null>(null)
+   120→  const [viewing, setViewing] = useState<Sheet | null>(null)
+   121→  const [confirmDelete, setConfirmDelete] = useState<Sheet | null>(null)
+   122→
+   123→  const shown = useMemo(() => {
+   124→    const q = query.trim().toLowerCase()
+   125→    return sheets
+   126→      .filter((s) => {
+   127→        if (subjectFilter !== 'ALL' && s.subject !== subjectFilter) return false
+   128→        if (kindFilter !== 'ALL' && s.kind !== kindFilter) return false
+   129→        if (!q) return true
+   130→        return (
+   131→          s.title.toLowerCase().includes(q) ||
+   132→          (s.chapter ?? '').toLowerCase().includes(q) ||
+   133→          (s.description ?? '').toLowerCase().includes(q) ||
+   134→          (s.fileName ?? '').toLowerCase().includes(q) ||
+   135→          (s.noteContent ?? '').toLowerCase().includes(q)
+   136→        )
+   137→      })
+   138→      .sort(
+   139→        (a, b) =>
+   140→          SUBJECT_ORDER[a.subject] - SUBJECT_ORDER[b.subject] ||
+   141→          (a.kind === b.kind ? a.title.localeCompare(b.title) : a.kind === 'PDF' ? -1 : 1)
+   142→      )
+   143→  }, [sheets, subjectFilter, kindFilter, query])
+   144→
+   145→  const pdfCount = sheets.filter((s) => s.kind === 'PDF').length
+   146→  const noteCount = sheets.filter((s) => s.kind === 'NOTE').length
+   147→  const totalBytes = sheets.reduce((acc, s) => acc + (s.kind === 'PDF' ? s.sizeBytes : 0), 0)
+   148→  const chaptersTagged = new Set(sheets.map((s) => s.chapter).filter(Boolean)).size
+   149→
+   150→  return (
+   151→    <div className="space-y-4">
+   152→      <PageHeader
+   153→        title="Sheets & Notes"
+   154→        subtitle="Every formula sheet, booklet and short note in one place — open PDFs in a new tab, download them, or write your own notes."
+   155→        actions={
+   156→          <>
+   157→            <Button variant="outline" onClick={() => setNoteDialog({ mode: 'create' })} className="gap-1.5">
+   158→              <NotebookPen className="size-4" /> New note
+   159→            </Button>
+   160→            <Button onClick={() => setUploadOpen(true)} className="gap-1.5">
+   161→              <Upload className="size-4" /> Upload PDF
+   162→            </Button>
+   163→          </>
+   164→        }
+   165→      />
+   166→
+   167→      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+   168→        <StatCard label="Formula sheets" value={pdfCount} suffix="PDFs" icon={FileStack} iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10" sub="Open in a new tab or download" />
+   169→        <StatCard label="Short notes" value={noteCount} icon={NotebookPen} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="Quick revision notes" />
+   170→        <StatCard label="Library size" value={totalBytes > 0 ? (totalBytes / (1024 * 1024)).toFixed(1) : '0'} suffix="MB" icon={HardDrive} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" />
+   171→        <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub="Across all materials" />
+   172→      </div>
+   173→
+   174→      {/* Filters */}
+   175→      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+   176→        <div className="relative flex-1">
+   177→          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+   178→          <Input
+   179→            value={query}
+   180→            onChange={(e) => setQuery(e.target.value)}
+   181→            placeholder="Search sheets, notes, chapters, file names…"
+   182→            className="pl-9"
+   183→            aria-label="Search sheets and notes"
+   184→          />
+   185→          {query && (
+   186→            <button onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground">
+   187→              Clear
+   188→            </button>
+   189→          )}
+   190→        </div>
+   191→        <div className="flex items-center gap-1.5">
+   192→          {(
+   193→            [
+   194→              { id: 'ALL', label: 'All', icon: FileStack },
+   195→              { id: 'PDF', label: 'PDFs', icon: FileText },
+   196→              { id: 'NOTE', label: 'Notes', icon: NotebookPen },
+   197→            ] as const
+   198→          ).map((k) => (
+   199→            <button
+   200→              key={k.id}
+   201→              onClick={() => setKindFilter(k.id)}
+   202→              className={cn(
+   203→                'flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
+   204→                kindFilter === k.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   205→              )}
+   206→            >
+   207→              <k.icon className="size-3" /> {k.label}
+   208→            </button>
+   209→          ))}
+   210→        </div>
+   211→      </div>
+   212→      <div className="flex flex-wrap items-center gap-1.5">
+   213→        {ALL_SUBJECT_FILTERS.map((s) => (
+   214→          <button
+   215→            key={s.id}
+   216→            onClick={() => setSubjectFilter(s.id)}
+   217→            className={cn(
+   218→              'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
+   219→              subjectFilter === s.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   220→            )}
+   221→          >
+   222→            {s.label}
+   223→            {s.id !== 'ALL' ? (
+   224→              <span className="tabular ml-1.5 text-[10px] opacity-70">{sheets.filter((x) => x.subject === s.id).length}</span>
+   225→            ) : null}
+   226→          </button>
+   227→        ))}
+   228→        {!isLoading && sheets.length > 0 && shown.length !== sheets.length ? (
+   229→          <span className="ml-auto text-xs text-muted-foreground">
+   230→            {shown.length} of {sheets.length} shown
+   231→          </span>
+   232→        ) : null}
+   233→      </div>
+   234→
+   235→      {/* Content */}
+   236→      {isLoading ? (
+   237→        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+   238→          {[0, 1, 2, 3, 4, 5].map((i) => (
+   239→            <BlockSkeleton key={i} className="h-44" />
+   240→          ))}
+   241→        </div>
+   242→      ) : sheets.length === 0 ? (
+   243→        <EmptyState
+   244→          icon={FileStack}
+   245→          title="No sheets or notes yet"
+   246→          description="Upload your first formula sheet PDF, or write a short note — everything lives here and is stored safely in your database."
+   247→          action={
+   248→            <div className="flex gap-2">
+   249→              <Button size="sm" onClick={() => setUploadOpen(true)} className="gap-1.5">
+   250→                <Upload className="size-3.5" /> Upload PDF
+   251→              </Button>
+   252→              <Button size="sm" variant="outline" onClick={() => setNoteDialog({ mode: 'create' })} className="gap-1.5">
+   253→                <Plus className="size-3.5" /> New note
+   254→              </Button>
+   255→            </div>
+   256→          }
+   257→        />
+   258→      ) : shown.length === 0 ? (
+   259→        <EmptyState
+   260→          icon={Search}
+   261→          title="Nothing matches"
+   262→          description="Try a different keyword, or reset the subject and type filters."
+   263→          action={
+   264→            <Button
+   265→              variant="outline"
+   266→              size="sm"
+   267→              onClick={() => {
+   268→                setQuery('')
+   269→                setSubjectFilter('ALL')
+   270→                setKindFilter('ALL')
+   271→              }}
+   272→            >
+   273→              Reset filters
+   274→            </Button>
+   275→          }
+   276→        />
+   277→      ) : (
+   278→        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+   279→          {shown.map((s) => (
+   280→            <SheetCard
+   281→              key={s.id}
+   282→              sheet={s}
+   283→              onView={() => setViewing(s)}
+   284→              onEdit={() => {
+   285→                if (s.kind === 'NOTE') setNoteDialog({ mode: 'edit', sheet: s })
+   286→                else setPdfEditing(s)
+   287→              }}
+   288→              onDelete={() => setConfirmDelete(s)}
+   289→            />
+   290→          ))}
+   291→        </div>
+   292→      )}
+   293→
+   294→      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createSheet.mutate} pending={createSheet.isPending} />
+   295→      <NoteDialog dialog={noteDialog} onClose={() => setNoteDialog(null)} onCreate={createSheet.mutate} onUpdate={updateSheet.mutate} pending={createSheet.isPending || updateSheet.isPending} />
+   296→      <PdfEditDialog sheet={pdfEditing} onClose={() => setPdfEditing(null)} onUpdate={updateSheet.mutate} pending={updateSheet.isPending} />
+   297→
+   298→      {/* Note viewer */}
+   299→      <Dialog open={!!viewing} onOpenChange={(v) => !v && setViewing(null)}>
+   300→        <DialogContent className="sm:max-w-2xl">
+   301→          {viewing ? (
+   302→            <>
+   303→              <DialogHeader>
+   304→                <div className="flex items-start justify-between gap-3 pr-6">
+   305→                  <div className="min-w-0">
+   306→                    <DialogTitle className="text-left">{viewing.title}</DialogTitle>
+   307→                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+   308→                      <SubjectChip subject={viewing.subject} />
+   309→                      {viewing.chapter ? <span>{viewing.chapter}</span> : null}
+   310→                      <span>· updated {fmtDate(viewing.updatedAt)}</span>
+   311→                    </div>
+   312→                  </div>
+   313→                </div>
+   314→                <DialogDescription className="sr-only">Short note content</DialogDescription>
+   315→              </DialogHeader>
+   316→              <div className="max-h-[55vh] overflow-y-auto rounded-lg border bg-secondary/20 p-4">
+   317→                <NoteContent text={viewing.noteContent ?? ''} />
+   318→              </div>
+   319→              <DialogFooter className="gap-2">
+   320→                <Button
+   321→                  variant="outline"
+   322→                  onClick={() => {
+   323→                    const s = viewing
+   324→                    setViewing(null)
+   325→                    setNoteDialog({ mode: 'edit', sheet: s })
+   326→                  }}
+   327→                  className="gap-1.5"
+   328→                >
+   329→                  <NotebookPen className="size-4" /> Edit note
+   330→                </Button>
+   331→                <Button variant="secondary" onClick={() => setViewing(null)}>
+   332→                  Close
+   333→                </Button>
+   334→              </DialogFooter>
+   335→            </>
+   336→          ) : null}
+   337→        </DialogContent>
+   338→      </Dialog>
+   339→
+   340→      <ConfirmDialog
+   341→        open={!!confirmDelete}
+   342→        onOpenChange={(v) => !v && setConfirmDelete(null)}
+   343→        title={confirmDelete?.kind === 'PDF' ? 'Delete this PDF?' : 'Delete this note?'}
+   344→        description={`"${confirmDelete?.title ?? ''}" will be permanently removed${confirmDelete?.kind === 'PDF' ? ' (the stored file is deleted too)' : ''}.`}
+   345→        confirmLabel="Delete"
+   346→        onConfirm={() => {
+   347→          if (confirmDelete) deleteSheet.mutate(confirmDelete.id)
+   348→          setConfirmDelete(null)
+   349→        }}
+   350→      />
+   351→    </div>
+   352→  )
+   353→}
+   354→
+   355→/* ---------------- card ---------------- */
+   356→
+   357→function SheetCard({
+   358→  sheet,
+   359→  onView,
+   360→  onEdit,
+   361→  onDelete,
+   362→}: {
+   363→  sheet: Sheet
+   364→  onView: () => void
+   365→  onEdit: () => void
+   366→  onDelete: () => void
+   367→}) {
+   368→  const fileUrl = `/api/sheets/${sheet.id}/file`
+   369→  const isPdf = sheet.kind === 'PDF'
+   370→  const preview = isPdf ? sheet.description : (sheet.noteContent ?? '').slice(0, 220)
+   371→  return (
+   372→    <div className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]">
+   373→      <div className="flex items-start justify-between gap-2">
+   374→        <div className="min-w-0">
+   375→          <div className="flex items-center gap-2">
+   376→            <span
+   377→              className={cn(
+   378→                'flex size-7 shrink-0 items-center justify-center rounded-lg border',
+   379→                isPdf ? 'border-rose-500/25 bg-rose-500/10 text-rose-500' : 'border-amber-500/25 bg-amber-500/10 text-amber-500'
+   380→              )}
+   381→              aria-hidden
+   382→            >
+   383→              {isPdf ? <FileText className="size-3.5" /> : <NotebookPen className="size-3.5" />}
+   384→            </span>
+   385→            <p className="min-w-0 truncate text-[13px] font-semibold leading-snug">{sheet.title}</p>
+   386→          </div>
+   387→          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+   388→            <SubjectChip subject={sheet.subject} />
+   389→            {sheet.chapter ? <span className="truncate">{sheet.chapter}</span> : null}
+   390→          </div>
+   391→        </div>
+   392→        <div className="flex shrink-0 items-center gap-0.5">
+   393→          <button
+   394→            onClick={onEdit}
+   395→            className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
+   396→            aria-label={`Edit ${sheet.title}`}
+   397→          >
+   398→            <Pencil className="size-3.5" />
+   399→          </button>
+   400→          <button
+   401→            onClick={onDelete}
+   402→            className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-destructive/10 hover:text-destructive"
+   403→            aria-label={`Delete ${sheet.title}`}
+   404→          >
+   405→            <X className="size-3.5" />
+   406→          </button>
+   407→        </div>
+   408→      </div>
+   409→
+   410→      {preview ? <p className="mt-2 line-clamp-2 flex-1 text-[11px] leading-relaxed text-muted-foreground">{preview}</p> : <div className="flex-1" />}
+   411→
+   412→      <div className="mt-3 flex items-center justify-between border-t pt-2.5">
+   413→        <p className="truncate text-[10px] text-muted-foreground">
+   414→          {isPdf ? `${fmtBytes(sheet.sizeBytes)} · added ${fmtDate(sheet.createdAt)}` : `updated ${fmtDate(sheet.updatedAt)}`}
+   415→        </p>
+   416→        {isPdf ? (
+   417→          <div className="flex shrink-0 items-center gap-1">
+   418→            <a
+   419→              href={fileUrl}
+   420→              target="_blank"
+   421→              rel="noreferrer"
+   422→              className="flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors hover:bg-accent"
+   423→              aria-label={`Open ${sheet.title} in a new tab`}
+   424→            >
+   425→              Open <ExternalLink className="size-3" />
+   426→            </a>
+   427→            <a
+   428→              href={`${fileUrl}?download=1`}
+   429→              className="flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors hover:bg-accent"
+   430→              aria-label={`Download ${sheet.title}`}
+   431→            >
+   432→              <Download className="size-3" />
+   433→            </a>
+   434→          </div>
+   435→        ) : (
+   436→          <Button variant="outline" size="sm" className="h-7 gap-1.5 px-2 text-[11px]" onClick={onView}>
+   437→            <Eye className="size-3" /> Read
+   438→          </Button>
+   439→        )}
+   440→      </div>
+   441→    </div>
+   442→  )
+   443→}
+   444→
+   445→/* ---------------- upload dialog ---------------- */
+   446→
+   447→function UploadDialog({
+   448→  open,
+   449→  onOpenChange,
+   450→  onCreate,
+   451→  pending,
+   452→}: {
+   453→  open: boolean
+   454→  onOpenChange: (v: boolean) => void
+   455→  onCreate: (payload: FormData) => void
+   456→  pending: boolean
+   457→}) {
+   458→  const [file, setFile] = useState<File | null>(null)
+   459→  const [title, setTitle] = useState('')
+   460→  const [subject, setSubject] = useState<SheetSubject>('PHYSICS')
+   461→  const [chapter, setChapter] = useState('')
+   462→  const [description, setDescription] = useState('')
+   463→  const [error, setError] = useState('')
+   464→  const inputRef = useRef<HTMLInputElement>(null)
+   465→
+   466→  const reset = () => {
+   467→    setFile(null)
+   468→    setTitle('')
+   469→    setSubject('PHYSICS')
+   470→    setChapter('')
+   471→    setDescription('')
+   472→    setError('')
+   473→  }
+   474→
+   475→  const onPick = (f: File | null) => {
+   476→    setError('')
+   477→    if (!f) return
+   478→    const isPdf = f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+   479→    if (!isPdf) {
+   480→      setError('Only PDF files are supported.')
+   481→      return
+   482→    }
+   483→    if (f.size > MAX_PDF_MB * 1024 * 1024) {
+   484→      setError(`PDF is larger than the ${MAX_PDF_MB} MB limit.`)
+   485→      return
+   486→    }
+   487→    setFile(f)
+   488→    if (!title.trim()) setTitle(f.name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').trim())
+   489→  }
+   490→
+   491→  const submit = () => {
+   492→    if (!file) {
+   493→      setError('Choose a PDF file first.')
+   494→      return
+   495→    }
+   496→    const fd = new FormData()
+   497→    fd.append('file', file)
+   498→    fd.append('title', title.trim())
+   499→    fd.append('subject', subject)
+   500→    fd.append('chapter', chapter)
+   501→    fd.append('description', description.trim())
+   502→    onCreate(fd)
+   503→    onOpenChange(false)
+   504→    reset()
+   505→  }
+   506→
+   507→  const options = chapterOptions(subject)
+   508→
+   509→  return (
+   510→    <Dialog
+   511→      open={open}
+   512→      onOpenChange={(v) => {
+   513→        if (!v) reset()
+   514→        onOpenChange(v)
+   515→      }}
+   516→    >
+   517→      <DialogContent className="sm:max-w-lg">
+   518→        <DialogHeader>
+   519→          <DialogTitle>Upload a formula sheet</DialogTitle>
+   520→          <DialogDescription>PDFs are stored in your database. Open them in a new tab or download them anytime.</DialogDescription>
+   521→        </DialogHeader>
+   522→        <div className="space-y-3.5">
+   523→          <div>
+   524→            <Input
+   525→              ref={inputRef}
+   526→              type="file"
+   527→              accept="application/pdf,.pdf"
+   528→              className="sr-only"
+   529→              onChange={(e) => onPick(e.target.files?.[0] ?? null)}
+   530→              aria-label="Choose a PDF file"
+   531→            />
+   532→            {file ? (
+   533→              <div className="flex items-center gap-2 rounded-lg border bg-secondary/40 px-3 py-2.5">
+   534→                <FileText className="size-4 shrink-0 text-rose-500" />
+   535→                <div className="min-w-0 flex-1">
+   536→                  <p className="truncate text-xs font-medium">{file.name}</p>
+   537→                  <p className="text-[10px] text-muted-foreground">{fmtBytes(file.size)}</p>
+   538→                </div>
+   539→                <button
+   540→                  onClick={() => {
+   541→                    setFile(null)
+   542→                    if (inputRef.current) inputRef.current.value = ''
+   543→                  }}
+   544→                  className="rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+   545→                  aria-label="Remove selected file"
+   546→                >
+   547→                  <X className="size-3.5" />
+   548→                </button>
+   549→              </div>
+   550→            ) : (
+   551→              <button
+   552→                onClick={() => inputRef.current?.click()}
+   553→                className="flex w-full flex-col items-center gap-1.5 rounded-lg border border-dashed px-4 py-7 text-center transition-colors hover:border-primary/40 hover:bg-accent/50"
+   554→              >
+   555→                <Upload className="size-5 text-muted-foreground" />
+   556→                <span className="text-xs font-medium">Click to choose a PDF</span>
+   557→                <span className="text-[10px] text-muted-foreground">Up to {MAX_PDF_MB} MB</span>
+   558→              </button>
+   559→            )}
+   560→          </div>
+   561→
+   562→          <div className="space-y-1.5">
+   563→            <Label htmlFor="sheet-title">Title</Label>
+   564→            <Input id="sheet-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Rotational Mechanics — Formula Sheet" />
+   565→          </div>
+   566→
+   567→          <div className="grid grid-cols-2 gap-3">
+   568→            <div className="space-y-1.5">
+   569→              <Label>Subject</Label>
+   570→              <Select value={subject} onValueChange={(v) => { setSubject(v as SheetSubject); setChapter('') }}>
+   571→                <SelectTrigger aria-label="Subject"><SelectValue /></SelectTrigger>
+   572→                <SelectContent>
+   573→                  {[...SUBJECTS, 'GENERAL' as const].map((s) => (
+   574→                    <SelectItem key={s} value={s}>{subjectMeta(s as SheetSubject).label}</SelectItem>
+   575→                  ))}
+   576→                </SelectContent>
+   577→              </Select>
+   578→            </div>
+   579→            <div className="space-y-1.5">
+   580→              <Label>Chapter</Label>
+   581→              <Select value={chapter || 'NONE'} onValueChange={(v) => setChapter(v === 'NONE' ? '' : v)}>
+   582→                <SelectTrigger aria-label="Chapter"><SelectValue placeholder="Optional" /></SelectTrigger>
+   583→                <SelectContent className="max-h-64">{options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+   584→              </Select>
+   585→            </div>
+   586→          </div>
+   587→
+   588→          <div className="space-y-1.5">
+   589→            <Label htmlFor="sheet-desc">Description</Label>
+   590→            <Input id="sheet-desc" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Optional — what this sheet covers" />
+   591→          </div>
+   592→
+   593→          {error ? <p className="text-xs text-destructive">{error}</p> : null}
+   594→        </div>
+   595→        <DialogFooter className="gap-2">
+   596→          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+   597→          <Button onClick={submit} disabled={!file || pending} className="gap-1.5">
+   598→            <Upload className="size-4" /> {pending ? 'Uploading…' : 'Upload'}
+   599→          </Button>
+   600→        </DialogFooter>
+   601→      </DialogContent>
+   602→    </Dialog>
+   603→  )
+   604→}
+   605→
+   606→/* ---------------- note create/edit dialog ---------------- */
+   607→
+   608→function NoteDialog({
+   609→  dialog,
+   610→  onClose,
+   611→  onCreate,
+   612→  onUpdate,
+   613→  pending,
+   614→}: {
+   615→  dialog: { mode: 'create' } | { mode: 'edit'; sheet: Sheet } | null
+   616→  onClose: () => void
+   617→  onCreate: (payload: Record<string, unknown>) => void
+   618→  onUpdate: (payload: { id: string } & Record<string, unknown>) => void
+   619→  pending: boolean
+   620→}) {
+   621→  const editing = dialog?.mode === 'edit' ? dialog.sheet : null
+   622→  const [title, setTitle] = useState('')
+   623→  const [subject, setSubject] = useState<SheetSubject>('GENERAL')
+   624→  const [chapter, setChapter] = useState('')
+   625→  const [content, setContent] = useState('')
+   626→
+   627→  // sync form when opening for edit / create
+   628→  const [lastKey, setLastKey] = useState<string | null>(null)
+   629→  const openKey = dialog ? (editing ? editing.id : 'create') : null
+   630→  if (openKey !== lastKey) {
+   631→    setLastKey(openKey)
+   632→    if (editing) {
+   633→      setTitle(editing.title)
+   634→      setSubject(editing.subject)
+   635→      setChapter(editing.chapter ?? '')
+   636→      setContent(editing.noteContent ?? '')
+   637→    } else {
+   638→      setTitle('')
+   639→      setSubject('GENERAL')
+   640→      setChapter('')
+   641→      setContent('')
+   642→    }
+   643→  }
+   644→
+   645→  const options = chapterOptions(subject, editing?.chapter)
+   646→
+   647→  const submit = () => {
+   648→    const payload = { title: title.trim(), subject, chapter: chapter || null, noteContent: content.trim() }
+   649→    if (editing) onUpdate({ id: editing.id, ...payload })
+   650→    else onCreate(payload)
+   651→    onClose()
+   652→  }
+   653→
+   654→  return (
+   655→    <Dialog open={!!dialog} onOpenChange={(v) => !v && onClose()}>
+   656→      <DialogContent className="sm:max-w-xl">
+   657→        <DialogHeader>
+   658→          <DialogTitle>{editing ? 'Edit note' : 'New short note'}</DialogTitle>
+   659→          <DialogDescription>
+   660→            Plain text with light formatting. Wrap math in <code className="rounded bg-secondary px-1">$…$</code> for LaTeX — e.g. $E = mc^2$.
+   661→          </DialogDescription>
+   662→        </DialogHeader>
+   663→        <div className="space-y-3.5">
+   664→          <div className="space-y-1.5">
+   665→            <Label htmlFor="note-title">Title</Label>
+   666→            <Input id="note-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Rotational Mechanics — must-remember results" />
+   667→          </div>
+   668→          <div className="grid grid-cols-2 gap-3">
+   669→            <div className="space-y-1.5">
+   670→              <Label>Subject</Label>
+   671→              <Select value={subject} onValueChange={(v) => { setSubject(v as SheetSubject); setChapter('') }}>
+   672→                <SelectTrigger aria-label="Subject"><SelectValue /></SelectTrigger>
+   673→                <SelectContent>
+   674→                  {[...SUBJECTS, 'GENERAL' as const].map((s) => (
+   675→                    <SelectItem key={s} value={s}>{subjectMeta(s as SheetSubject).label}</SelectItem>
+   676→                  ))}
+   677→                </SelectContent>
+   678→              </Select>
+   679→            </div>
+   680→            <div className="space-y-1.5">
+   681→              <Label>Chapter</Label>
+   682→              <Select value={chapter || 'NONE'} onValueChange={(v) => setChapter(v === 'NONE' ? '' : v)}>
+   683→                <SelectTrigger aria-label="Chapter"><SelectValue placeholder="Optional" /></SelectTrigger>
+   684→                <SelectContent className="max-h-64">{options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+   685→              </Select>
+   686→            </div>
+   687→          </div>
+   688→          <div className="space-y-1.5">
+   689→            <Label htmlFor="note-content">Content</Label>
+   690→            <Textarea
+   691→              id="note-content"
+   692→              value={content}
+   693→              onChange={(e) => setContent(e.target.value)}
+   694→              placeholder={'Key points, one idea per line.\n\nInline math like $\\vec{\\tau} = \\frac{d\\vec{L}}{dt}$ renders automatically.'}
+   695→              className="min-h-[200px] font-mono text-[13px]"
+   696→            />
+   697→            <p className="text-[10px] text-muted-foreground">{content.length.toLocaleString()} / 60,000 characters</p>
+   698→          </div>
+   699→        </div>
+   700→        <DialogFooter className="gap-2">
+   701→          <Button variant="outline" onClick={onClose}>Cancel</Button>
+   702→          <Button onClick={submit} disabled={!title.trim() || !content.trim() || pending} className="gap-1.5">
+   703→            <NotebookPen className="size-4" /> {pending ? 'Saving…' : editing ? 'Save changes' : 'Save note'}
+   704→          </Button>
+   705→        </DialogFooter>
+   706→      </DialogContent>
+   707→    </Dialog>
+   708→  )
+   709→}
+   710→
+   711→/* ---------------- pdf details dialog ---------------- */
+   712→
+   713→function PdfEditDialog({
+   714→  sheet,
+   715→  onClose,
+   716→  onUpdate,
+   717→  pending,
+   718→}: {
+   719→  sheet: Sheet | null
+   720→  onClose: () => void
+   721→  onUpdate: (payload: { id: string } & Record<string, unknown>) => void
+   722→  pending: boolean
+   723→}) {
+   724→  const [title, setTitle] = useState('')
+   725→  const [subject, setSubject] = useState<SheetSubject>('PHYSICS')
+   726→  const [chapter, setChapter] = useState('')
+   727→  const [description, setDescription] = useState('')
+   728→
+   729→  const [lastKey, setLastKey] = useState<string | null>(null)
+   730→  const openKey = sheet?.id ?? null
+   731→  if (openKey !== lastKey) {
+   732→    setLastKey(openKey)
+   733→    if (sheet) {
+   734→      setTitle(sheet.title)
+   735→      setSubject(sheet.subject)
+   736→      setChapter(sheet.chapter ?? '')
+   737→      setDescription(sheet.description ?? '')
+   738→    }
+   739→  }
+   740→
+   741→  const options = chapterOptions(subject, sheet?.chapter)
+   742→
+   743→  const submit = () => {
+   744→    if (!sheet) return
+   745→    onUpdate({ id: sheet.id, title: title.trim(), subject, chapter: chapter || null, description: description.trim() })
+   746→    onClose()
+   747→  }
+   748→
+   749→  return (
+   750→    <Dialog open={!!sheet} onOpenChange={(v) => !v && onClose()}>
+   751→      <DialogContent className="sm:max-w-lg">
+   752→        <DialogHeader>
+   753→          <DialogTitle>Edit sheet details</DialogTitle>
+   754→          <DialogDescription>
+   755→            {sheet?.fileName ? `File: ${sheet.fileName} · ${fmtBytes(sheet.sizeBytes ?? 0)}` : ''} To replace the file itself, delete this sheet and upload the new version.
+   756→          </DialogDescription>
+   757→        </DialogHeader>
+   758→        <div className="space-y-3.5">
+   759→          <div className="space-y-1.5">
+   760→            <Label htmlFor="pdf-title">Title</Label>
+   761→            <Input id="pdf-title" value={title} onChange={(e) => setTitle(e.target.value)} />
+   762→          </div>
+   763→          <div className="grid grid-cols-2 gap-3">
+   764→            <div className="space-y-1.5">
+   765→              <Label>Subject</Label>
+   766→              <Select value={subject} onValueChange={(v) => { setSubject(v as SheetSubject); setChapter('') }}>
+   767→                <SelectTrigger aria-label="Subject"><SelectValue /></SelectTrigger>
+   768→                <SelectContent>
+   769→                  {[...SUBJECTS, 'GENERAL' as const].map((s) => (
+   770→                    <SelectItem key={s} value={s}>{subjectMeta(s as SheetSubject).label}</SelectItem>
+   771→                  ))}
+   772→                </SelectContent>
+   773→              </Select>
+   774→            </div>
+   775→            <div className="space-y-1.5">
+   776→              <Label>Chapter</Label>
+   777→              <Select value={chapter || 'NONE'} onValueChange={(v) => setChapter(v === 'NONE' ? '' : v)}>
+   778→                <SelectTrigger aria-label="Chapter"><SelectValue placeholder="Optional" /></SelectTrigger>
+   779→                <SelectContent className="max-h-64">{options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+   780→              </Select>
+   781→            </div>
+   782→          </div>
+   783→          <div className="space-y-1.5">
+   784→            <Label htmlFor="pdf-desc">Description</Label>
+   785→            <Input id="pdf-desc" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Optional — what this sheet covers" />
+   786→          </div>
+   787→        </div>
+   788→        <DialogFooter className="gap-2">
+   789→          <Button variant="outline" onClick={onClose}>Cancel</Button>
+   790→          <Button onClick={submit} disabled={!title.trim() || pending}>{pending ? 'Saving…' : 'Save changes'}</Button>
+   791→        </DialogFooter>
+   792→      </DialogContent>
+   793→    </Dialog>
+   794→  )
+   795→}
+   796→

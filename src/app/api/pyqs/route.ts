@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     if (!(file instanceof File) || file.size === 0) return badRequest('Choose a PDF file to upload.')
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
     if (!isPdf) return badRequest('Only PDF files are supported.')
-    if (file.size > MAX_PDF_BYTES) return badRequest('PDF is larger than the 25 MB limit.')
+    if (file.size > MAX_PDF_BYTES) return badRequest('PDF is larger than the 50 MB limit.')
 
     const title = (str(form.get('title')) || file.name.replace(/\.pdf$/i, '').trim() || 'Untitled paper').slice(0, 160)
     const year = normalizeYear(form.get('year'))

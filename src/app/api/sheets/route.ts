@@ -3,7 +3,7 @@ import { db } from '@/lib/db'
 import { requireAuth, unauthorized, serverError, badRequest } from '@/lib/api-helpers'
 
 const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
-const MAX_PDF_BYTES = 25 * 1024 * 1024 // 25 MB
+const MAX_PDF_BYTES = 50 * 1024 * 1024 // 50 MB
 
 const SHEET_SELECT = {
   id: true,
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
       if (!(file instanceof File) || file.size === 0) return badRequest('Choose a PDF file to upload.')
       const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
       if (!isPdf) return badRequest('Only PDF files are supported.')
-      if (file.size > MAX_PDF_BYTES) return badRequest('PDF is larger than the 25 MB limit.')
+      if (file.size > MAX_PDF_BYTES) return badRequest('PDF is larger than the 50 MB limit.')
 
       const title = (str(form.get('title')) || file.name.replace(/\.pdf$/i, '').trim() || 'Untitled sheet').slice(0, 160)
       const subject = normalizeSubject(form.get('subject'), 'GENERAL')
