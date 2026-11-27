@@ -7,6 +7,7 @@ export type ViewId =
   | 'analytics'
   | 'formulas'
   | 'sheets'
+  | 'notes'
   | 'pyqs'
   | 'mock-tests'
   | 'practice'
@@ -19,7 +20,8 @@ export const VIEW_TITLES: Record<ViewId, { title: string; subtitle: string }> = 
   dashboard: { title: 'Dashboard', subtitle: 'Your preparation at a glance' },
   analytics: { title: 'Performance Analytics', subtitle: 'Deep-dive into every mock and subject' },
   formulas: { title: 'Formula Hub', subtitle: 'Search, bookmark and revise every formula' },
-  sheets: { title: 'Sheets & Notes', subtitle: 'Formula sheets, booklets and quick revision notes' },
+  sheets: { title: 'Sheets', subtitle: 'Formula sheets, booklets and PDF resources' },
+  notes: { title: 'Short Notes', subtitle: 'Quick revision notes — PDFs and written notes' },
   pyqs: { title: 'PYQs', subtitle: 'Previous year question papers — open or download anytime' },
   'mock-tests': { title: 'Mock Test Tracker', subtitle: 'Record and review every attempt' },
   practice: { title: 'Question Practice', subtitle: 'Log sessions and track chapter-wise progress' },

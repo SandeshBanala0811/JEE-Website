@@ -59,7 +59,7 @@ export async function POST(req: Request) {
   try {
     const contentType = req.headers.get('content-type') ?? ''
 
-    /* ---- PDF upload (multipart) ---- */
+    /* ---- PDF upload (multipart) — kind chooses the section: 'PDF' (Sheets) or 'NOTE' (Short Notes) ---- */
     if (contentType.includes('multipart/form-data')) {
       const form = await req.formData()
       const file = form.get('file')
@@ -67,6 +67,9 @@ export async function POST(req: Request) {
       const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
       if (!isPdf) return badRequest('Only PDF files are supported.')
       if (file.size > MAX_PDF_BYTES) return badRequest('PDF is larger than the 50 MB limit.')
+
+      const kindRaw = str(form.get('kind')).toUpperCase()
+      const kind = kindRaw === 'NOTE' ? 'NOTE' : 'PDF'
 
       const title = (str(form.get('title')) || file.name.replace(/\.pdf$/i, '').trim() || 'Untitled sheet').slice(0, 160)
       const subject = normalizeSubject(form.get('subject'), 'GENERAL')
@@ -80,7 +83,7 @@ export async function POST(req: Request) {
           subject,
           chapter: chapterRaw || null,
           description,
-          kind: 'PDF',
+          kind,
           fileName: file.name.slice(0, 200),
           mimeType: 'application/pdf',
           sizeBytes: file.size,

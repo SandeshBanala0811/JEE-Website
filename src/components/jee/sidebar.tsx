@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   BarChart3,
   FunctionSquare,
+  FileStack,
   NotebookText,
   FileQuestion,
   ClipboardList,
@@ -38,7 +39,8 @@ const NAV: Array<{ section: string; items: Array<{ id: ViewId; label: string; ic
     section: 'Practice',
     items: [
       { id: 'formulas', label: 'Formula Hub', icon: FunctionSquare },
-      { id: 'sheets', label: 'Sheets & Notes', icon: NotebookText },
+      { id: 'sheets', label: 'Sheets', icon: FileStack },
+      { id: 'notes', label: 'Short Notes', icon: NotebookText },
       { id: 'pyqs', label: 'PYQs', icon: FileQuestion },
       { id: 'mock-tests', label: 'Mock Tests', icon: ClipboardList },
       { id: 'practice', label: 'Question Practice', icon: PencilLine },
