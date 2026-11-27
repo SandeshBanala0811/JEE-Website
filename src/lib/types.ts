@@ -130,3 +130,20 @@ export interface Sheet {
   createdAt: string
   updatedAt: string
 }
+
+export type PyqExam = 'MAIN' | 'ADVANCED' | 'OTHER'
+
+export interface Pyq {
+  id: string
+  title: string
+  subject: SheetSubject
+  year?: number | null
+  exam: PyqExam
+  description?: string | null
+  fileName?: string | null
+  mimeType: string
+  sizeBytes: number
+  sortOrder: number
+  createdAt: string
+  updatedAt: string
+}

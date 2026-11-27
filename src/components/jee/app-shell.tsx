@@ -9,6 +9,7 @@ import { DashboardView } from '@/components/jee/views/dashboard'
 import { AnalyticsView } from '@/components/jee/views/analytics'
 import { FormulaHubView } from '@/components/jee/views/formulas'
 import { SheetsView } from '@/components/jee/views/sheets'
+import { PYQsView } from '@/components/jee/views/pyqs'
 import { MockTestsView } from '@/components/jee/views/mock-tests'
 import { PracticeView } from '@/components/jee/views/practice'
 import { MistakesView } from '@/components/jee/views/mistakes'
@@ -24,7 +25,7 @@ import { nextExam } from '@/lib/analytics'
 import { Menu, Search, Command as CommandIcon, ChevronDown, CalendarClock } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
-const VALID_VIEWS: ViewId[] = ['dashboard', 'analytics', 'formulas', 'sheets', 'mock-tests', 'practice', 'mistakes', 'revision', 'goals', 'settings']
+const VALID_VIEWS: ViewId[] = ['dashboard', 'analytics', 'formulas', 'sheets', 'pyqs', 'mock-tests', 'practice', 'mistakes', 'revision', 'goals', 'settings']
 
 function viewFromHash(): ViewId {
   if (typeof window === 'undefined') return 'dashboard'
@@ -132,6 +133,7 @@ export function AppShell() {
               {view === 'analytics' && <AnalyticsView />}
               {view === 'formulas' && <FormulaHubView />}
               {view === 'sheets' && <SheetsView />}
+              {view === 'pyqs' && <PYQsView />}
               {view === 'mock-tests' && <MockTestsView />}
               {view === 'practice' && <PracticeView />}
               {view === 'mistakes' && <MistakesView />}

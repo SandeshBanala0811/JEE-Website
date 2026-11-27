@@ -215,3 +215,22 @@ model Sheet {
 
   @@index([subject, kind])
 }
+
+// Global library of Previous Year Question papers (PDFs) — shared, managed from the PYQs tab.
+model PYQ {
+  id          String   @id @default(cuid())
+  title       String
+  subject     String   @default("GENERAL") // PHYSICS | CHEMISTRY | MATHEMATICS | GENERAL (full paper)
+  year        Int?     // exam year, e.g. 2024
+  exam        String   @default("MAIN") // MAIN | ADVANCED | OTHER
+  description String?
+  fileName    String?
+  mimeType    String   @default("application/pdf")
+  sizeBytes   Int      @default(0)
+  data        Bytes?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([subject, year])
+}

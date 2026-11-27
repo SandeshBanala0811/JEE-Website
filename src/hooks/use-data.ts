@@ -15,8 +15,10 @@ import {
   fetchGoals,
   fetchSheets,
   uploadSheet,
+  fetchPyqs,
+  uploadPyq,
 } from '@/lib/api-client'
-import type { MockTest, Profile, Formula, FormulaCollection, RevisionChapter, RevisionLog, PracticeEntry, Mistake, Goal, Sheet } from '@/lib/types'
+import type { MockTest, Profile, Formula, FormulaCollection, RevisionChapter, RevisionLog, PracticeEntry, Mistake, Goal, Sheet, Pyq } from '@/lib/types'
 
 /* ---------------- profile ---------------- */
 export function useProfile() {
@@ -359,6 +361,45 @@ export function useDeleteSheet() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.sheets })
       toast.success('Sheet deleted')
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+}
+
+/* ---------------- PYQs (previous year papers) ---------------- */
+export function usePyqs() {
+  return useQuery({ queryKey: qk.pyqs, queryFn: fetchPyqs, staleTime: 60_000 })
+}
+export function useCreatePyq() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: FormData) => uploadPyq<Pyq>(payload),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.pyqs })
+      toast.success('Paper uploaded')
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+}
+export function useUpdatePyq() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
+      api<Pyq>(`/api/pyqs/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.pyqs })
+      toast.success('Paper updated')
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+}
+export function useDeletePyq() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/pyqs/${id}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.pyqs })
+      toast.success('Paper deleted')
     },
     onError: (e: Error) => toast.error(e.message),
   })

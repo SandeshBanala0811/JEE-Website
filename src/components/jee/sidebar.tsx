@@ -10,6 +10,7 @@ import {
   BarChart3,
   FunctionSquare,
   NotebookText,
+  FileQuestion,
   ClipboardList,
   PencilLine,
   BookX,
@@ -38,6 +39,7 @@ const NAV: Array<{ section: string; items: Array<{ id: ViewId; label: string; ic
     items: [
       { id: 'formulas', label: 'Formula Hub', icon: FunctionSquare },
       { id: 'sheets', label: 'Sheets & Notes', icon: NotebookText },
+      { id: 'pyqs', label: 'PYQs', icon: FileQuestion },
       { id: 'mock-tests', label: 'Mock Tests', icon: ClipboardList },
       { id: 'practice', label: 'Question Practice', icon: PencilLine },
       { id: 'mistakes', label: 'Mistake Book', icon: BookX },
