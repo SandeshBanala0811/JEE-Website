@@ -1,6 +1,7 @@
-// Inventory of the PDF library shown in the Sheets & Notes tab.
+// Inventory of the PDF library split across the Sheets and Short Notes tabs.
 // Seeded into the global `Sheet` table by scripts/seed/run-seed.ts and verified
 // by scripts/verify-pdf-map.ts (file existence + canonical chapter names).
+// kind 'PDF' (default) = Formula Sheets tab; kind 'NOTE' = Short Notes tab.
 // Complete class booklets, verified against each PDF's printed index:
 //   physics-booklet.pdf  (= PHY.pdf, 86pp)
 //   chemistry-booklet.pdf (= CHem.pdf, 148pp)
@@ -14,6 +15,7 @@ export interface SheetFile {
   subject: Subject
   chapter: string | null // null = whole-subject booklet
   description: string | null
+  kind?: 'PDF' | 'NOTE' // default 'PDF' (Formula Sheets); 'NOTE' = Short Notes
 }
 
 export const SHEET_FILES: SheetFile[] = [
@@ -44,6 +46,6 @@ export const SHEET_FILES: SheetFile[] = [
   { fileName: 'periodic-table.pdf', title: 'Periodic Table — Short Notes', subject: 'CHEMISTRY', chapter: 'Periodic Table & Periodicity', description: null },
   { fileName: 'chemical-bonding.pdf', title: 'Chemical Bonding — Short Notes', subject: 'CHEMISTRY', chapter: 'Chemical Bonding', description: null },
   { fileName: 'goc.pdf', title: 'GOC — Formula Sheet', subject: 'CHEMISTRY', chapter: 'GOC - Electronic Effects', description: null },
-  { fileName: 'goc-electronic-effects.pdf', title: 'Electronic Effects — Short Notes', subject: 'CHEMISTRY', chapter: 'GOC - Electronic Effects', description: null },
+  { fileName: 'goc-electronic-effects.pdf', title: 'Electronic Effects — Short Notes', subject: 'CHEMISTRY', chapter: 'GOC - Electronic Effects', description: null, kind: 'NOTE' },
   { fileName: 'hydrocarbons.pdf', title: 'Hydrocarbons — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Hydrocarbons', description: null },
 ]

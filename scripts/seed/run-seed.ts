@@ -330,7 +330,8 @@ async function seedSheets() {
   let added = 0
   let order = 0
   for (const s of SHEET_FILES) {
-    const existing = await db.sheet.findFirst({ where: { fileName: s.fileName, kind: 'PDF' }, select: { id: true } })
+    const kind = s.kind ?? 'PDF'
+    const existing = await db.sheet.findFirst({ where: { fileName: s.fileName, kind }, select: { id: true } })
     if (existing) {
       order++
       continue
@@ -342,7 +343,7 @@ async function seedSheets() {
         subject: s.subject,
         chapter: s.chapter,
         description: s.description,
-        kind: 'PDF',
+        kind, // 'PDF' = Sheets tab, 'NOTE' = Short Notes tab
         fileName: s.fileName,
         mimeType: 'application/pdf',
         sizeBytes: bytes.byteLength,
