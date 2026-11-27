@@ -195,3 +195,23 @@ model Goal {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
+// Global library of formula sheets (PDFs) and short notes — shared, managed from the Sheets & Notes tab.
+model Sheet {
+  id          String   @id @default(cuid())
+  title       String
+  subject     String   @default("GENERAL") // PHYSICS | CHEMISTRY | MATHEMATICS | GENERAL
+  chapter     String?  // optional chapter tag; null = whole syllabus / general
+  description String?
+  kind        String   @default("PDF") // PDF | NOTE
+  fileName    String?  // original file name for PDFs
+  mimeType    String   @default("application/pdf")
+  sizeBytes   Int      @default(0)
+  data        Bytes?   // PDF bytes (kind = PDF only)
+  noteContent String?  // markdown-lite text, supports $...$ LaTeX (kind = NOTE only)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([subject, kind])
+}

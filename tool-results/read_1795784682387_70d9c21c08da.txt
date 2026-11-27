@@ -1,0 +1,641 @@
+     1→'use client'
+     2→
+     3→import { useEffect, useMemo, useState } from 'react'
+     4→import { useFormulas, useFormulaState, useCollections, useCreateCollection, useDeleteCollection, useCollectionFormula } from '@/hooks/use-data'
+     5→import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
+     6→import { chapterPdfs, hasDedicatedSheet } from '@/lib/chapter-pdfs'
+     7→import { Latex } from '@/components/jee/latex'
+     8→import { PageHeader, EmptyState, BlockSkeleton, StatCard } from '@/components/jee/primitives'
+     9→import { Button } from '@/components/ui/button'
+    10→import { Input } from '@/components/ui/input'
+    11→import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+    12→import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+    13→import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+    14→import { cn } from '@/lib/utils'
+    15→import { toast } from 'sonner'
+    16→import {
+    17→  Search,
+    18→  Star,
+    19→  CheckCircle2,
+    20→  Plus,
+    21→  BookMarked,
+    22→  Layers,
+    23→  Trash2,
+    24→  Sparkles,
+    25→  BookmarkCheck,
+    26→  ListChecks,
+    27→  FlaskConical,
+    28→  FileText,
+    29→  BookOpen,
+    30→  ExternalLink,
+    31→  ChevronLeft,
+    32→} from 'lucide-react'
+    33→import type { Formula } from '@/lib/types'
+    34→
+    35→type Subject = (typeof SUBJECTS)[number]
+    36→type Filter = 'all' | 'bookmarked' | 'unrevised'
+    37→
+    38→export function FormulaHubView() {
+    39→  const { data, isLoading } = useFormulas()
+    40→  const formulas = data?.formulas ?? []
+    41→  const state = useFormulaState()
+    42→  const collections = useCollections()
+    43→  const createCollection = useCreateCollection()
+    44→  const deleteCollection = useDeleteCollection()
+    45→  const colFormula = useCollectionFormula()
+    46→
+    47→  const [subject, setSubject] = useState<Subject>('PHYSICS')
+    48→  const [chapter, setChapter] = useState<string | null>(null)
+    49→  const [query, setQuery] = useState('')
+    50→  const [filter, setFilter] = useState<Filter>('all')
+    51→  const [collectionsOpen, setCollectionsOpen] = useState(false)
+    52→  const [newColName, setNewColName] = useState('')
+    53→  const [addToFormula, setAddToFormula] = useState<Formula | null>(null)
+    54→  const [viewMode, setViewMode] = useState<'pdf' | 'cards'>('pdf')
+    55→  const [pdfIdx, setPdfIdx] = useState(0)
+    56→  const [pdfLoading, setPdfLoading] = useState(true)
+    57→
+    58→  const chapters = useMemo(() => {
+    59→    const counts = new Map<string, { total: number; bookmarked: number; revised: number }>()
+    60→    for (const f of formulas) {
+    61→      if (f.subject !== subject) continue
+    62→      const c = counts.get(f.chapter) ?? { total: 0, bookmarked: 0, revised: 0 }
+    63→      c.total += 1
+    64→      if (f.bookmarked) c.bookmarked += 1
+    65→      if (f.revised) c.revised += 1
+    66→      counts.set(f.chapter, c)
+    67→    }
+    68→    return [...counts.entries()].map(([name, c]) => ({ name, ...c }))
+    69→  }, [formulas, subject])
+    70→
+    71→  const visible = useMemo(() => {
+    72→    const q = query.trim().toLowerCase()
+    73→    return formulas.filter((f) => {
+    74→      if (f.subject !== subject) return false
+    75→      if (chapter && f.chapter !== chapter) return false
+    76→      if (filter === 'bookmarked' && !f.bookmarked) return false
+    77→      if (filter === 'unrevised' && f.revised) return false
+    78→      if (!q) return true
+    79→      return (
+    80→        f.title.toLowerCase().includes(q) ||
+    81→        f.chapter.toLowerCase().includes(q) ||
+    82→        f.notes?.toLowerCase().includes(q) ||
+    83→        f.tags.includes(q) ||
+    84→        f.latex.toLowerCase().includes(q)
+    85→      )
+    86→    })
+    87→  }, [formulas, subject, chapter, filter, query])
+    88→
+    89→  // global search should work across subjects — when typing, fall back to all subjects
+    90→  const searching = query.trim().length > 0
+    91→  const visibleAll = useMemo(() => {
+    92→    if (!searching) return visible
+    93→    const q = query.trim().toLowerCase()
+    94→    return formulas.filter((f) => {
+    95→      if (filter === 'bookmarked' && !f.bookmarked) return false
+    96→      if (filter === 'unrevised' && f.revised) return false
+    97→      return (
+    98→        f.title.toLowerCase().includes(q) ||
+    99→        f.chapter.toLowerCase().includes(q) ||
+   100→        f.notes?.toLowerCase().includes(q) ||
+   101→        f.tags.includes(q) ||
+   102→        f.latex.toLowerCase().includes(q)
+   103→      )
+   104→    })
+   105→  }, [searching, visible, formulas, query, filter])
+   106→
+   107→  const shown = searching ? visibleAll : visible
+   108→  const subjectCounts = useMemo(
+   109→    () =>
+   110→      SUBJECTS.map((s) => ({
+   111→        subject: s,
+   112→        total: formulas.filter((f) => f.subject === s).length,
+   113→        bookmarked: formulas.filter((f) => f.subject === s && f.bookmarked).length,
+   114→        revised: formulas.filter((f) => f.subject === s && f.revised).length,
+   115→      })),
+   116→    [formulas]
+   117→  )
+   118→
+   119→  const toggleBookmark = (f: Formula) => state.mutate({ formulaId: f.id, bookmarked: !f.bookmarked })
+   120→  const toggleRevised = (f: Formula) => state.mutate({ formulaId: f.id, revised: !f.revised })
+   121→
+   122→  const colsFor = (formulaId: string) =>
+   123→    (collections.data ?? []).filter((c) => c.items.some((i) => i.formulaId === formulaId))
+   124→
+   125→  const openChapter = (name: string | null) => {
+   126→    setChapter(name)
+   127→    setPdfIdx(0)
+   128→    setViewMode('pdf')
+   129→    setPdfLoading(true)
+   130→  }
+   131→  const openFromCard = (f: Formula) => {
+   132→    setSubject(f.subject)
+   133→    openChapter(f.chapter)
+   134→  }
+   135→
+   136→  const pdfs = useMemo(() => (chapter ? chapterPdfs(subject, chapter) : []), [subject, chapter])
+   137→  const activePdf = pdfs[Math.min(pdfIdx, Math.max(pdfs.length - 1, 0))]
+   138→
+   139→  return (
+   140→    <div className="space-y-4">
+   141→      <PageHeader
+   142→        title="Formula Hub"
+   143→        subtitle={`Pick a chapter to open its formula sheet right here — plus ${formulas.length} quick-reference cards with search, bookmarks and collections.`}
+   144→        actions={
+   145→          <Button variant="outline" onClick={() => setCollectionsOpen(true)} className="gap-1.5">
+   146→            <Layers className="size-4" /> Collections
+   147→            {(collections.data ?? []).length > 0 ? (
+   148→              <span className="ml-0.5 rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary">
+   149→                {(collections.data ?? []).length}
+   150→              </span>
+   151→            ) : null}
+   152→          </Button>
+   153→        }
+   154→      />
+   155→
+   156→      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+   157→        <StatCard label="Library size" value={formulas.length} suffix="formulas" icon={FlaskConical} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" />
+   158→        <StatCard label="Bookmarked" value={formulas.filter((f) => f.bookmarked).length} icon={Star} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="Your personal favourites" />
+   159→        <StatCard label="Revised" value={formulas.filter((f) => f.revised).length} icon={CheckCircle2} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub="Marked as revised" />
+   160→        <StatCard
+   161→          label="Collections"
+   162→          value={(collections.data ?? []).length}
+   163→          icon={Layers}
+   164→          iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10"
+   165→          sub="Custom formula sets"
+   166→        />
+   167→      </div>
+   168→
+   169→      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[250px_1fr]">
+   170→        {/* Chapter rail */}
+   171→        <aside className="hidden lg:block">
+   172→          <div className="sticky top-0 space-y-3">
+   173→            <div className="flex flex-col gap-1.5">
+   174→              {SUBJECTS.map((s) => {
+   175→                const meta = SUBJECT_META[s]
+   176→                const active = subject === s
+   177→                const sc = subjectCounts.find((x) => x.subject === s)
+   178→                return (
+   179→                  <button
+   180→                    key={s}
+   181→                    onClick={() => {
+   182→                      setSubject(s)
+   183→                      setChapter(null)
+   184→                    }}
+   185→                    className={cn(
+   186→                      'flex items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm transition-colors',
+   187→                      active ? cn(meta.bg, meta.text, meta.border, 'font-semibold') : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   188→                    )}
+   189→                  >
+   190→                    <span className="flex items-center gap-2">
+   191→                      <span className={cn('size-2 rounded-full', meta.solid)} />
+   192→                      {meta.label}
+   193→                    </span>
+   194→                    <span className="tabular text-xs">{sc?.total}</span>
+   195→                  </button>
+   196→                )
+   197→              })}
+   198→            </div>
+   199→
+   200→            <div className="flex items-center gap-1.5">
+   201→              {(
+   202→                [
+   203→                  { id: 'all', label: 'All', icon: ListChecks },
+   204→                  { id: 'bookmarked', label: 'Starred', icon: Star },
+   205→                  { id: 'unrevised', label: 'To revise', icon: BookmarkCheck },
+   206→                ] as const
+   207→              ).map((f) => (
+   208→                <button
+   209→                  key={f.id}
+   210→                  onClick={() => setFilter(f.id)}
+   211→                  className={cn(
+   212→                    'flex flex-1 items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium transition-colors',
+   213→                    filter === f.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   214→                  )}
+   215→                >
+   216→                  <f.icon className="size-3" /> {f.label}
+   217→                </button>
+   218→              ))}
+   219→            </div>
+   220→
+   221→            <div className="rounded-xl border bg-card">
+   222→              <p className="border-b px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+   223→                {SUBJECT_META[subject].label} chapters
+   224→              </p>
+   225→              <div className="max-h-[430px] overflow-y-auto p-1.5">
+   226→                <button
+   227→                  onClick={() => openChapter(null)}
+   228→                  className={cn(
+   229→                    'flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] transition-colors',
+   230→                    !chapter ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   231→                  )}
+   232→                >
+   233→                  All chapters
+   234→                  <span className="tabular text-[11px]">{subjectCounts.find((x) => x.subject === subject)?.total}</span>
+   235→                </button>
+   236→                {chapters.map((c) => (
+   237→                  <button
+   238→                    key={c.name}
+   239→                    onClick={() => openChapter(c.name === chapter ? null : c.name)}
+   240→                    className={cn(
+   241→                      'flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors',
+   242→                      chapter === c.name ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   243→                    )}
+   244→                  >
+   245→                    <span className="truncate">{c.name}</span>
+   246→                    <span className="flex shrink-0 items-center gap-1.5">
+   247→                      {hasDedicatedSheet(subject, c.name) && (
+   248→                        <FileText className="size-3 text-emerald-500/80" aria-label="Dedicated sheet available" />
+   249→                      )}
+   250→                      {c.bookmarked > 0 && <Star className="size-3 fill-amber-400 text-amber-400" />}
+   251→                      <span className="tabular text-[11px]">{c.total}</span>
+   252→                    </span>
+   253→                  </button>
+   254→                ))}
+   255→              </div>
+   256→            </div>
+   257→          </div>
+   258→        </aside>
+   259→
+   260→        {/* Main list */}
+   261→        <div className="min-w-0 space-y-3">
+   262→          {chapter ? (
+   263→            <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card px-3 py-2">
+   264→              <button
+   265→                onClick={() => openChapter(null)}
+   266→                className="flex items-center gap-0.5 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+   267→              >
+   268→                <ChevronLeft className="size-3.5" /> All chapters
+   269→              </button>
+   270→              <h2 className="min-w-0 truncate text-sm font-semibold">{chapter}</h2>
+   271→              <div className="ml-auto flex flex-wrap items-center gap-1.5">
+   272→                {pdfs.map((p, i) => (
+   273→                  <button
+   274→                    key={`${p.url}#${p.page ?? ''}`}
+   275→                    onClick={() => {
+   276→                      setPdfIdx(i)
+   277→                      setViewMode('pdf')
+   278→                      setPdfLoading(true)
+   279→                    }}
+   280→                    className={cn(
+   281→                      'flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
+   282→                      viewMode === 'pdf' && pdfIdx === i
+   283→                        ? 'border-primary/40 bg-primary/10 text-primary'
+   284→                        : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   285→                    )}
+   286→                  >
+   287→                    {p.kind === 'sheet' ? <FileText className="size-3" /> : <BookOpen className="size-3" />}
+   288→                    {p.label}
+   289→                    {p.kind === 'booklet' && p.page ? <span className="text-[10px] opacity-70">p.{p.page}</span> : null}
+   290→                  </button>
+   291→                ))}
+   292→                <button
+   293→                  onClick={() => setViewMode('cards')}
+   294→                  className={cn(
+   295→                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
+   296→                    viewMode === 'cards'
+   297→                      ? 'border-primary/40 bg-primary/10 text-primary'
+   298→                      : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+   299→                  )}
+   300→                >
+   301→                  <ListChecks className="size-3" /> Formula cards
+   302→                </button>
+   303→              </div>
+   304→            </div>
+   305→          ) : null}
+   306→
+   307→          {chapter && viewMode === 'pdf' && activePdf ? (
+   308→            <div className="relative overflow-hidden rounded-xl border bg-card shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+   309→              <div className="flex items-center justify-between gap-2 border-b bg-secondary/30 px-3 py-2">
+   310→                <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+   311→                  <FileText className="size-3.5 shrink-0" />
+   312→                  <span className="truncate">
+   313→                    {activePdf.label}
+   314→                    {activePdf.page ? ` · opening at page ${activePdf.page}` : ''}
+   315→                  </span>
+   316→                </p>
+   317→                <a
+   318→                  href={`${activePdf.url}${activePdf.page ? `#page=${activePdf.page}` : ''}`}
+   319→                  target="_blank"
+   320→                  rel="noreferrer"
+   321→                  className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+   322→                >
+   323→                  <ExternalLink className="size-3" /> Open in new tab
+   324→                </a>
+   325→              </div>
+   326→              <div className="relative">
+   327→                {pdfLoading ? (
+   328→                  <div className="absolute inset-0 z-10 grid place-items-center bg-card">
+   329→                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+   330→                      <FileText className="size-6 animate-pulse" />
+   331→                      <p className="text-xs">Loading sheet…</p>
+   332→                    </div>
+   333→                  </div>
+   334→                ) : null}
+   335→                <iframe
+   336→                  key={`${subject}|${chapter}|${pdfIdx}`}
+   337→                  src={`${activePdf.url}${activePdf.page ? `#page=${activePdf.page}` : ''}`}
+   338→                  title={`${chapter} — ${activePdf.label}`}
+   339→                  onLoad={() => setPdfLoading(false)}
+   340→                  className="h-[calc(100vh-250px)] min-h-[560px] w-full bg-white"
+   341→                />
+   342→              </div>
+   343→            </div>
+   344→          ) : (
+   345→          <>
+   346→          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+   347→            <div className="relative flex-1">
+   348→              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+   349→              <Input
+   350→                value={query}
+   351→                onChange={(e) => setQuery(e.target.value)}
+   352→                placeholder="Search formulas, chapters, tags, symbols…"
+   353→                className="pl-9"
+   354→                aria-label="Search formulas"
+   355→              />
+   356→              {query && (
+   357→                <button onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground">
+   358→                  Clear
+   359→                </button>
+   360→              )}
+   361→            </div>
+   362→            <div className="flex items-center gap-2 lg:hidden">
+   363→              <Select
+   364→                value={subject}
+   365→                onValueChange={(v) => {
+   366→                  setSubject(v as Subject)
+   367→                  openChapter(null)
+   368→                }}
+   369→              >
+   370→                <SelectTrigger className="w-[132px]" aria-label="Subject">
+   371→                  <SelectValue />
+   372→                </SelectTrigger>
+   373→                <SelectContent>
+   374→                  {SUBJECTS.map((s) => (
+   375→                    <SelectItem key={s} value={s}>
+   376→                      {SUBJECT_META[s].label}
+   377→                    </SelectItem>
+   378→                  ))}
+   379→                </SelectContent>
+   380→              </Select>
+   381→              <Select value={chapter ?? 'ALL'} onValueChange={(v) => openChapter(v === 'ALL' ? null : v)}>
+   382→                <SelectTrigger className="w-[170px]" aria-label="Chapter">
+   383→                  <SelectValue placeholder="All chapters" />
+   384→                </SelectTrigger>
+   385→                <SelectContent className="max-h-72">
+   386→                  <SelectItem value="ALL">All chapters</SelectItem>
+   387→                  {chapters.map((c) => (
+   388→                    <SelectItem key={c.name} value={c.name}>
+   389→                      {c.name}
+   390→                    </SelectItem>
+   391→                  ))}
+   392→                </SelectContent>
+   393→              </Select>
+   394→            </div>
+   395→          </div>
+   396→
+   397→          {searching && (
+   398→            <p className="text-xs text-muted-foreground">
+   399→              Searching across <strong className="text-foreground">all subjects</strong> — {shown.length} result{shown.length === 1 ? '' : 's'}
+   400→            </p>
+   401→          )}
+   402→
+   403→          {isLoading ? (
+   404→            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+   405→              {[0, 1, 2, 3, 4, 5].map((i) => (
+   406→                <BlockSkeleton key={i} className="h-40" />
+   407→              ))}
+   408→            </div>
+   409→          ) : shown.length === 0 ? (
+   410→            <EmptyState
+   411→              icon={Search}
+   412→              title="No formulas match"
+   413→              description="Try a different keyword — search covers titles, chapters, notes and tags. Or switch filters off."
+   414→              action={
+   415→                <Button
+   416→                  variant="outline"
+   417→                  size="sm"
+   418→                  onClick={() => {
+   419→                    setQuery('')
+   420→                    setFilter('all')
+   421→                    setChapter(null)
+   422→                  }}
+   423→                >
+   424→                  Reset filters
+   425→                </Button>
+   426→              }
+   427→            />
+   428→          ) : (
+   429→            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+   430→              {shown.slice(0, 120).map((f, idx) => {
+   431→                const meta = SUBJECT_META[f.subject]
+   432→                return (
+   433→                  <div
+   434→                    key={f.id}
+   435→                    className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]"
+   436→                    style={{ animationDelay: `${Math.min(idx, 12) * 20}ms` }}
+   437→                  >
+   438→                    <div className="flex items-start justify-between gap-2">
+   439→                      <div className="min-w-0">
+   440→                        <p className="truncate text-[13px] font-semibold leading-snug">{f.title}</p>
+   441→                        <button
+   442→                          onClick={() => openFromCard(f)}
+   443→                          title={`Open the ${f.chapter} sheet`}
+   444→                          className={cn('mt-0.5 block max-w-full truncate text-left text-[11px] hover:underline', meta.text)}
+   445→                        >
+   446→                          {f.chapter}
+   447→                          {f.kind !== 'formula' ? ` · ${f.kind}` : ''}
+   448→                        </button>
+   449→                      </div>
+   450→                      <div className="flex shrink-0 items-center gap-0.5">
+   451→                        <Tooltip>
+   452→                          <TooltipTrigger asChild>
+   453→                            <button
+   454→                              onClick={() => toggleBookmark(f)}
+   455→                              className={cn(
+   456→                                'rounded-md p-1.5 transition-colors hover:bg-accent',
+   457→                                f.bookmarked ? 'text-amber-400' : 'text-muted-foreground/50 hover:text-amber-400'
+   458→                              )}
+   459→                              aria-label={f.bookmarked ? 'Remove bookmark' : 'Bookmark formula'}
+   460→                            >
+   461→                              <Star className={cn('size-4', f.bookmarked && 'fill-amber-400')} />
+   462→                            </button>
+   463→                          </TooltipTrigger>
+   464→                          <TooltipContent>{f.bookmarked ? 'Remove bookmark' : 'Bookmark'}</TooltipContent>
+   465→                        </Tooltip>
+   466→                        <Tooltip>
+   467→                          <TooltipTrigger asChild>
+   468→                            <button
+   469→                              onClick={() => toggleRevised(f)}
+   470→                              className={cn(
+   471→                                'rounded-md p-1.5 transition-colors hover:bg-accent',
+   472→                                f.revised ? 'text-emerald-500' : 'text-muted-foreground/50 hover:text-emerald-500'
+   473→                              )}
+   474→                              aria-label={f.revised ? 'Mark as not revised' : 'Mark as revised'}
+   475→                            >
+   476→                              <CheckCircle2 className="size-4" />
+   477→                            </button>
+   478→                          </TooltipTrigger>
+   479→                          <TooltipContent>{f.revised ? 'Mark not revised' : 'Mark revised'}</TooltipContent>
+   480→                        </Tooltip>
+   481→                      </div>
+   482→                    </div>
+   483→
+   484→                    <div className="mt-2.5 min-h-[52px] flex-1 overflow-x-auto rounded-lg border bg-secondary/30 px-3 py-2">
+   485→                      <Latex tex={f.latex} />
+   486→                    </div>
+   487→
+   488→                    {f.notes ? <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">{f.notes}</p> : null}
+   489→
+   490→                    <div className="mt-2.5 flex items-center justify-between border-t pt-2.5">
+   491→                      <div className="flex min-w-0 flex-wrap gap-1">
+   492→                        {f.tags
+   493→                          .split(',')
+   494→                          .filter(Boolean)
+   495→                          .slice(0, 2)
+   496→                          .map((t) => (
+   497→                            <span key={t} className="rounded-full bg-secondary/70 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+   498→                              {t}
+   499→                            </span>
+   500→                          ))}
+   501→                        {f.kind !== 'formula' && f.kind !== 'constant' ? (
+   502→                          <span className={cn('rounded-full px-1.5 py-0.5 text-[10px] font-medium', meta.bg, meta.text)}>
+   503→                            {f.kind === 'reaction' ? 'reaction' : f.kind === 'fact' ? 'fact' : f.kind}
+   504→                          </span>
+   505→                        ) : null}
+   506→                      </div>
+   507→                      <Tooltip>
+   508→                        <TooltipTrigger asChild>
+   509→                          <button
+   510→                            onClick={() => setAddToFormula(f)}
+   511→                            className="rounded-md p-1.5 text-muted-foreground/50 opacity-0 transition-all hover:bg-accent hover:text-foreground group-hover:opacity-100"
+   512→                            aria-label="Add to collection"
+   513→                          >
+   514→                            <Plus className="size-4" />
+   515→                          </button>
+   516→                        </TooltipTrigger>
+   517→                        <TooltipContent>Add to collection</TooltipContent>
+   518→                      </Tooltip>
+   519→                    </div>
+   520→                    {colsFor(f.id).length > 0 ? (
+   521→                      <p className="mt-1.5 truncate text-[10px] text-muted-foreground">
+   522→                        <Layers className="mr-0.5 inline size-2.5" />
+   523→                        in {colsFor(f.id).map((c) => c.name).join(', ')}
+   524→                      </p>
+   525→                    ) : null}
+   526→                  </div>
+   527→                )
+   528→              })}
+   529→            </div>
+   530→          )}
+   531→          {!searching && shown.length > 120 && (
+   532→            <p className="text-center text-xs text-muted-foreground">Showing first 120 — refine your search or pick a chapter to see more.</p>
+   533→          )}
+   534→          </>
+   535→          )}
+   536→        </div>
+   537→      </div>
+   538→
+   539→      {/* Collections manager */}
+   540→      <Dialog open={collectionsOpen} onOpenChange={setCollectionsOpen}>
+   541→        <DialogContent className="sm:max-w-md">
+   542→          <DialogHeader>
+   543→            <DialogTitle>Your collections</DialogTitle>
+   544→            <DialogDescription>Group formulas into custom sets — perfect for last-day revision sprints.</DialogDescription>
+   545→          </DialogHeader>
+   546→          <div className="max-h-[320px] space-y-2 overflow-y-auto">
+   547→            {(collections.data ?? []).length === 0 ? (
+   548→              <p className="rounded-lg border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+   549→                No collections yet. Create one below, then use the + button on any formula card.
+   550→              </p>
+   551→            ) : (
+   552→              (collections.data ?? []).map((c) => (
+   553→                <div key={c.id} className="flex items-center gap-2 rounded-lg border px-3 py-2.5">
+   554→                  <div className="min-w-0 flex-1">
+   555→                    <p className="truncate text-sm font-medium">{c.name}</p>
+   556→                    <p className="truncate text-xs text-muted-foreground">
+   557→                      {c.items.length} formulas{c.description ? ` · ${c.description}` : ''}
+   558→                    </p>
+   559→                  </div>
+   560→                  <Tooltip>
+   561→                    <TooltipTrigger asChild>
+   562→                      <button
+   563→                        onClick={() => deleteCollection.mutate(c.id)}
+   564→                        className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+   565→                        aria-label={`Delete collection ${c.name}`}
+   566→                      >
+   567→                        <Trash2 className="size-4" />
+   568→                      </button>
+   569→                    </TooltipTrigger>
+   570→                    <TooltipContent>Delete collection</TooltipContent>
+   571→                  </Tooltip>
+   572→                </div>
+   573→              ))
+   574→            )}
+   575→          </div>
+   576→          <DialogFooter className="gap-2 sm:justify-between">
+   577→            <Input
+   578→              value={newColName}
+   579→              onChange={(e) => setNewColName(e.target.value)}
+   580→              placeholder="New collection name…"
+   581→              className="flex-1"
+   582→              onKeyDown={(e) => {
+   583→                if (e.key === 'Enter' && newColName.trim()) {
+   584→                  createCollection.mutate({ name: newColName.trim() })
+   585→                  setNewColName('')
+   586→                }
+   587→              }}
+   588→            />
+   589→            <Button
+   590→              disabled={!newColName.trim() || createCollection.isPending}
+   591→              onClick={() => {
+   592→                createCollection.mutate({ name: newColName.trim() }, { onSuccess: () => setNewColName('') })
+   593→              }}
+   594→              className="gap-1.5"
+   595→            >
+   596→              <Plus className="size-4" /> Create
+   597→            </Button>
+   598→          </DialogFooter>
+   599→        </DialogContent>
+   600→      </Dialog>
+   601→
+   602→      {/* Add-to-collection chooser */}
+   603→      <Dialog open={!!addToFormula} onOpenChange={(v) => !v && setAddToFormula(null)}>
+   604→        <DialogContent className="sm:max-w-sm">
+   605→          <DialogHeader>
+   606→            <DialogTitle>Add to collection</DialogTitle>
+   607→            <DialogDescription className="truncate">{addToFormula?.title}</DialogDescription>
+   608→          </DialogHeader>
+   609→          <div className="max-h-[260px] space-y-1.5 overflow-y-auto">
+   610→            {(collections.data ?? []).length === 0 ? (
+   611→              <p className="rounded-lg border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+   612→                Create your first collection first (Collections button above).
+   613→              </p>
+   614→            ) : (
+   615→              (collections.data ?? []).map((c) => {
+   616→                const has = addToFormula ? c.items.some((i) => i.formulaId === addToFormula.id) : false
+   617→                return (
+   618→                  <button
+   619→                    key={c.id}
+   620→                    onClick={() => {
+   621→                      if (!addToFormula) return
+   622→                      colFormula.mutate(
+   623→                        { collectionId: c.id, formulaId: addToFormula.id, action: has ? 'remove' : 'add' },
+   624→                        { onSuccess: () => setAddToFormula(null) }
+   625→                      )
+   626→                    }}
+   627→                    className="flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent"
+   628→                  >
+   629→                    <span className="min-w-0 truncate font-medium">{c.name}</span>
+   630→                    {has ? <span className="flex items-center gap-1 text-xs text-primary"><BookmarkCheck className="size-3.5" /> Remove</span> : <Plus className="size-4 text-muted-foreground" />}
+   631→                  </button>
+   632→                )
+   633→              })
+   634→            )}
+   635→          </div>
+   636→        </DialogContent>
+   637→      </Dialog>
+   638→    </div>
+   639→  )
+   640→}
+   641→

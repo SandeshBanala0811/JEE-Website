@@ -1,172 +1,49 @@
-// Chapter → PDF mapping for the Formula Hub reader.
-// Every chapter opens at least its subject booklet (deep-linked to the chapter's
-// start page); chapters with dedicated uploaded sheets list those first.
-// Dedicated chapter sheets (user-uploaded, one file per chapter) also live in
-// public/pdfs/*.pdf — physics-thermodynamics.pdf spans both thermal chapters.
-// Booklet page numbers verified against each PDF's printed index:
-//   PHY.pdf  (86pp): PDF page = printed page        | physics-booklet.pdf
-//   CHem.pdf (148pp): PDF page = printed page + 1   | chemistry-booklet.pdf
-//   MATH.pdf (51pp): PDF page = printed page        | maths-booklet.pdf
+// Inventory of the PDF library shown in the Sheets & Notes tab.
+// Seeded into the global `Sheet` table by scripts/seed/run-seed.ts and verified
+// by scripts/verify-pdf-map.ts (file existence + canonical chapter names).
+// Complete class booklets, verified against each PDF's printed index:
+//   physics-booklet.pdf  (= PHY.pdf, 86pp)
+//   chemistry-booklet.pdf (= CHem.pdf, 148pp)
+//   maths-booklet.pdf    (= MATH.pdf, 51pp)
 
 import type { Subject } from '@/lib/chapters'
 
-export interface ChapterPdf {
-  url: string
-  label: string
-  page?: number
-  kind: 'sheet' | 'booklet'
+export interface SheetFile {
+  fileName: string
+  title: string
+  subject: Subject
+  chapter: string | null // null = whole-subject booklet
+  description: string | null
 }
 
-const SHEETS = {
-  PHYSICS: {
-    'Units, Dimensions & Measurement': [{ url: '/pdfs/units-dimensions.pdf', label: 'Units & dimensions sheet' }],
-    'Kinematics': [{ url: '/pdfs/kinematics.pdf', label: 'Kinematics sheet' }],
-    'Laws of Motion & Friction': [{ url: '/pdfs/nlm-friction.pdf', label: 'NLM & friction sheet' }],
-    'Work, Power & Energy': [{ url: '/pdfs/work-power-energy.pdf', label: 'Work, power & energy sheet' }],
-    'Circular Motion': [{ url: '/pdfs/circular-motion.pdf', label: 'Circular motion sheet' }],
-    'Centre of Mass & Collisions': [{ url: '/pdfs/centre-of-mass-collisions.pdf', label: 'Centre of mass sheet' }],
-    'Rotational Mechanics': [{ url: '/pdfs/rotational-mechanics.pdf', label: 'Rotational mechanics sheet' }],
-    'Simple Harmonic Motion': [{ url: '/pdfs/shm.pdf', label: 'SHM sheet' }],
-    'Fluid Mechanics & Elasticity': [{ url: '/pdfs/mechanical-properties.pdf', label: 'Mechanical properties sheet' }],
-    'Thermodynamics & Kinetic Theory': [
-      { url: '/pdfs/thermal-ktg.pdf', label: 'Thermal + KTG sheet' },
-      { url: '/pdfs/physics-thermodynamics.pdf', label: 'Thermal physics sheet' },
-    ],
-    'Heat Transfer & Thermal Properties': [
-      { url: '/pdfs/thermal-ktg.pdf', label: 'Thermal + KTG sheet' },
-      { url: '/pdfs/physics-thermodynamics.pdf', label: 'Thermal physics sheet' },
-    ],
-  },
-  CHEMISTRY: {
-    'Atomic Structure': [{ url: '/pdfs/atomic-structure.pdf', label: 'Atomic structure sheet' }],
-    'Stoichiometry & Mole Concept': [{ url: '/pdfs/some-basic-concepts.pdf', label: 'Some basic concepts sheet' }],
-    'Gaseous State': [{ url: '/pdfs/gaseous-state.pdf', label: 'Gaseous state sheet' }],
-    'Thermodynamics & Thermochemistry': [{ url: '/pdfs/thermodynamics-chemistry.pdf', label: 'Thermodynamics sheet' }],
-    'Chemical Equilibrium': [{ url: '/pdfs/equilibrium.pdf', label: 'Equilibrium sheet' }],
-    'Ionic Equilibrium': [{ url: '/pdfs/equilibrium.pdf', label: 'Equilibrium sheet' }],
-    'Periodic Table & Periodicity': [{ url: '/pdfs/periodic-table.pdf', label: 'Periodic table short notes' }],
-    'Chemical Bonding': [{ url: '/pdfs/chemical-bonding.pdf', label: 'Chemical bonding short notes' }],
-    'GOC - Electronic Effects': [
-      { url: '/pdfs/goc.pdf', label: 'GOC formula sheet' },
-      { url: '/pdfs/goc-electronic-effects.pdf', label: 'Electronic effects short notes' },
-    ],
-    'Hydrocarbons': [{ url: '/pdfs/hydrocarbons.pdf', label: 'Hydrocarbons sheet' }],
-  },
-  MATHEMATICS: {},
-} as const
+export const SHEET_FILES: SheetFile[] = [
+  /* ---- Complete subject booklets (Gyaan Sutra) ---- */
+  { fileName: 'physics-booklet.pdf', title: 'Physics Booklet — Gyaan Sutra', subject: 'PHYSICS', chapter: null, description: 'Complete class booklet covering every Physics chapter (86 pages).' },
+  { fileName: 'chemistry-booklet.pdf', title: 'Chemistry Booklet — Gyaan Sutra', subject: 'CHEMISTRY', chapter: null, description: 'Complete class booklet covering every Chemistry chapter (148 pages).' },
+  { fileName: 'maths-booklet.pdf', title: 'Maths Booklet — Gyaan Sutra', subject: 'MATHEMATICS', chapter: null, description: 'Complete class booklet covering every Maths chapter (51 pages).' },
 
-const BOOKLET: Record<Subject, { url: string; label: string; pages: Record<string, number> }> = {
-  PHYSICS: {
-    url: '/pdfs/physics-booklet.pdf',
-    label: 'Gyaan Sutra booklet',
-    pages: {
-      'Units, Dimensions & Measurement': 2,
-      'Kinematics': 3,
-      'Vectors & Basic Maths': 5,
-      'Laws of Motion & Friction': 7,
-      'Work, Power & Energy': 10,
-      'Circular Motion': 11,
-      'Centre of Mass & Collisions': 14,
-      'Rotational Mechanics': 18,
-      'Simple Harmonic Motion': 26,
-      'Thermodynamics & Kinetic Theory': 31,
-      'Heat Transfer & Thermal Properties': 36,
-      'Waves & Sound': 29,
-      'Electrostatics': 37,
-      'Current Electricity': 41,
-      'Capacitance': 47,
-      'Alternating Current': 52,
-      'Magnetic Effects of Current': 54,
-      'Electromagnetic Induction': 56,
-      'Ray Optics & Optical Instruments': 59,
-      'Modern Physics': 67,
-      'Wave Optics': 70,
-      'Gravitation': 73,
-      'Fluid Mechanics & Elasticity': 75,
-      'Electromagnetic Waves': 79,
-      'Semiconductors & Devices': 84,
-    },
-  },
-  CHEMISTRY: {
-    url: '/pdfs/chemistry-booklet.pdf',
-    label: 'Gyaan Sutra booklet',
-    pages: {
-      'Atomic Structure': 2,
-      'Stoichiometry & Mole Concept': 3,
-      'Gaseous State': 7,
-      'Thermodynamics & Thermochemistry': 9,
-      'Chemical Equilibrium': 13,
-      'Ionic Equilibrium': 16,
-      'Electrochemistry': 19,
-      'Solutions & Colligative Properties': 23,
-      'Solid State': 28,
-      'Chemical Kinetics & Radioactivity': 31,
-      'Periodic Table & Periodicity': 35,
-      'Chemical Bonding': 43,
-      'Coordination Compounds': 54,
-      'Metallurgy': 67,
-      's-Block Elements': 74,
-      'p-Block Elements': 78,
-      'd & f-Block Elements': 96,
-      'Salt Analysis': 102,
-      'IUPAC Nomenclature': 110,
-      'Isomerism': 115,
-      'GOC - Electronic Effects': 120,
-      'Hydrocarbons': 127,
-      'Alkyl Halides & Grignard Reagent': 128,
-      'Alcohols, Phenols & Ethers': 128,
-      'Aldehydes & Ketones': 136,
-      'Carboxylic Acids & Derivatives': 140,
-      'Aromatic Compounds': 142,
-      'Biomolecules & Polymers': 146,
-      'Amines': 119,
-      'Practical Organic Chemistry': 119,
-    },
-  },
-  MATHEMATICS: {
-    url: '/pdfs/maths-booklet.pdf',
-    label: 'Gyaan Sutra booklet',
-    pages: {
-      'Straight Lines': 2,
-      'Circles': 4,
-      'Parabola': 5,
-      'Ellipse': 5,
-      'Hyperbola': 6,
-      'Limits & Continuity': 8,
-      'Differentiation': 9,
-      'Application of Derivatives': 11,
-      'Indefinite Integration': 14,
-      'Definite Integration': 17,
-      'Trigonometric Ratios & Identities': 19,
-      'Trigonometric Equations': 21,
-      'Quadratic Equations': 22,
-      'Sequence & Series': 24,
-      'Binomial Theorem': 26,
-      'Permutations & Combinations': 28,
-      'Probability': 29,
-      'Complex Numbers': 31,
-      'Vectors': 32,
-      '3D Geometry': 35,
-      'Inverse Trigonometric Functions': 44,
-      'Statistics': 47,
-      'Mathematical Reasoning': 49,
-      'Sets, Relations & Functions': 50,
-    },
-  },
-}
+  /* ---- Physics chapter sheets ---- */
+  { fileName: 'units-dimensions.pdf', title: 'Units & Dimensions — Formula Sheet', subject: 'PHYSICS', chapter: 'Units, Dimensions & Measurement', description: null },
+  { fileName: 'kinematics.pdf', title: 'Kinematics — Formula Sheet', subject: 'PHYSICS', chapter: 'Kinematics', description: null },
+  { fileName: 'nlm-friction.pdf', title: 'Laws of Motion & Friction — Formula Sheet', subject: 'PHYSICS', chapter: 'Laws of Motion & Friction', description: null },
+  { fileName: 'work-power-energy.pdf', title: 'Work, Power & Energy — Formula Sheet', subject: 'PHYSICS', chapter: 'Work, Power & Energy', description: null },
+  { fileName: 'circular-motion.pdf', title: 'Circular Motion — Formula Sheet', subject: 'PHYSICS', chapter: 'Circular Motion', description: null },
+  { fileName: 'centre-of-mass-collisions.pdf', title: 'Centre of Mass & Collisions — Formula Sheet', subject: 'PHYSICS', chapter: 'Centre of Mass & Collisions', description: null },
+  { fileName: 'rotational-mechanics.pdf', title: 'Rotational Mechanics — Formula Sheet', subject: 'PHYSICS', chapter: 'Rotational Mechanics', description: null },
+  { fileName: 'shm.pdf', title: 'Simple Harmonic Motion — Formula Sheet', subject: 'PHYSICS', chapter: 'Simple Harmonic Motion', description: null },
+  { fileName: 'mechanical-properties.pdf', title: 'Mechanical Properties — Formula Sheet', subject: 'PHYSICS', chapter: 'Fluid Mechanics & Elasticity', description: null },
+  { fileName: 'thermal-ktg.pdf', title: 'Thermal Physics & KTG — Formula Sheet', subject: 'PHYSICS', chapter: 'Thermodynamics & Kinetic Theory', description: 'Also spans Heat Transfer & Thermal Properties.' },
+  { fileName: 'physics-thermodynamics.pdf', title: 'Thermodynamics — Short Notes', subject: 'PHYSICS', chapter: 'Heat Transfer & Thermal Properties', description: 'Spans thermal physics, KTG and heat transfer.' },
 
-/** All openable PDFs for a chapter — dedicated sheets first, then the subject booklet. */
-export function chapterPdfs(subject: Subject, chapter: string): ChapterPdf[] {
-  const sheets = ((SHEETS[subject] as Record<string, { url: string; label: string }[]>) ?? {})[chapter] ?? []
-  const booklet = BOOKLET[subject]
-  const page = booklet.pages[chapter]
-  return [
-    ...sheets.map((s) => ({ ...s, kind: 'sheet' as const })),
-    { url: booklet.url, label: booklet.label, page, kind: 'booklet' as const },
-  ]
-}
-
-/** True when the chapter has at least one dedicated (non-booklet) sheet. */
-export function hasDedicatedSheet(subject: Subject, chapter: string): boolean {
-  return chapterPdfs(subject, chapter).some((p) => p.kind === 'sheet')
-}
+  /* ---- Chemistry chapter sheets ---- */
+  { fileName: 'atomic-structure.pdf', title: 'Atomic Structure — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Atomic Structure', description: null },
+  { fileName: 'some-basic-concepts.pdf', title: 'Some Basic Concepts — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Stoichiometry & Mole Concept', description: null },
+  { fileName: 'gaseous-state.pdf', title: 'Gaseous State — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Gaseous State', description: null },
+  { fileName: 'thermodynamics-chemistry.pdf', title: 'Thermodynamics & Thermochemistry — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Thermodynamics & Thermochemistry', description: null },
+  { fileName: 'equilibrium.pdf', title: 'Equilibrium — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Chemical Equilibrium', description: 'Covers both chemical and ionic equilibrium.' },
+  { fileName: 'periodic-table.pdf', title: 'Periodic Table — Short Notes', subject: 'CHEMISTRY', chapter: 'Periodic Table & Periodicity', description: null },
+  { fileName: 'chemical-bonding.pdf', title: 'Chemical Bonding — Short Notes', subject: 'CHEMISTRY', chapter: 'Chemical Bonding', description: null },
+  { fileName: 'goc.pdf', title: 'GOC — Formula Sheet', subject: 'CHEMISTRY', chapter: 'GOC - Electronic Effects', description: null },
+  { fileName: 'goc-electronic-effects.pdf', title: 'Electronic Effects — Short Notes', subject: 'CHEMISTRY', chapter: 'GOC - Electronic Effects', description: null },
+  { fileName: 'hydrocarbons.pdf', title: 'Hydrocarbons — Formula Sheet', subject: 'CHEMISTRY', chapter: 'Hydrocarbons', description: null },
+]

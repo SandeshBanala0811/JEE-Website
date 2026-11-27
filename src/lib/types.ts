@@ -114,3 +114,19 @@ export interface Goal {
   createdAt: string
   completedAt?: string | null
 }
+
+export type SheetSubject = 'PHYSICS' | 'CHEMISTRY' | 'MATHEMATICS' | 'GENERAL'
+
+export interface Sheet {
+  id: string
+  title: string
+  subject: SheetSubject
+  chapter?: string | null
+  description?: string | null
+  kind: 'PDF' | 'NOTE'
+  fileName?: string | null
+  sizeBytes: number
+  noteContent?: string | null
+  createdAt: string
+  updatedAt: string
+}

@@ -1,0 +1,119 @@
+import { NextResponse } from 'next/server'
+import { db } from '@/lib/db'
+import { requireAuth, unauthorized, serverError, badRequest } from '@/lib/api-helpers'
+
+const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
+const MAX_PDF_BYTES = 25 * 1024 * 1024 // 25 MB
+
+const SHEET_SELECT = {
+  id: true,
+  title: true,
+  subject: true,
+  chapter: true,
+  description: true,
+  kind: true,
+  fileName: true,
+  mimeType: true,
+  sizeBytes: true,
+  noteContent: true,
+  sortOrder: true,
+  createdAt: true,
+  updatedAt: true,
+} as const
+
+function str(v: FormDataEntryValue | null): string {
+  return typeof v === 'string' ? v.trim() : ''
+}
+
+function normalizeSubject(v: unknown, fallback = 'GENERAL'): string {
+  return typeof v === 'string' && SHEET_SUBJECTS.includes(v) ? v : fallback
+}
+
+export async function GET(req: Request) {
+  const session = await requireAuth()
+  if (!session) return unauthorized()
+  try {
+    const { searchParams } = new URL(req.url)
+    const subject = searchParams.get('subject')
+    const kind = searchParams.get('kind')
+
+    const where: Record<string, unknown> = {}
+    if (subject) where.subject = subject
+    if (kind) where.kind = kind
+
+    const sheets = await db.sheet.findMany({
+      where,
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+      select: SHEET_SELECT,
+    })
+    return NextResponse.json({ sheets })
+  } catch (e) {
+    console.error('GET sheets', e)
+    return serverError()
+  }
+}
+
+export async function POST(req: Request) {
+  const session = await requireAuth()
+  if (!session) return unauthorized()
+  try {
+    const contentType = req.headers.get('content-type') ?? ''
+
+    /* ---- PDF upload (multipart) ---- */
+    if (contentType.includes('multipart/form-data')) {
+      const form = await req.formData()
+      const file = form.get('file')
+      if (!(file instanceof File) || file.size === 0) return badRequest('Choose a PDF file to upload.')
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+      if (!isPdf) return badRequest('Only PDF files are supported.')
+      if (file.size > MAX_PDF_BYTES) return badRequest('PDF is larger than the 25 MB limit.')
+
+      const title = (str(form.get('title')) || file.name.replace(/\.pdf$/i, '').trim() || 'Untitled sheet').slice(0, 160)
+      const subject = normalizeSubject(form.get('subject'), 'GENERAL')
+      const chapterRaw = str(form.get('chapter'))
+      const description = str(form.get('description')) || null
+
+      const bytes = new Uint8Array(await file.arrayBuffer())
+      const sheet = await db.sheet.create({
+        data: {
+          title,
+          subject,
+          chapter: chapterRaw || null,
+          description,
+          kind: 'PDF',
+          fileName: file.name.slice(0, 200),
+          mimeType: 'application/pdf',
+          sizeBytes: file.size,
+          data: bytes,
+        },
+        select: SHEET_SELECT,
+      })
+      return NextResponse.json(sheet, { status: 201 })
+    }
+
+    /* ---- Short note (JSON) ---- */
+    const body = (await req.json()) as Record<string, unknown>
+    const title = typeof body.title === 'string' ? body.title.trim().slice(0, 160) : ''
+    if (!title) return badRequest('Give the note a title.')
+    const noteContent = typeof body.noteContent === 'string' ? body.noteContent.trim() : ''
+    if (!noteContent) return badRequest('Write some content for the note.')
+    if (noteContent.length > 60_000) return badRequest('Note is too long (60k character limit).')
+
+    const sheet = await db.sheet.create({
+      data: {
+        title,
+        subject: normalizeSubject(body.subject, 'GENERAL'),
+        chapter: typeof body.chapter === 'string' && body.chapter.trim() ? body.chapter.trim() : null,
+        description: typeof body.description === 'string' && body.description.trim() ? body.description.trim().slice(0, 300) : null,
+        kind: 'NOTE',
+        sizeBytes: Buffer.byteLength(noteContent, 'utf8'),
+        noteContent,
+      },
+      select: SHEET_SELECT,
+    })
+    return NextResponse.json(sheet, { status: 201 })
+  } catch (e) {
+    console.error('POST sheets', e)
+    return serverError()
+  }
+}

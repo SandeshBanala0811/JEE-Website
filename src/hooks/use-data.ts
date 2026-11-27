@@ -13,8 +13,10 @@ import {
   fetchPractice,
   fetchMistakes,
   fetchGoals,
+  fetchSheets,
+  uploadSheet,
 } from '@/lib/api-client'
-import type { MockTest, Profile, Formula, FormulaCollection, RevisionChapter, RevisionLog, PracticeEntry, Mistake, Goal } from '@/lib/types'
+import type { MockTest, Profile, Formula, FormulaCollection, RevisionChapter, RevisionLog, PracticeEntry, Mistake, Goal, Sheet } from '@/lib/types'
 
 /* ---------------- profile ---------------- */
 export function useProfile() {
@@ -315,6 +317,48 @@ export function useDeleteGoal() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.goals })
       toast.success('Goal deleted')
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+}
+
+/* ---------------- sheets & notes ---------------- */
+export function useSheets() {
+  return useQuery({ queryKey: qk.sheets, queryFn: fetchSheets, staleTime: 60_000 })
+}
+export function useCreateSheet() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: FormData | Record<string, unknown>) =>
+      payload instanceof FormData
+        ? uploadSheet<Sheet>(payload)
+        : api<Sheet>('/api/sheets', { method: 'POST', body: JSON.stringify(payload) }),
+    onSuccess: (created) => {
+      qc.invalidateQueries({ queryKey: qk.sheets })
+      toast.success(created.kind === 'PDF' ? 'PDF uploaded' : 'Note saved')
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+}
+export function useUpdateSheet() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
+      api<Sheet>(`/api/sheets/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.sheets })
+      toast.success('Sheet updated')
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+}
+export function useDeleteSheet() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/sheets/${id}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.sheets })
+      toast.success('Sheet deleted')
     },
     onError: (e: Error) => toast.error(e.message),
   })

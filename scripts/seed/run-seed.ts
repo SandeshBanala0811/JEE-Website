@@ -6,6 +6,8 @@
  */
 import { PrismaClient } from '@prisma/client'
 import type { Prisma } from '@prisma/client'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { hashPassword } from '../../src/lib/password'
 import { physicsA } from './physics-a'
 import { physicsB } from './physics-b'
@@ -17,6 +19,7 @@ import { mathA } from './math-a'
 import { mathB } from './math-b'
 import { mathBooklet } from './math-booklet'
 import { CHAPTERS } from '../../src/lib/chapters'
+import { SHEET_FILES } from '../../src/lib/chapter-pdfs'
 import type { FormulaSeed } from './types'
 
 const db = new PrismaClient()
@@ -322,8 +325,40 @@ async function seedDemoUser() {
   console.log(`Bookmarked ${bookmarkTargets.length} formulas`)
 }
 
+async function seedSheets() {
+  const dir = path.join(process.cwd(), 'public', 'pdfs')
+  let added = 0
+  let order = 0
+  for (const s of SHEET_FILES) {
+    const existing = await db.sheet.findFirst({ where: { fileName: s.fileName, kind: 'PDF' }, select: { id: true } })
+    if (existing) {
+      order++
+      continue
+    }
+    const bytes = await readFile(path.join(dir, s.fileName))
+    await db.sheet.create({
+      data: {
+        title: s.title,
+        subject: s.subject,
+        chapter: s.chapter,
+        description: s.description,
+        kind: 'PDF',
+        fileName: s.fileName,
+        mimeType: 'application/pdf',
+        sizeBytes: bytes.byteLength,
+        data: bytes,
+        sortOrder: order,
+      },
+    })
+    added++
+    order++
+  }
+  console.log(`Sheets: imported ${added} PDFs (${await db.sheet.count()} total in library)`)
+}
+
 async function main() {
   await seedFormulas()
+  await seedSheets()
   await seedDemoUser()
   const counts = await Promise.all([
     db.formula.count(),
@@ -333,8 +368,9 @@ async function main() {
     db.mistake.count(),
     db.goal.count(),
     db.revisionChapter.count(),
+    db.sheet.count(),
   ])
-  console.log(`Summary: formulas=${counts[0]} users=${counts[1]} mocks=${counts[2]} practice=${counts[3]} mistakes=${counts[4]} goals=${counts[5]} revisionChapters=${counts[6]}`)
+  console.log(`Summary: formulas=${counts[0]} users=${counts[1]} mocks=${counts[2]} practice=${counts[3]} mistakes=${counts[4]} goals=${counts[5]} revisionChapters=${counts[6]} sheets=${counts[7]}`)
 }
 
 main()
