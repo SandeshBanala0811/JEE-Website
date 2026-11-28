@@ -1,27 +1,41 @@
 #!/bin/bash
-# Restore .env from git history, restart dev server, verify DB + demo creds.
-set -u
+# Restore Supabase .env from git history and restart dev server, then verify login.
 cd /home/z/my-project
 
-# 1. restore .env (values stay on disk, never printed)
-git show 43392d67925d16b934228a34e596b6ce21fc4076:.env > .env 2>/dev/null
-names=$(rg -o "^[A-Z_]+" .env | tr '\n' ' ')
-echo "[env] restored variable names: $names"
+echo "[1] restoring .env from commit e35fbe0 (supabase vars)"
+git show e35fbe0:.env > .env
+chmod 600 .env
+echo "    var names now: $(grep -oE '^[A-Z_]+' .env | tr '\n' ' ')"
 
-# 2. stop the broken server, start a fresh one with restored env
-pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null; sleep 2
-setsid nohup bun run dev > /tmp/next-dev.log 2>&1 < /dev/null & disown
+echo "[2] stopping any dev server on :3000"
+PID=$(lsof -t -i:3000 2>/dev/null | head -1)
+if [ -n "$PID" ]; then kill "$PID" 2>/dev/null; sleep 2; kill -9 "$PID" 2>/dev/null; fi
+echo "    stopped (pid: ${PID:-none})"
+
+echo "[3] starting dev server with restored env"
+setsid nohup bun run dev > /tmp/dev-server.log 2>&1 &
 for i in $(seq 1 60); do
-  sleep 2
-  code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://localhost:3000/ 2>/dev/null)
-  [ "$code" != "000" ] && break
+  code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 2>/dev/null)
+  if [ "$code" = "200" ] || [ "$code" = "307" ]; then echo "    up after ${i}s (HTTP $code)"; break; fi
+  sleep 1
 done
-echo "[boot] server HTTP $code"
 
-# 3. DB health probe: register with existing username -> expect 400 (taken), not 500
-code=$(curl -s -o /tmp/reg2.json -w "%{http_code}" --max-time 20 -X POST http://localhost:3000/api/auth/register -H "Content-Type: application/json" -d '{"name":"Probe","username":"demo","password":"probe12345"}')
-echo "[db-probe] HTTP $code body: $(cat /tmp/reg2.json | head -c 120)"
+echo "[4] verifying credentials login via API"
+JAR=/tmp/auth-cookies2.txt; rm -f $JAR
+CSRF=$(curl -s -c $JAR http://localhost:3000/api/auth/csrf | python3 -c "import sys,json;print(json.load(sys.stdin)['csrfToken'])")
+CODE=$(curl -s -b $JAR -c $JAR -o /dev/null -w "%{http_code}" \
+  -X POST http://localhost:3000/api/auth/callback/credentials \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "csrfToken=$CSRF" \
+  --data-urlencode "username=demo" \
+  --data-urlencode "password=demo1234" \
+  --data-urlencode "callbackUrl=http://localhost:3000/" \
+  --data-urlencode "json=true")
+echo "    callback HTTP: $CODE"
+SESSION=$(curl -s -b $JAR http://localhost:3000/api/auth/session)
+echo "    session user: $(echo "$SESSION" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('user',{}).get('name','NONE'))" 2>/dev/null)"
 
-# 4. demo credentials check (server-side hash verify)
-set -a && source .env && set +a
-npx tsx scripts/check-demo-creds.ts 2>&1 | tail -3
+echo "[5] checking secret warnings gone"
+grep -c "NO_SECRET" /tmp/dev-server.log | head -1
+
+echo "[done]"
