@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useUiStore, VIEW_TITLES, type ViewId } from '@/lib/store'
@@ -14,15 +14,9 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Button } from '@/components/ui/button'
 import { Menu, Search, Command as CommandIcon, CalendarClock } from 'lucide-react'
 
-// Route-based app shell used by the (app) route group. It renders the same
-// chrome as the hash-based AppShell (sidebar, topbar, command palette) but
-// lives in a layout so the shell persists across real route changes.
-//
-// Navigation rules:
-//  - views that already migrated (ROUTED_VIEWS) -> their real route
-//  - legacy views                                -> back to /#/view on `/`
-const ROUTED_VIEWS: ViewId[] = ['settings']
-
+// Route-based app shell used by the (app) route group. It renders the
+// chrome (sidebar, topbar, command palette) in a layout so it persists
+// across real route changes. Every view lives on its own route now.
 export function RouteAppShell({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession()
   const router = useRouter()
@@ -35,14 +29,17 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
   const navigate = useCallback(
     (v: ViewId) => {
       setMobileOpen(false)
-      if (ROUTED_VIEWS.includes(v)) {
-        router.push(`/${v}`)
-        return
-      }
-      router.push(`/#/${v}`)
+      router.push(`/${v}`)
     },
     [router]
   )
+
+  // The layout persists across route changes, so scroll the content area
+  // back to the top on every navigation (the old hash shell did the same).
+  useEffect(() => {
+    const main = document.getElementById('main-scroll')
+    if (main) main.scrollTo({ top: 0 })
+  }, [pathname])
 
   const meta = VIEW_TITLES[view] ?? VIEW_TITLES.dashboard
   const { data: profile } = useProfile()
