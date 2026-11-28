@@ -2,7 +2,8 @@
 
 import { useCallback, useState, useSyncExternalStore } from 'react'
 import { useUiStore, VIEW_TITLES, type ViewId } from '@/lib/store'
-import { Sidebar, MobileSidebar, UserMenuInline } from '@/components/jee/sidebar'
+import { Sidebar, MobileSidebar } from '@/components/jee/sidebar'
+import { UserDropdown } from '@/components/jee/user-menu'
 import { CommandPalette } from '@/components/jee/command-palette'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
 import { DashboardView } from '@/components/jee/views/dashboard'
@@ -16,17 +17,17 @@ import { PracticeView } from '@/components/jee/views/practice'
 import { MistakesView } from '@/components/jee/views/mistakes'
 import { RevisionView } from '@/components/jee/views/revision'
 import { GoalsView } from '@/components/jee/views/goals'
-import { SettingsView } from '@/components/jee/views/settings'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { useSession, signOut } from 'next-auth/react'
+import { useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
 import { useProfile } from '@/hooks/use-data'
 import { nextExam } from '@/lib/analytics'
-import { Menu, Search, Command as CommandIcon, ChevronDown, CalendarClock } from 'lucide-react'
+import { Menu, Search, Command as CommandIcon, CalendarClock } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
-const VALID_VIEWS: ViewId[] = ['dashboard', 'analytics', 'formulas', 'sheets', 'notes', 'pyqs', 'mock-tests', 'practice', 'mistakes', 'revision', 'goals', 'settings']
+// 'settings' has migrated to the real /settings route — it no longer lives on the hash router.
+const VALID_VIEWS: ViewId[] = ['dashboard', 'analytics', 'formulas', 'sheets', 'notes', 'pyqs', 'mock-tests', 'practice', 'mistakes', 'revision', 'goals']
 
 function viewFromHash(): ViewId {
   if (typeof window === 'undefined') return 'dashboard'
@@ -41,16 +42,22 @@ function subscribeHash(onChange: () => void) {
 
 export function AppShell() {
   const { data: session } = useSession()
+  const router = useRouter()
   const view = useSyncExternalStore(subscribeHash, viewFromHash, () => 'dashboard' as ViewId)
   const [mobileOpen, setMobileOpen] = useState(false)
   const setPaletteOpen = useUiStore((s) => s.setPaletteOpen)
 
   const navigate = useCallback((v: ViewId) => {
-    window.location.hash = `#/${v}`
     setMobileOpen(false)
+    // Settings lives on a real route now; the rest keep hash routing until migrated.
+    if (v === 'settings') {
+      router.push('/settings')
+      return
+    }
+    window.location.hash = `#/${v}`
     const main = document.getElementById('main-scroll')
     if (main) main.scrollTo({ top: 0 })
-  }, [])
+  }, [router])
 
   const meta = VIEW_TITLES[view]
   const { data: profile } = useProfile()
@@ -141,7 +148,6 @@ export function AppShell() {
               {view === 'mistakes' && <MistakesView />}
               {view === 'revision' && <RevisionView />}
               {view === 'goals' && <GoalsView />}
-              {view === 'settings' && <SettingsView />}
             </motion.div>
           </AnimatePresence>
         </main>
@@ -152,36 +158,3 @@ export function AppShell() {
   )
 }
 
-function UserDropdown({ name, initials }: { name: string; initials: string }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="relative">
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 rounded-full border bg-secondary/40 py-1 pl-1 pr-2.5 transition-colors hover:border-primary/30"
-        aria-haspopup="menu"
-        aria-expanded={open}
-      >
-        <Avatar className="size-6">
-          <AvatarFallback className="bg-primary/15 text-[10px] font-semibold text-primary">{initials}</AvatarFallback>
-        </Avatar>
-        <span className="max-w-24 truncate text-xs font-medium">{name}</span>
-        <ChevronDown className="size-3 text-muted-foreground" />
-      </button>
-      {open && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-50 mt-1.5 w-44 rounded-lg border bg-popover p-1 shadow-lg">
-            <div className="border-b px-2.5 py-2">
-              <p className="truncate text-xs font-medium">{name}</p>
-              <p className="truncate text-[11px] text-muted-foreground">Signed in</p>
-            </div>
-            <div className="p-1">
-              <UserMenuInline />
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
