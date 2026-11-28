@@ -18,6 +18,27 @@ import {
   fetchPyqs,
   uploadPyq,
 } from '@/lib/api-client'
+// Phase 3: mutations run through Server Actions (direct Prisma writes on the
+// server). Reads still revalidate through the /api fetchers above.
+import { updateProfile } from '@/app/actions/profile'
+import { createMockTest, updateMockTest, deleteMockTest } from '@/app/actions/mock-tests'
+import { setFormulaState } from '@/app/actions/formulas'
+import {
+  createCollection,
+  updateCollection,
+  deleteCollection,
+  addToCollection,
+  removeFromCollection,
+} from '@/app/actions/collections'
+import { updateRevisionChapter, addRevisionLog } from '@/app/actions/revision'
+import { createPractice, updatePractice, deletePractice } from '@/app/actions/practice'
+import { createMistake, updateMistake, deleteMistake } from '@/app/actions/mistakes'
+import { createGoal, updateGoal, deleteGoal } from '@/app/actions/goals'
+import {
+  createNote,
+  updateSheet as updateSheetAction,
+  deleteSheet as deleteSheetAction,
+} from '@/app/actions/sheets'
 import type { MockTest, Profile, Formula, FormulaCollection, RevisionChapter, RevisionLog, PracticeEntry, Mistake, Goal, Sheet, Pyq } from '@/lib/types'
 
 /* ---------------- profile ---------------- */
@@ -27,7 +48,7 @@ export function useProfile() {
 export function useUpdateProfile() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (patch: Partial<Profile>) => api<Profile>('/api/profile', { method: 'PATCH', body: JSON.stringify(patch) }),
+    mutationFn: (patch: Partial<Profile>) => updateProfile(patch),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.profile })
       toast.success('Profile updated')
@@ -43,7 +64,7 @@ export function useMockTests() {
 export function useCreateMockTest() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: Record<string, unknown>) => api<MockTest>('/api/mock-tests', { method: 'POST', body: JSON.stringify(body) }),
+    mutationFn: (body: Record<string, unknown>) => createMockTest(body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.mockTests })
       toast.success('Mock test saved')
@@ -55,7 +76,7 @@ export function useUpdateMockTest() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
-      api<MockTest>(`/api/mock-tests/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updateMockTest({ id, ...body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.mockTests })
       toast.success('Mock test updated')
@@ -66,7 +87,7 @@ export function useUpdateMockTest() {
 export function useDeleteMockTest() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/mock-tests/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => deleteMockTest(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.mockTests })
       toast.success('Mock test deleted')
@@ -83,7 +104,7 @@ export function useFormulaState() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ formulaId, ...body }: { formulaId: string; bookmarked?: boolean; revised?: boolean }) =>
-      api<{ bookmarked: boolean; revised: boolean }>('/api/formulas/state', { method: 'PATCH', body: JSON.stringify({ formulaId, ...body }) }),
+      setFormulaState({ formulaId, ...body }),
     onMutate: async ({ formulaId, ...body }) => {
       await qc.cancelQueries({ queryKey: qk.formulas })
       const prev = qc.getQueryData<{ formulas: Formula[] }>(qk.formulas)
@@ -118,8 +139,7 @@ export function useCollections() {
 export function useCreateCollection() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: { name: string; description?: string }) =>
-      api<FormulaCollection>('/api/collections', { method: 'POST', body: JSON.stringify(body) }),
+    mutationFn: (body: { name: string; description?: string }) => createCollection(body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.collections })
       toast.success('Collection created')
@@ -131,7 +151,7 @@ export function useUpdateCollection() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string; name?: string; description?: string | null }) =>
-      api<FormulaCollection>(`/api/collections/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updateCollection({ id, ...body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.collections })
       toast.success('Collection updated')
@@ -142,7 +162,7 @@ export function useUpdateCollection() {
 export function useDeleteCollection() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/collections/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => deleteCollection(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.collections })
       toast.success('Collection deleted')
@@ -155,8 +175,8 @@ export function useCollectionFormula() {
   return useMutation({
     mutationFn: ({ collectionId, formulaId, action }: { collectionId: string; formulaId: string; action: 'add' | 'remove' }) =>
       action === 'add'
-        ? api<{ ok: boolean }>(`/api/collections/${collectionId}/formulas`, { method: 'POST', body: JSON.stringify({ formulaId }) })
-        : api<{ ok: boolean }>(`/api/collections/${collectionId}/formulas?formulaId=${formulaId}`, { method: 'DELETE' }),
+        ? addToCollection({ collectionId, formulaId })
+        : removeFromCollection({ collectionId, formulaId }),
     onSuccess: (_d, v) => {
       qc.invalidateQueries({ queryKey: qk.collections })
       toast.success(v.action === 'add' ? 'Added to collection' : 'Removed from collection')
@@ -173,7 +193,7 @@ export function useUpdateRevisionChapter() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
-      api<RevisionChapter>(`/api/revision/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updateRevisionChapter({ id, ...body }),
     onMutate: async ({ id, ...body }) => {
       await qc.cancelQueries({ queryKey: qk.revision })
       const prev = qc.getQueryData<{ chapters: RevisionChapter[]; logs: RevisionLog[] }>(qk.revision)
@@ -199,7 +219,7 @@ export function useAddRevisionLog() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (body: { subject: string; chapter: string; kind?: string; detail?: string }) =>
-      api<RevisionLog>('/api/revision/log', { method: 'POST', body: JSON.stringify(body) }),
+      addRevisionLog(body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.revision })
       toast.success('Revision logged')
@@ -215,7 +235,7 @@ export function usePractice() {
 export function useCreatePractice() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: Record<string, unknown>) => api<PracticeEntry>('/api/practice', { method: 'POST', body: JSON.stringify(body) }),
+    mutationFn: (body: Record<string, unknown>) => createPractice(body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.practice })
       toast.success('Practice session logged')
@@ -227,7 +247,7 @@ export function useUpdatePractice() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
-      api<PracticeEntry>(`/api/practice/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updatePractice({ id, ...body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.practice })
       toast.success('Practice entry updated')
@@ -238,7 +258,7 @@ export function useUpdatePractice() {
 export function useDeletePractice() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/practice/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => deletePractice(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.practice })
       toast.success('Practice entry deleted')
@@ -254,7 +274,7 @@ export function useMistakes() {
 export function useCreateMistake() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: Record<string, unknown>) => api<Mistake>('/api/mistakes', { method: 'POST', body: JSON.stringify(body) }),
+    mutationFn: (body: Record<string, unknown>) => createMistake(body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.mistakes })
       toast.success('Mistake recorded')
@@ -266,7 +286,7 @@ export function useUpdateMistake() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
-      api<Mistake>(`/api/mistakes/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updateMistake({ id, ...body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.mistakes })
       toast.success('Mistake updated')
@@ -277,7 +297,7 @@ export function useUpdateMistake() {
 export function useDeleteMistake() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/mistakes/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => deleteMistake(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.mistakes })
       toast.success('Mistake deleted')
@@ -293,7 +313,7 @@ export function useGoals() {
 export function useCreateGoal() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: Record<string, unknown>) => api<Goal>('/api/goals', { method: 'POST', body: JSON.stringify(body) }),
+    mutationFn: (body: Record<string, unknown>) => createGoal(body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.goals })
       toast.success('Goal created')
@@ -305,7 +325,7 @@ export function useUpdateGoal() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
-      api<Goal>(`/api/goals/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updateGoal({ id, ...body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.goals })
     },
@@ -315,7 +335,7 @@ export function useUpdateGoal() {
 export function useDeleteGoal() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/goals/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => deleteGoal(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.goals })
       toast.success('Goal deleted')
@@ -332,9 +352,7 @@ export function useCreateSheet() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (payload: FormData | Record<string, unknown>) =>
-      payload instanceof FormData
-        ? uploadSheet<Sheet>(payload)
-        : api<Sheet>('/api/sheets', { method: 'POST', body: JSON.stringify(payload) }),
+      payload instanceof FormData ? uploadSheet<Sheet>(payload) : createNote(payload),
     onSuccess: (created) => {
       qc.invalidateQueries({ queryKey: qk.sheets })
       toast.success(created.kind === 'PDF' ? 'PDF uploaded' : 'Note saved')
@@ -346,7 +364,7 @@ export function useUpdateSheet() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string } & Record<string, unknown>) =>
-      api<Sheet>(`/api/sheets/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+      updateSheetAction({ id, ...body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.sheets })
       toast.success('Sheet updated')
@@ -357,7 +375,7 @@ export function useUpdateSheet() {
 export function useDeleteSheet() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => api<{ ok: boolean }>(`/api/sheets/${id}`, { method: 'DELETE' }),
+    mutationFn: (id: string) => deleteSheetAction(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.sheets })
       toast.success('Sheet deleted')

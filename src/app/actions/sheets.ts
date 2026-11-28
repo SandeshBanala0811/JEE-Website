@@ -1,0 +1,124 @@
+'use server'
+
+import { db } from '@/lib/db'
+import { ActionError, assertAuth, serialize, fail } from '@/lib/action-utils'
+import type { Sheet } from '@/lib/types'
+
+const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
+
+const SHEET_SELECT = {
+  id: true,
+  title: true,
+  subject: true,
+  chapter: true,
+  description: true,
+  kind: true,
+  fileName: true,
+  mimeType: true,
+  sizeBytes: true,
+  noteContent: true,
+  sortOrder: true,
+  createdAt: true,
+  updatedAt: true,
+} as const
+
+function normalizeSubject(v: unknown, fallback = 'GENERAL'): string {
+  return typeof v === 'string' && SHEET_SUBJECTS.includes(v) ? v : fallback
+}
+
+/**
+ * Mirrors the JSON branch of POST /api/sheets (short notes).
+ * PDF uploads stay on the API route (multipart) and are untouched.
+ */
+export async function createNote(body: Record<string, unknown>): Promise<Sheet> {
+  const session = await assertAuth()
+  try {
+    const title = typeof body.title === 'string' ? body.title.trim().slice(0, 160) : ''
+    if (!title) throw new ActionError('Give the note a title.')
+    const noteContent = typeof body.noteContent === 'string' ? body.noteContent.trim() : ''
+    if (!noteContent) throw new ActionError('Write some content for the note.')
+    if (noteContent.length > 60_000) throw new ActionError('Note is too long (60k character limit).')
+
+    const sheet = await db.sheet.create({
+      data: {
+        title,
+        subject: normalizeSubject(body.subject),
+        chapter:
+          typeof body.chapter === 'string' && body.chapter.trim() ? body.chapter.trim() : null,
+        description:
+          typeof body.description === 'string' && body.description.trim()
+            ? body.description.trim().slice(0, 300)
+            : null,
+        kind: 'NOTE',
+        sizeBytes: Buffer.byteLength(noteContent, 'utf8'),
+        noteContent,
+      },
+      select: SHEET_SELECT,
+    })
+    return serialize(sheet)
+  } catch (e) {
+    if (e instanceof ActionError) throw e
+    return fail(e)
+  }
+}
+
+/** Mirrors PATCH /api/sheets/[id] */
+export async function updateSheet(input: { id: string } & Record<string, unknown>): Promise<Sheet> {
+  await assertAuth()
+  const { id, ...body } = input
+  try {
+    const existing = await db.sheet.findUnique({ where: { id } })
+    if (!existing) throw new ActionError('Sheet not found')
+
+    const data: Record<string, unknown> = {
+      title:
+        typeof body.title === 'string' && body.title.trim()
+          ? body.title.trim().slice(0, 160)
+          : existing.title,
+      subject:
+        typeof body.subject === 'string' && SHEET_SUBJECTS.includes(body.subject)
+          ? body.subject
+          : existing.subject,
+      chapter:
+        body.chapter !== undefined
+          ? typeof body.chapter === 'string' && body.chapter.trim()
+            ? body.chapter.trim()
+            : null
+          : existing.chapter,
+      description:
+        body.description !== undefined
+          ? typeof body.description === 'string' && body.description.trim()
+            ? body.description.trim().slice(0, 300)
+            : null
+          : existing.description,
+    }
+
+    if (existing.kind === 'NOTE' && body.noteContent !== undefined) {
+      const noteContent = typeof body.noteContent === 'string' ? body.noteContent.trim() : ''
+      if (!noteContent) throw new ActionError('Note content cannot be empty.')
+      if (noteContent.length > 60_000) throw new ActionError('Note is too long (60k character limit).')
+      data.noteContent = noteContent
+      data.sizeBytes = Buffer.byteLength(noteContent, 'utf8')
+    }
+
+    const sheet = await db.sheet.update({ where: { id }, data, select: SHEET_SELECT })
+    return serialize(sheet)
+  } catch (e) {
+    if (e instanceof ActionError) throw e
+    return fail(e)
+  }
+}
+
+/** Mirrors DELETE /api/sheets/[id] */
+export async function deleteSheet(id: string): Promise<{ ok: true }> {
+  await assertAuth()
+  try {
+    const existing = await db.sheet.findUnique({ where: { id }, select: { id: true } })
+    if (!existing) throw new ActionError('Sheet not found')
+    await db.sheet.delete({ where: { id } })
+    return { ok: true }
+  } catch (e) {
+    if (e instanceof ActionError) throw e
+    return fail(e)
+  }
+}

@@ -1,9 +1,19 @@
-'use client'
-
-import { useRouter } from 'next/navigation'
-import { DashboardView } from '@/components/jee/views/dashboard'
+import { PrefetchBoundary } from '@/components/jee/prefetch-boundary'
+import { DashboardClient } from '@/components/jee/views/dashboard-client'
+import { qk } from '@/lib/api-client'
+import { getMockTests, getRevision, getGoals, getPractice } from '@/lib/server-data'
 
 export default function DashboardPage() {
-  const router = useRouter()
-  return <DashboardView onNavigate={(v) => router.push(`/${v}`)} />
+  return (
+    <PrefetchBoundary
+      tasks={[
+        { key: qk.mockTests, fetch: getMockTests },
+        { key: qk.revision, fetch: getRevision },
+        { key: qk.goals, fetch: getGoals },
+        { key: qk.practice, fetch: getPractice },
+      ]}
+    >
+      <DashboardClient />
+    </PrefetchBoundary>
+  )
 }
