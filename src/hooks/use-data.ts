@@ -380,7 +380,23 @@ export function useDeleteSheet() {
       qc.invalidateQueries({ queryKey: qk.sheets })
       toast.success(res.scope === 'all' ? 'Deleted for everyone' : 'Removed from your library')
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: async (e: Error, id: string) => {
+      // The write almost always landed before this fires — a common failure
+      // mode is the server action committing, then the RSC re-render that
+      // piggybacks on the action response dying mid-stream (server under
+      // memory pressure). Verify against a fresh fetch before crying wolf.
+      try {
+        const fresh = await qc.fetchQuery({ queryKey: [...qk.sheets, 'verify'], queryFn: fetchSheets })
+        qc.invalidateQueries({ queryKey: qk.sheets })
+        if (!fresh.sheets.some((s) => s.id === id)) {
+          toast.success('Removed from your library')
+          return
+        }
+      } catch {
+        /* verification fetch itself failed — the server is really unreachable */
+      }
+      toast.error(e.message)
+    },
   })
 }
 
