@@ -22,6 +22,7 @@ export interface Profile {
   id: string
   name: string
   username: string
+  role: 'USER' | 'ADMIN'
   examTarget: 'MAIN' | 'ADVANCED' | 'BOTH'
   examDateMain?: string | null
   examDateAdvanced?: string | null
@@ -127,6 +128,7 @@ export interface Sheet {
   fileName?: string | null
   sizeBytes: number
   noteContent?: string | null
+  uploaderId?: string | null
   createdAt: string
   updatedAt: string
 }

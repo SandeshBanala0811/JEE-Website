@@ -376,9 +376,9 @@ export function useDeleteSheet() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => deleteSheetAction(id),
-    onSuccess: () => {
+    onSuccess: (res: { ok: true; scope: 'all' | 'self' }) => {
       qc.invalidateQueries({ queryKey: qk.sheets })
-      toast.success('Sheet deleted')
+      toast.success(res.scope === 'all' ? 'Deleted for everyone' : 'Removed from your library')
     },
     onError: (e: Error) => toast.error(e.message),
   })

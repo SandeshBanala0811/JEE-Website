@@ -72,8 +72,22 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   try {
     const existing = await db.sheet.findUnique({ where: { id }, select: { id: true } })
     if (!existing) return notFound('Sheet not found')
-    await db.sheet.delete({ where: { id } })
-    return NextResponse.json({ ok: true })
+
+    const me = await db.user.findUnique({ where: { id: session.user!.id }, select: { role: true } })
+
+    // Admin deletes remove the sheet for EVERYONE (per-user states cascade away).
+    // Everyone else only hides it for themselves — the shared library is untouched.
+    if (me?.role === 'ADMIN') {
+      await db.sheet.delete({ where: { id } })
+      return NextResponse.json({ ok: true, scope: 'all' })
+    }
+
+    await db.sheetUserState.upsert({
+      where: { userId_sheetId: { userId: session.user!.id, sheetId: id } },
+      create: { userId: session.user!.id, sheetId: id, deleted: true },
+      update: { deleted: true },
+    })
+    return NextResponse.json({ ok: true, scope: 'self' })
   } catch (e) {
     console.error('DELETE sheet', e)
     return serverError()

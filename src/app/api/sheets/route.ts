@@ -16,6 +16,7 @@ const SHEET_SELECT = {
   mimeType: true,
   sizeBytes: true,
   noteContent: true,
+  uploaderId: true,
   sortOrder: true,
   createdAt: true,
   updatedAt: true,
@@ -41,12 +42,19 @@ export async function GET(req: Request) {
     if (subject) where.subject = subject
     if (kind) where.kind = kind
 
+    // Hide sheets this user personally deleted (non-admin delete = hide-for-self).
+    const hidden = await db.sheetUserState.findMany({
+      where: { userId: session.user!.id, deleted: true },
+      select: { sheetId: true },
+    })
+    const hiddenIds = new Set(hidden.map((h) => h.sheetId))
+
     const sheets = await db.sheet.findMany({
       where,
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
       select: SHEET_SELECT,
     })
-    return NextResponse.json({ sheets })
+    return NextResponse.json({ sheets: sheets.filter((s) => !hiddenIds.has(s.id)) })
   } catch (e) {
     console.error('GET sheets', e)
     return serverError()
@@ -88,6 +96,7 @@ export async function POST(req: Request) {
           mimeType: 'application/pdf',
           sizeBytes: file.size,
           data: bytes,
+          uploaderId: session.user!.id,
         },
         select: SHEET_SELECT,
       })
@@ -111,6 +120,7 @@ export async function POST(req: Request) {
         kind: 'NOTE',
         sizeBytes: Buffer.byteLength(noteContent, 'utf8'),
         noteContent,
+        uploaderId: session.user!.id,
       },
       select: SHEET_SELECT,
     })

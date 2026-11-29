@@ -13,6 +13,7 @@ model User {
   username         String    @unique
   name             String
   passwordHash     String
+  role             String    @default("USER") // USER | ADMIN — admin deletes remove content for everyone
   examTarget       String    @default("BOTH")
   examDateMain     DateTime?
   examDateAdvanced DateTime?
@@ -27,6 +28,7 @@ model User {
   practiceEntries  PracticeEntry[]
   mistakes         Mistake[]
   goals            Goal[]
+  sheetStates      SheetUserState[]
 }
 
 // Global formula library (seeded, shared across users)
@@ -209,11 +211,31 @@ model Sheet {
   sizeBytes   Int      @default(0)
   data        Bytes?   // PDF bytes (kind = PDF only)
   noteContent String?  // markdown-lite text, supports $...$ LaTeX (kind = NOTE only)
+  uploaderId  String?  // user who uploaded it; null = seeded/global content
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  userStates SheetUserState[]
+
   @@index([subject, kind])
+}
+
+/** Per-user visibility overrides for the shared Sheet library.
+ *  Non-admin deletes create a row with deleted=true (hidden only for that user);
+ *  admin deletes remove the Sheet row itself (states cascade away). */
+model SheetUserState {
+  id        String   @id @default(cuid())
+  userId    String
+  sheetId   String
+  deleted   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sheet Sheet @relation(fields: [sheetId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sheetId])
+  @@index([sheetId])
 }
 
 // Global library of Previous Year Question papers (PDFs) — shared, managed from the PYQs tab.

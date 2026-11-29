@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { useSheets, useCreateSheet, useUpdateSheet, useDeleteSheet } from '@/hooks/use-data'
+import { useSheets, useCreateSheet, useUpdateSheet, useDeleteSheet, useProfile } from '@/hooks/use-data'
 import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, fmtDate } from '@/components/jee/primitives'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -24,6 +24,8 @@ const SUBJECT_ORDER: Record<SheetSubject, number> = { PHYSICS: 0, CHEMISTRY: 1, 
 
 export function SheetsView() {
   const { data, isLoading } = useSheets()
+  const { data: profile } = useProfile()
+  const isAdmin = profile?.role === 'ADMIN'
   const sheets = data?.sheets ?? []
   const pdfs = useMemo(() => sheets.filter((s) => s.kind === 'PDF'), [sheets])
   const createSheet = useCreateSheet()
@@ -159,9 +161,13 @@ export function SheetsView() {
       <ConfirmDialog
         open={!!confirmDelete}
         onOpenChange={(v) => !v && setConfirmDelete(null)}
-        title="Delete this sheet?"
-        description={`"${confirmDelete?.title ?? ''}" will be permanently removed (the stored file is deleted too).`}
-        confirmLabel="Delete"
+        title={isAdmin ? 'Delete for everyone?' : 'Remove from your library?'}
+        description={
+          isAdmin
+            ? `"${confirmDelete?.title ?? ''}" will be permanently deleted for ALL users (the stored file too). This cannot be undone.`
+            : `"${confirmDelete?.title ?? ''}" will disappear from YOUR library only — other users still see it. Only an admin can delete it for everyone.`
+        }
+        confirmLabel={isAdmin ? 'Delete for all' : 'Remove for me'}
         onConfirm={() => {
           if (confirmDelete) deleteSheet.mutate(confirmDelete.id)
           setConfirmDelete(null)

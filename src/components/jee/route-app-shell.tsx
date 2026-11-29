@@ -118,7 +118,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
             <div className="mx-1 hidden h-5 w-px bg-border sm:block" />
             <div className="hidden sm:block">
-              <UserDropdown name={name} initials={initials} />
+              <UserDropdown name={name} initials={initials} role={profile?.role} />
             </div>
           </div>
         </header>

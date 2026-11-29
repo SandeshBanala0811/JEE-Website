@@ -41,6 +41,7 @@ const PROFILE_SELECT = {
   id: true,
   name: true,
   username: true,
+  role: true,
   examTarget: true,
   examDateMain: true,
   examDateAdvanced: true,
@@ -58,6 +59,7 @@ const SHEET_SELECT = {
   mimeType: true,
   sizeBytes: true,
   noteContent: true,
+  uploaderId: true,
   sortOrder: true,
   createdAt: true,
   updatedAt: true,
@@ -176,10 +178,16 @@ export async function getGoals(): Promise<Goal[]> {
 }
 
 export async function getSheets(): Promise<{ sheets: Sheet[] }> {
-  await authedUserId()
+  const userId = await authedUserId()
+  // Hide sheets this user personally deleted (non-admin delete = hide-for-self).
+  const hidden = await db.sheetUserState.findMany({
+    where: { userId, deleted: true },
+    select: { sheetId: true },
+  })
+  const hiddenIds = new Set(hidden.map((h) => h.sheetId))
   const sheets = await db.sheet.findMany({
     orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
     select: SHEET_SELECT,
   })
-  return json({ sheets })
+  return json({ sheets: sheets.filter((s) => !hiddenIds.has(s.id)) })
 }

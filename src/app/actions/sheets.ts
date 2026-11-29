@@ -17,6 +17,7 @@ const SHEET_SELECT = {
   mimeType: true,
   sizeBytes: true,
   noteContent: true,
+  uploaderId: true,
   sortOrder: true,
   createdAt: true,
   updatedAt: true,
@@ -52,6 +53,7 @@ export async function createNote(body: Record<string, unknown>): Promise<Sheet> 
         kind: 'NOTE',
         sizeBytes: Buffer.byteLength(noteContent, 'utf8'),
         noteContent,
+        uploaderId: session.user!.id,
       },
       select: SHEET_SELECT,
     })
@@ -109,14 +111,27 @@ export async function updateSheet(input: { id: string } & Record<string, unknown
   }
 }
 
-/** Mirrors DELETE /api/sheets/[id] */
-export async function deleteSheet(id: string): Promise<{ ok: true }> {
-  await assertAuth()
+/** Mirrors DELETE /api/sheets/[id]
+ *  Admin → hard delete (gone for everyone). Anyone else → hide for self only. */
+export async function deleteSheet(id: string): Promise<{ ok: true; scope: 'all' | 'self' }> {
+  const session = await assertAuth()
   try {
     const existing = await db.sheet.findUnique({ where: { id }, select: { id: true } })
     if (!existing) throw new ActionError('Sheet not found')
-    await db.sheet.delete({ where: { id } })
-    return { ok: true }
+
+    const me = await db.user.findUnique({ where: { id: session.user!.id }, select: { role: true } })
+
+    if (me?.role === 'ADMIN') {
+      await db.sheet.delete({ where: { id } })
+      return { ok: true, scope: 'all' }
+    }
+
+    await db.sheetUserState.upsert({
+      where: { userId_sheetId: { userId: session.user!.id, sheetId: id } },
+      create: { userId: session.user!.id, sheetId: id, deleted: true },
+      update: { deleted: true },
+    })
+    return { ok: true, scope: 'self' }
   } catch (e) {
     if (e instanceof ActionError) throw e
     return fail(e)

@@ -6,9 +6,20 @@ import { badRequest, serverError } from '@/lib/api-helpers'
 // 3-24 chars, starts with a letter/number; lowercase letters, digits, dot, underscore, hyphen
 const USERNAME_RE = /^[a-z0-9][a-z0-9._-]{2,23}$/
 
+/** Invite-only registration: set INVITE_CODE in the environment to open sign-ups.
+ *  When the variable is unset, registration is closed entirely (safe default in production). */
 export async function POST(req: Request) {
   try {
     const body = await req.json()
+    const INVITE_CODE = process.env.INVITE_CODE
+
+    if (!INVITE_CODE) {
+      return badRequest('Registration is closed. Ask the admin for an invite code.')
+    }
+    if (typeof body.inviteCode !== 'string' || body.inviteCode.trim() !== INVITE_CODE) {
+      return badRequest('Invalid invite code. Ask the admin for the current one.')
+    }
+
     const name = typeof body.name === 'string' ? body.name.trim() : ''
     const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : ''
     const password = typeof body.password === 'string' ? body.password : ''

@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { useSheets, useCreateSheet, useUpdateSheet, useDeleteSheet } from '@/hooks/use-data'
+import { useSheets, useCreateSheet, useUpdateSheet, useDeleteSheet, useProfile } from '@/hooks/use-data'
 import { SUBJECTS } from '@/lib/chapters'
 import { Latex } from '@/components/jee/latex'
 import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, fmtDate } from '@/components/jee/primitives'
@@ -67,6 +67,8 @@ function NoteContent({ text }: { text: string }) {
 
 export function NotesView() {
   const { data, isLoading } = useSheets()
+  const { data: profile } = useProfile()
+  const isAdmin = profile?.role === 'ADMIN'
   const sheets = data?.sheets ?? []
   const notes = useMemo(() => sheets.filter((s) => s.kind === 'NOTE'), [sheets])
   const createSheet = useCreateSheet()
@@ -285,9 +287,13 @@ export function NotesView() {
       <ConfirmDialog
         open={!!confirmDelete}
         onOpenChange={(v) => !v && setConfirmDelete(null)}
-        title={isFileNote(confirmDelete) ? 'Delete this notes PDF?' : 'Delete this note?'}
-        description={`"${confirmDelete?.title ?? ''}" will be permanently removed${isFileNote(confirmDelete) ? ' (the stored file is deleted too)' : ''}.`}
-        confirmLabel="Delete"
+        title={isAdmin ? 'Delete for everyone?' : 'Remove from your library?'}
+        description={
+          isAdmin
+            ? `"${confirmDelete?.title ?? ''}" will be permanently deleted for ALL users${isFileNote(confirmDelete) ? ' (the stored file is deleted too)' : ''}. This cannot be undone.`
+            : `"${confirmDelete?.title ?? ''}" will disappear from YOUR library only — other users still see it. Only an admin can delete it for everyone.`
+        }
+        confirmLabel={isAdmin ? 'Delete for all' : 'Remove for me'}
         onConfirm={() => {
           if (confirmDelete) deleteSheet.mutate(confirmDelete.id)
           setConfirmDelete(null)
