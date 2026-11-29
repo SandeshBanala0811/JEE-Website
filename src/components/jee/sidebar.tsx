@@ -27,6 +27,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { useMounted } from '@/hooks/use-mounted'
 
 const NAV: Array<{ section: string; items: Array<{ id: ViewId; label: string; icon: React.ComponentType<{ className?: string }> }> }> = [
   {
@@ -119,9 +120,14 @@ function NavLink({
 }
 
 function CountdownWidget() {
+  // Render nothing until mounted: the server and the first client render
+  // must agree on this subtree (it sits before radix id consumers), and the
+  // profile-conditional widget otherwise shifts hydration ids. It appears
+  // one frame after mount with the already-hydrated profile — no fetch.
+  const mounted = useMounted()
   const { data: profile } = useProfile()
   const exam = nextExam(profile)
-  if (!exam) return null
+  if (!mounted || !exam) return null
   return (
     <div className="mx-2 mb-2 rounded-lg border bg-secondary/40 p-3">
       <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">

@@ -9,6 +9,7 @@ import { CommandPalette } from '@/components/jee/command-palette'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
 import { UserDropdown } from '@/components/jee/user-menu'
 import { useProfile } from '@/hooks/use-data'
+import { useMounted } from '@/hooks/use-mounted'
 import { nextExam } from '@/lib/analytics'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
@@ -43,7 +44,10 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
   const meta = VIEW_TITLES[view] ?? VIEW_TITLES.dashboard
   const { data: profile } = useProfile()
-  const exam = nextExam(profile)
+  const mounted = useMounted()
+  // Gated until mounted so the server and the first client render agree on
+  // this conditional subtree (radix id consumers follow it in the header).
+  const exam = mounted ? nextExam(profile) : null
   const name = session?.user?.name ?? 'Student'
   const initials = name
     .split(' ')
