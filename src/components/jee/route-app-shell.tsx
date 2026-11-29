@@ -65,7 +65,18 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
         <header className="flex h-14 shrink-0 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur md:px-6">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Open navigation menu"
+                // Radix derives aria-controls from React's useId; under
+                // streaming SSR the generated value can differ between the
+                // server and the first client render (upstream issue, see
+                // radix-ui/primitives#3700). Attribute-only and cosmetic for
+                // a closed sheet — suppress the warning.
+                suppressHydrationWarning
+              >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>

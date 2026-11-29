@@ -106,7 +106,11 @@ function SheetTitle({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Title>) {
   return (
+    // Radix useId + streaming SSR can produce a different generated id on the
+    // server vs the client (upstream React canary issue, radix-ui/primitives
+    // #3700). Attribute-only for a closed sheet — suppress.
     <SheetPrimitive.Title
+      suppressHydrationWarning
       data-slot="sheet-title"
       className={cn("text-foreground font-semibold", className)}
       {...props}
@@ -120,6 +124,7 @@ function SheetDescription({
 }: React.ComponentProps<typeof SheetPrimitive.Description>) {
   return (
     <SheetPrimitive.Description
+      suppressHydrationWarning
       data-slot="sheet-description"
       className={cn("text-muted-foreground text-sm", className)}
       {...props}

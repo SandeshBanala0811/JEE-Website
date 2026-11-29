@@ -108,7 +108,12 @@ function DialogTitle({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
+    // Radix derives this element's id from React's useId; with streaming SSR
+    // the server and the client can disagree on the generated value (upstream
+    // React canary issue, see radix-ui/primitives#3700). The attribute is
+    // cosmetic for a closed dialog, so suppress the attribute-only warning.
     <DialogPrimitive.Title
+      suppressHydrationWarning
       data-slot="dialog-title"
       className={cn("text-lg leading-none font-semibold", className)}
       {...props}
@@ -122,6 +127,7 @@ function DialogDescription({
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
+      suppressHydrationWarning
       data-slot="dialog-description"
       className={cn("text-muted-foreground text-sm", className)}
       {...props}
