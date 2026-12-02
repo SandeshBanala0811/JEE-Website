@@ -106,8 +106,8 @@ export function AuthScreen() {
           </motion.div>
         </div>
         <div className="relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium tracking-wide text-[oklch(0.85_0.02_155)]">
-            <Sparkles className="size-3 text-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-50">
+            <Sparkles className="size-4 text-emerald-300" />
             Made By <span className="font-semibold text-emerald-300">Sandesh</span>
           </span>
           <p className="mt-3 text-xs text-[oklch(0.5_0.006_130)]">
@@ -121,6 +121,12 @@ export function AuthScreen() {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="w-full max-w-[400px]">
           <div className="mb-8 lg:hidden">
             <BrandMark />
+          </div>
+          <div className="mb-4 flex lg:hidden">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-sm font-semibold text-foreground">
+              <Sparkles className="size-4 text-primary" />
+              Made By <span className="font-bold text-primary">Sandesh</span>
+            </span>
           </div>
           <h2 className="text-xl font-semibold tracking-tight">Sign in to ApexJEE</h2>
           <p className="mt-1 text-sm text-muted-foreground">Your data stays in your account — always available after refresh.</p>
@@ -248,13 +254,6 @@ export function AuthScreen() {
           <div className="mt-8 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <ShieldCheck className="size-3.5" />
             Passwords are salted &amp; hashed. Data is stored per-account in a secure database.
-          </div>
-
-          <div className="mt-4 flex items-center justify-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1 text-[11px] font-medium tracking-wide text-muted-foreground">
-              <Sparkles className="size-3 text-primary" />
-              Made By <span className="font-semibold text-primary">Sandesh</span>
-            </span>
           </div>
         </motion.div>
       </div>

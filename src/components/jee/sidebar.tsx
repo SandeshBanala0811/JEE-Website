@@ -156,6 +156,7 @@ export function SidebarContent({
       <div className={cn('flex h-14 items-center border-b px-3', collapsed && 'justify-center px-0')}>
         <Logo compact={collapsed} />
       </div>
+      <MadeByTag collapsed={collapsed} />
       <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-3" aria-label="Main navigation">
         {NAV.map((group) => (
           <div key={group.section}>
@@ -171,7 +172,6 @@ export function SidebarContent({
         ))}
       </nav>
       {!collapsed && <CountdownWidget />}
-      <MadeByTag collapsed={collapsed} />
       <div className={cn('flex items-center gap-1 border-t p-2', collapsed && 'flex-col')}>
         <ThemeToggle />
         <CollapseButton />
@@ -180,15 +180,15 @@ export function SidebarContent({
   )
 }
 
-/** Small credit tag shown above the sidebar footer on every screen, for every user. */
+/** Creator credit below the sidebar logo. */
 function MadeByTag({ collapsed }: { collapsed: boolean }) {
   if (collapsed) {
     return (
-      <div className="mb-1.5 flex justify-center">
+      <div className="flex shrink-0 justify-center pt-2">
         <Tooltip>
           <TooltipTrigger asChild>
             <div
-              className="flex size-7 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-[11px] font-bold text-primary"
+              className="flex size-8 items-center justify-center rounded-lg border border-primary/40 bg-primary/15 text-sm font-bold text-primary"
               aria-label="Made By Sandesh"
             >
               S
@@ -202,10 +202,10 @@ function MadeByTag({ collapsed }: { collapsed: boolean }) {
     )
   }
   return (
-    <div className="mx-2 mb-2 flex items-center justify-center gap-1.5 rounded-lg border border-primary/20 bg-primary/5 px-2 py-1.5">
-      <Sparkles className="size-3 shrink-0 text-primary" />
-      <p className="truncate text-[10px] font-medium tracking-wide text-muted-foreground">
-        Made By <span className="font-semibold text-primary">Sandesh</span>
+    <div className="mx-3 mt-2 flex shrink-0 items-center justify-center gap-2 rounded-lg border border-primary/35 bg-primary/10 px-3 py-2">
+      <Sparkles className="size-4 shrink-0 text-primary" />
+      <p className="text-sm font-medium text-foreground">
+        Made By <span className="font-bold text-primary">Sandesh</span>
       </p>
     </div>
   )
