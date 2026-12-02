@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { requireAuth, unauthorized, serverError, badRequest } from '@/lib/api-helpers'
 import { PYQ_SELECT, normalizeSubject, normalizeExam, normalizeYear, MAX_PDF_BYTES } from '@/lib/pyq-helpers'
+import { isAdminUser, adminUserIds, visibleToViewer } from '@/lib/visibility'
 
 function str(v: FormDataEntryValue | null): string {
   return typeof v === 'string' ? v.trim() : ''
@@ -21,6 +22,13 @@ export async function GET(req: Request) {
     if (exam) where.exam = exam
     const yearNum = year ? Number.parseInt(year, 10) : Number.NaN
     if (Number.isFinite(yearNum)) where.year = yearNum
+
+    // Visibility: admins see the whole archive. Everyone else sees global
+    // content (no uploader), their own uploads, and papers uploaded by an
+    // admin (admins publish for everyone).
+    if (!(await isAdminUser(session.user!.id))) {
+      Object.assign(where, visibleToViewer(session.user!.id, await adminUserIds()))
+    }
 
     const pyqs = await db.pYQ.findMany({
       where,
@@ -61,6 +69,9 @@ export async function POST(req: Request) {
         mimeType: 'application/pdf',
         sizeBytes: file.size,
         data: bytes,
+        // Private uploads: the uploader is recorded; visibility (private vs
+        // published-for-everyone) is decided at read time by the uploader's role.
+        uploaderId: session.user!.id,
       },
       select: PYQ_SELECT,
     })

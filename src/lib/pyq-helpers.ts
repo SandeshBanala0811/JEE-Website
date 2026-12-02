@@ -14,6 +14,7 @@ export const PYQ_SELECT = {
   fileName: true,
   mimeType: true,
   sizeBytes: true,
+  uploaderId: true,
   sortOrder: true,
   createdAt: true,
   updatedAt: true,

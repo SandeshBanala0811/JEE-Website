@@ -6,7 +6,7 @@ import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, fmtDate
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Sheet, SheetSubject } from '@/lib/types'
-import { ALL_SUBJECT_FILTERS, SearchBox, SubjectChip, UploadDialog, PdfEditDialog, fmtBytes, type SubjectFilter } from '@/components/jee/views/sheets-shared'
+import { ALL_SUBJECT_FILTERS, SearchBox, SubjectChip, UploadDialog, PdfEditDialog, PrivateChip, fmtBytes, type SubjectFilter } from '@/components/jee/views/sheets-shared'
 import {
   FileText,
   FileStack,
@@ -26,6 +26,7 @@ export function SheetsView() {
   const { data, isLoading } = useSheets()
   const { data: profile } = useProfile()
   const isAdmin = profile?.role === 'ADMIN'
+  const myId = profile?.id
   const sheets = data?.sheets ?? []
   const pdfs = useMemo(() => sheets.filter((s) => s.kind === 'PDF'), [sheets])
   const createSheet = useCreateSheet()
@@ -39,6 +40,10 @@ export function SheetsView() {
   const [uploadOpen, setUploadOpen] = useState(false)
   const [pdfEditing, setPdfEditing] = useState<Sheet | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<Sheet | null>(null)
+
+  // Private uploads: a regular user's own upload is visible only to them.
+  const isMine = (s: Sheet) => !!s.uploaderId && s.uploaderId === myId
+  const canManage = (s: Sheet) => isAdmin || isMine(s)
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -64,7 +69,11 @@ export function SheetsView() {
     <div className="space-y-4">
       <PageHeader
         title="Sheets"
-        subtitle="Every formula sheet and booklet in one place — open PDFs in a new tab or download them."
+        subtitle={
+          isAdmin
+            ? 'Formula sheets and booklets — your uploads are published to every user of the library.'
+            : 'Formula sheets and booklets — your uploads stay private to your account; shared sheets come from admins.'
+        }
         actions={
           <Button onClick={() => setUploadOpen(true)} className="gap-1.5">
             <Upload className="size-4" /> Upload PDF
@@ -148,6 +157,8 @@ export function SheetsView() {
             <SheetCard
               key={s.id}
               sheet={s}
+              canEdit={canManage(s)}
+              privateToYou={!isAdmin && isMine(s)}
               onEdit={() => setPdfEditing(s)}
               onDelete={() => setConfirmDelete(s)}
             />
@@ -155,19 +166,27 @@ export function SheetsView() {
         </div>
       )}
 
-      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createSheet.mutate} pending={createSheet.isPending} kind="PDF" />
+      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createSheet.mutate} pending={createSheet.isPending} kind="PDF" isAdmin={isAdmin} />
       <PdfEditDialog sheet={pdfEditing} onClose={() => setPdfEditing(null)} onUpdate={updateSheet.mutate} pending={updateSheet.isPending} noun="sheet" />
 
       <ConfirmDialog
         open={!!confirmDelete}
         onOpenChange={(v) => !v && setConfirmDelete(null)}
-        title={isAdmin ? 'Delete for everyone?' : 'Remove from your library?'}
+        title={
+          isAdmin
+            ? 'Delete for everyone?'
+            : confirmDelete && isMine(confirmDelete)
+              ? 'Delete your upload?'
+              : 'Remove from your library?'
+        }
         description={
           isAdmin
             ? `"${confirmDelete?.title ?? ''}" will be permanently deleted for ALL users (the stored file too). This cannot be undone.`
-            : `"${confirmDelete?.title ?? ''}" will disappear from YOUR library only — other users still see it. Only an admin can delete it for everyone.`
+            : confirmDelete && isMine(confirmDelete)
+              ? `"${confirmDelete?.title ?? ''}" was visible only to you — it will be permanently deleted (the stored file too). This cannot be undone.`
+              : `"${confirmDelete?.title ?? ''}" will disappear from YOUR library only — other users still see it. Only an admin can delete it for everyone.`
         }
-        confirmLabel={isAdmin ? 'Delete for all' : 'Remove for me'}
+        confirmLabel={isAdmin ? 'Delete for all' : confirmDelete && isMine(confirmDelete) ? 'Delete' : 'Remove for me'}
         onConfirm={() => {
           if (confirmDelete) deleteSheet.mutate(confirmDelete.id)
           setConfirmDelete(null)
@@ -181,10 +200,14 @@ export function SheetsView() {
 
 function SheetCard({
   sheet,
+  canEdit,
+  privateToYou,
   onEdit,
   onDelete,
 }: {
   sheet: Sheet
+  canEdit: boolean
+  privateToYou: boolean
   onEdit: () => void
   onDelete: () => void
 }) {
@@ -207,16 +230,19 @@ function SheetCard({
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
             <SubjectChip subject={sheet.subject} />
             {sheet.chapter ? <span className="truncate">{sheet.chapter}</span> : null}
+            {privateToYou ? <PrivateChip /> : null}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
-          <button
-            onClick={onEdit}
-            className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
-            aria-label={`Edit ${sheet.title}`}
-          >
-            <Pencil className="size-3.5" />
-          </button>
+          {canEdit ? (
+            <button
+              onClick={onEdit}
+              className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
+              aria-label={`Edit ${sheet.title}`}
+            >
+              <Pencil className="size-3.5" />
+            </button>
+          ) : null}
           <button
             onClick={onDelete}
             className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-destructive/10 hover:text-destructive"

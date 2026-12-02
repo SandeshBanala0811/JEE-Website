@@ -198,7 +198,9 @@ model Goal {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-// Global library of formula sheets (PDFs) and short notes — shared, managed from the Sheets & Notes tab.
+// Library of formula sheets (PDFs) and short notes.
+// Visibility: seeded content (uploaderId null) and admin uploads are visible
+// to everyone; a regular user's uploads are visible only to that user.
 model Sheet {
   id          String   @id @default(cuid())
   title       String
@@ -211,7 +213,7 @@ model Sheet {
   sizeBytes   Int      @default(0)
   data        Bytes?   // PDF bytes (kind = PDF only)
   noteContent String?  // markdown-lite text, supports $...$ LaTeX (kind = NOTE only)
-  uploaderId  String?  // user who uploaded it; null = seeded/global content
+  uploaderId  String?  // who uploaded it; null = seeded/global, admin uploads are published to everyone
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -238,7 +240,9 @@ model SheetUserState {
   @@index([sheetId])
 }
 
-// Global library of Previous Year Question papers (PDFs) — shared, managed from the PYQs tab.
+// Library of Previous Year Question papers (PDFs) — managed from the PYQs tab.
+// Visibility: seeded content (uploaderId null) and admin uploads are visible
+// to everyone; a regular user's uploads are visible only to that user.
 model PYQ {
   id          String   @id @default(cuid())
   title       String
@@ -250,6 +254,7 @@ model PYQ {
   mimeType    String   @default("application/pdf")
   sizeBytes   Int      @default(0)
   data        Bytes?
+  uploaderId  String?  // who uploaded this paper; null = seeded/global content
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

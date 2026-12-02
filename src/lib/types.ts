@@ -145,6 +145,7 @@ export interface Pyq {
   fileName?: string | null
   mimeType: string
   sizeBytes: number
+  uploaderId?: string | null
   sortOrder: number
   createdAt: string
   updatedAt: string

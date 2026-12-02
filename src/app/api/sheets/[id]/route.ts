@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { requireAuth, unauthorized, serverError, notFound } from '@/lib/api-helpers'
+import { isAdminUser } from '@/lib/visibility'
 
 const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
 
@@ -27,6 +28,13 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   try {
     const existing = await db.sheet.findUnique({ where: { id } })
     if (!existing) return notFound('Sheet not found')
+
+    // Private uploads: only the uploader (or an admin) may edit a sheet.
+    // Global content (no uploader) is admin-managed.
+    if (!(await isAdminUser(session.user!.id)) && existing.uploaderId !== session.user!.id) {
+      return NextResponse.json({ error: 'Only the uploader or an admin can edit this.' }, { status: 403 })
+    }
+
     const body = (await req.json()) as Record<string, unknown>
 
     const data: Record<string, unknown> = {
@@ -70,14 +78,17 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   if (!session) return unauthorized()
   const { id } = await params
   try {
-    const existing = await db.sheet.findUnique({ where: { id }, select: { id: true } })
+    const existing = await db.sheet.findUnique({ where: { id }, select: { id: true, uploaderId: true } })
     if (!existing) return notFound('Sheet not found')
 
-    const me = await db.user.findUnique({ where: { id: session.user!.id }, select: { role: true } })
+    const isAdmin = await isAdminUser(session.user!.id)
+    const isOwner = existing.uploaderId === session.user!.id
 
     // Admin deletes remove the sheet for EVERYONE (per-user states cascade away).
-    // Everyone else only hides it for themselves — the shared library is untouched.
-    if (me?.role === 'ADMIN') {
+    // The owner deletes their own upload outright — it was only ever visible
+    // to them, so nobody else is affected. Everyone else only hides it for
+    // themselves — the shared library is untouched.
+    if (isAdmin || isOwner) {
       await db.sheet.delete({ where: { id } })
       return NextResponse.json({ ok: true, scope: 'all' })
     }

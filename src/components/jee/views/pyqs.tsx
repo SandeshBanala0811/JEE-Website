@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import { usePyqs, useCreatePyq, useUpdatePyq, useDeletePyq } from '@/hooks/use-data'
+import { usePyqs, useCreatePyq, useUpdatePyq, useDeletePyq, useProfile } from '@/hooks/use-data'
 import { SUBJECTS, SUBJECT_META } from '@/lib/chapters'
 import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, fmtDate } from '@/components/jee/primitives'
 import { Button } from '@/components/ui/button'
@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import type { Pyq, PyqExam, SheetSubject } from '@/lib/types'
+import { PrivateChip } from '@/components/jee/views/sheets-shared'
 import {
   Search,
   FileQuestion,
@@ -78,6 +79,9 @@ function fmtBytes(n: number): string {
 
 export function PYQsView() {
   const { data, isLoading } = usePyqs()
+  const { data: profile } = useProfile()
+  const isAdmin = profile?.role === 'ADMIN'
+  const myId = profile?.id
   const pyqs = data?.pyqs ?? []
   const createPyq = useCreatePyq()
   const updatePyq = useUpdatePyq()
@@ -92,6 +96,10 @@ export function PYQsView() {
   const [uploadOpen, setUploadOpen] = useState(false)
   const [editing, setEditing] = useState<Pyq | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<Pyq | null>(null)
+
+  // Private uploads: a regular user's own paper is visible only to them.
+  const isMine = (p: Pyq) => !!p.uploaderId && p.uploaderId === myId
+  const canManage = (p: Pyq) => isAdmin || isMine(p)
 
   const years = useMemo(() => {
     const set = new Set<number>()
@@ -131,7 +139,11 @@ export function PYQsView() {
     <div className="space-y-4">
       <PageHeader
         title="PYQs"
-        subtitle="Previous year question papers — open any paper in a new tab or download it. Upload once, available everywhere."
+        subtitle={
+          isAdmin
+            ? 'Previous year question papers — your uploads are published to every user of the archive.'
+            : 'Previous year question papers — your uploads stay private to your account; shared papers come from admins.'
+        }
         actions={
           <Button onClick={() => setUploadOpen(true)} className="gap-1.5">
             <Upload className="size-4" /> Upload paper
@@ -235,7 +247,7 @@ export function PYQsView() {
         <EmptyState
           icon={FileQuestion}
           title="No papers yet"
-          description="Build your PYQ archive — upload previous year question papers as PDFs. Every paper is stored safely in your database and can be opened in a new tab or downloaded anytime."
+          description="Build your PYQ archive — upload previous year question papers as PDFs. Your papers stay private to your account, stored safely in your database, ready to open or download anytime."
           action={
             <Button size="sm" onClick={() => setUploadOpen(true)} className="gap-1.5">
               <Upload className="size-3.5" /> Upload your first paper
@@ -268,6 +280,8 @@ export function PYQsView() {
             <PyqCard
               key={p.id}
               pyq={p}
+              canManage={canManage(p)}
+              privateToYou={!isAdmin && isMine(p)}
               onEdit={() => setEditing(p)}
               onDelete={() => setConfirmDelete(p)}
             />
@@ -275,14 +289,26 @@ export function PYQsView() {
         </div>
       )}
 
-      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createPyq.mutate} pending={createPyq.isPending} />
+      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createPyq.mutate} pending={createPyq.isPending} isAdmin={isAdmin} />
       <EditDialog pyq={editing} onClose={() => setEditing(null)} onUpdate={updatePyq.mutate} pending={updatePyq.isPending} />
 
       <ConfirmDialog
         open={!!confirmDelete}
         onOpenChange={(v) => !v && setConfirmDelete(null)}
-        title="Delete this paper?"
-        description={`"${confirmDelete?.title ?? ''}" will be permanently removed (the stored file is deleted too).`}
+        title={
+          isAdmin
+            ? 'Delete for everyone?'
+            : confirmDelete && isMine(confirmDelete)
+              ? 'Delete your paper?'
+              : 'Delete this paper?'
+        }
+        description={
+          isAdmin
+            ? `"${confirmDelete?.title ?? ''}" will be permanently removed for ALL users (the stored file is deleted too). This cannot be undone.`
+            : confirmDelete && isMine(confirmDelete)
+              ? `"${confirmDelete?.title ?? ''}" was visible only to you — it will be permanently deleted (the stored file is deleted too). This cannot be undone.`
+              : `"${confirmDelete?.title ?? ''}" will be permanently removed (the stored file is deleted too). This cannot be undone.`
+        }
         confirmLabel="Delete"
         onConfirm={() => {
           if (confirmDelete) deletePyq.mutate(confirmDelete.id)
@@ -295,7 +321,19 @@ export function PYQsView() {
 
 /* ---------------- card ---------------- */
 
-function PyqCard({ pyq, onEdit, onDelete }: { pyq: Pyq; onEdit: () => void; onDelete: () => void }) {
+function PyqCard({
+  pyq,
+  canManage,
+  privateToYou,
+  onEdit,
+  onDelete,
+}: {
+  pyq: Pyq
+  canManage: boolean
+  privateToYou: boolean
+  onEdit: () => void
+  onDelete: () => void
+}) {
   const fileUrl = `/api/pyqs/${pyq.id}/file`
   return (
     <div className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]">
@@ -315,23 +353,28 @@ function PyqCard({ pyq, onEdit, onDelete }: { pyq: Pyq; onEdit: () => void; onDe
                 <CalendarDays className="size-3" /> {pyq.year}
               </span>
             ) : null}
+            {privateToYou ? <PrivateChip /> : null}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
-          <button
-            onClick={onEdit}
-            className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
-            aria-label={`Edit ${pyq.title}`}
-          >
-            <Pencil className="size-3.5" />
-          </button>
-          <button
-            onClick={onDelete}
-            className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-destructive/10 hover:text-destructive"
-            aria-label={`Delete ${pyq.title}`}
-          >
-            <X className="size-3.5" />
-          </button>
+          {canManage ? (
+            <button
+              onClick={onEdit}
+              className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
+              aria-label={`Edit ${pyq.title}`}
+            >
+              <Pencil className="size-3.5" />
+            </button>
+          ) : null}
+          {canManage ? (
+            <button
+              onClick={onDelete}
+              className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-destructive/10 hover:text-destructive"
+              aria-label={`Delete ${pyq.title}`}
+            >
+              <X className="size-3.5" />
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -375,11 +418,13 @@ function UploadDialog({
   onOpenChange,
   onCreate,
   pending,
+  isAdmin = false,
 }: {
   open: boolean
   onOpenChange: (v: boolean) => void
   onCreate: (payload: FormData) => void
   pending: boolean
+  isAdmin?: boolean
 }) {
   const [file, setFile] = useState<File | null>(null)
   const [title, setTitle] = useState('')
@@ -445,7 +490,11 @@ function UploadDialog({
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Upload a question paper</DialogTitle>
-          <DialogDescription>PDFs are stored in your database. Open them in a new tab or download them anytime.</DialogDescription>
+          <DialogDescription>
+            {isAdmin
+              ? "PDFs are stored in your database and published to every user's archive (you are an admin)."
+              : 'PDFs are stored in your database and stay private to your account — other users cannot see them.'}
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-3.5">
           <div>

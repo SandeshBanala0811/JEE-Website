@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { requireAuth, unauthorized, serverError, badRequest } from '@/lib/api-helpers'
+import { isAdminUser, adminUserIds, visibleToViewer } from '@/lib/visibility'
 
 const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
 const MAX_PDF_BYTES = 50 * 1024 * 1024 // 50 MB
@@ -41,6 +42,13 @@ export async function GET(req: Request) {
     const where: Record<string, unknown> = {}
     if (subject) where.subject = subject
     if (kind) where.kind = kind
+
+    // Visibility: admins see the whole library. Everyone else sees global
+    // content (no uploader), their own uploads, and files uploaded by an
+    // admin (admins publish for everyone).
+    if (!(await isAdminUser(session.user!.id))) {
+      Object.assign(where, visibleToViewer(session.user!.id, await adminUserIds()))
+    }
 
     // Hide sheets this user personally deleted (non-admin delete = hide-for-self).
     const hidden = await db.sheetUserState.findMany({
@@ -96,6 +104,8 @@ export async function POST(req: Request) {
           mimeType: 'application/pdf',
           sizeBytes: file.size,
           data: bytes,
+          // Private uploads: the uploader is recorded; visibility (private vs
+          // published-for-everyone) is decided at read time by the uploader's role.
           uploaderId: session.user!.id,
         },
         select: SHEET_SELECT,

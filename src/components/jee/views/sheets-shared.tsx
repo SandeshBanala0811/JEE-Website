@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import type { Sheet, SheetSubject } from '@/lib/types'
-import { Search, FileText, Upload, X } from 'lucide-react'
+import { Search, FileText, Lock, Upload, X } from 'lucide-react'
 
 const MAX_PDF_MB = 50
 
@@ -47,6 +47,19 @@ export function SubjectChip({ subject }: { subject: SheetSubject }) {
   )
 }
 
+/** Badge for a file that is visible only to the current user (their own, non-admin upload). */
+export function PrivateChip() {
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full border border-muted-foreground/25 bg-muted/60 px-1.5 py-px text-[10px] font-medium text-muted-foreground"
+      title="Only you can see this file"
+    >
+      <Lock className="size-2.5" aria-hidden />
+      Private
+    </span>
+  )
+}
+
 export function fmtBytes(n: number): string {
   if (n < 1024) return `${n} B`
   if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`
@@ -70,12 +83,14 @@ export function UploadDialog({
   onCreate,
   pending,
   kind,
+  isAdmin = false,
 }: {
   open: boolean
   onOpenChange: (v: boolean) => void
   onCreate: (payload: FormData) => void
   pending: boolean
   kind: 'PDF' | 'NOTE'
+  isAdmin?: boolean
 }) {
   const [file, setFile] = useState<File | null>(null)
   const [title, setTitle] = useState('')
@@ -143,7 +158,11 @@ export function UploadDialog({
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{isNotes ? 'Upload a short notes PDF' : 'Upload a formula sheet'}</DialogTitle>
-          <DialogDescription>PDFs are stored in your database. Open them in a new tab or download them anytime.</DialogDescription>
+          <DialogDescription>
+            {isAdmin
+              ? "PDFs are stored in your database and published to every user's library (you are an admin). Open them in a new tab or download them anytime."
+              : 'PDFs are stored in your database and stay private to your account — other users cannot see them. Open them in a new tab or download them anytime.'}
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-3.5">
           <div>

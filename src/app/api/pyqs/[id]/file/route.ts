@@ -1,5 +1,6 @@
 import { db } from '@/lib/db'
 import { requireAuth, unauthorized, notFound, serverError } from '@/lib/api-helpers'
+import { isAdminUser, adminUserIds, canViewFile } from '@/lib/visibility'
 
 // Streams the stored PYQ PDF bytes. Open in a browser tab (inline) or download
 // (attachment) — the browser's own PDF viewer handles rendering.
@@ -10,9 +11,18 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   try {
     const pyq = await db.pYQ.findUnique({
       where: { id },
-      select: { data: true, fileName: true, mimeType: true, title: true },
+      select: { data: true, fileName: true, mimeType: true, title: true, uploaderId: true },
     })
     if (!pyq?.data) return notFound('File not found')
+
+    // Private uploads: only the uploader, admins, and files published by an
+    // admin may stream the file. 404 (not 403) so existence isn't leaked.
+    if (!(await isAdminUser(session.user!.id))) {
+      const adminSet = new Set(await adminUserIds())
+      if (!canViewFile(pyq.uploaderId ?? null, session.user!.id, adminSet)) {
+        return notFound('File not found')
+      }
+    }
 
     const download = new URL(req.url).searchParams.get('download') === '1'
     const name = pyq.fileName || `${pyq.title.replace(/[\\/:*?"<>|]/g, '_')}.pdf`

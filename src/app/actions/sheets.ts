@@ -30,6 +30,8 @@ function normalizeSubject(v: unknown, fallback = 'GENERAL'): string {
 /**
  * Mirrors the JSON branch of POST /api/sheets (short notes).
  * PDF uploads stay on the API route (multipart) and are untouched.
+ * The uploader is recorded; visibility (private vs published) is decided at
+ * read time by the uploader's role — admin uploads are published to everyone.
  */
 export async function createNote(body: Record<string, unknown>): Promise<Sheet> {
   const session = await assertAuth()
@@ -66,11 +68,18 @@ export async function createNote(body: Record<string, unknown>): Promise<Sheet> 
 
 /** Mirrors PATCH /api/sheets/[id] */
 export async function updateSheet(input: { id: string } & Record<string, unknown>): Promise<Sheet> {
-  await assertAuth()
+  const session = await assertAuth()
   const { id, ...body } = input
   try {
     const existing = await db.sheet.findUnique({ where: { id } })
     if (!existing) throw new ActionError('Sheet not found')
+
+    // Private uploads: only the uploader (or an admin) may edit a sheet.
+    // Global content (no uploader) is admin-managed.
+    const me = await db.user.findUnique({ where: { id: session.user!.id }, select: { role: true } })
+    if (me?.role !== 'ADMIN' && existing.uploaderId !== session.user!.id) {
+      throw new ActionError('Only the uploader or an admin can edit this.')
+    }
 
     const data: Record<string, unknown> = {
       title:
@@ -112,16 +121,18 @@ export async function updateSheet(input: { id: string } & Record<string, unknown
 }
 
 /** Mirrors DELETE /api/sheets/[id]
- *  Admin → hard delete (gone for everyone). Anyone else → hide for self only. */
+ *  Admin → hard delete (gone for everyone). The owner → their upload was only
+ *  ever visible to them, so delete it outright. Anyone else → hide for self only. */
 export async function deleteSheet(id: string): Promise<{ ok: true; scope: 'all' | 'self' }> {
   const session = await assertAuth()
   try {
-    const existing = await db.sheet.findUnique({ where: { id }, select: { id: true } })
+    const existing = await db.sheet.findUnique({ where: { id }, select: { id: true, uploaderId: true } })
     if (!existing) throw new ActionError('Sheet not found')
 
     const me = await db.user.findUnique({ where: { id: session.user!.id }, select: { role: true } })
+    const isOwner = existing.uploaderId === session.user!.id
 
-    if (me?.role === 'ADMIN') {
+    if (me?.role === 'ADMIN' || isOwner) {
       await db.sheet.delete({ where: { id } })
       return { ok: true, scope: 'all' }
     }

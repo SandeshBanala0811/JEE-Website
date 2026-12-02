@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import type { Sheet, SheetSubject } from '@/lib/types'
-import { ALL_SUBJECT_FILTERS, SearchBox, SubjectChip, UploadDialog, PdfEditDialog, chapterOptions, subjectMeta, fmtBytes } from '@/components/jee/views/sheets-shared'
+import { ALL_SUBJECT_FILTERS, SearchBox, SubjectChip, UploadDialog, PdfEditDialog, PrivateChip, chapterOptions, subjectMeta, fmtBytes } from '@/components/jee/views/sheets-shared'
 import {
   Search,
   FileText,
@@ -69,6 +69,7 @@ export function NotesView() {
   const { data, isLoading } = useSheets()
   const { data: profile } = useProfile()
   const isAdmin = profile?.role === 'ADMIN'
+  const myId = profile?.id
   const sheets = data?.sheets ?? []
   const notes = useMemo(() => sheets.filter((s) => s.kind === 'NOTE'), [sheets])
   const createSheet = useCreateSheet()
@@ -85,6 +86,10 @@ export function NotesView() {
   const [pdfEditing, setPdfEditing] = useState<Sheet | null>(null)
   const [viewing, setViewing] = useState<Sheet | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<Sheet | null>(null)
+
+  // Private uploads: a regular user's own note is visible only to them.
+  const isMine = (s: Sheet) => !!s.uploaderId && s.uploaderId === myId
+  const canManage = (s: Sheet) => isAdmin || isMine(s)
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -118,7 +123,11 @@ export function NotesView() {
     <div className="space-y-4">
       <PageHeader
         title="Short Notes"
-        subtitle="Quick-revision short notes — upload PDFs or write your own with LaTeX support."
+        subtitle={
+          isAdmin
+            ? 'Quick-revision short notes — your uploads are published to every user of the library.'
+            : 'Quick-revision short notes with LaTeX support — your notes stay private to your account; shared notes come from admins.'
+        }
         actions={
           <>
             <Button variant="outline" onClick={() => setNoteDialog({ mode: 'create' })} className="gap-1.5">
@@ -190,7 +199,7 @@ export function NotesView() {
         <EmptyState
           icon={NotebookPen}
           title="No short notes yet"
-          description="Upload a short notes PDF, or write a quick revision note — everything lives here and is stored safely in your database."
+          description="Upload a short notes PDF, or write a quick revision note — your notes are private to your account and stored safely in your database."
           action={
             <div className="flex gap-2">
               <Button size="sm" onClick={() => setUploadOpen(true)} className="gap-1.5">
@@ -227,6 +236,8 @@ export function NotesView() {
             <NoteCard
               key={s.id}
               sheet={s}
+              canEdit={canManage(s)}
+              privateToYou={!isAdmin && isMine(s)}
               onView={() => setViewing(s)}
               onEdit={() => {
                 if (isFileNote(s)) setPdfEditing(s)
@@ -238,7 +249,7 @@ export function NotesView() {
         </div>
       )}
 
-      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createSheet.mutate} pending={createSheet.isPending} kind="NOTE" />
+      <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} onCreate={createSheet.mutate} pending={createSheet.isPending} kind="NOTE" isAdmin={isAdmin} />
       <NoteDialog dialog={noteDialog} onClose={() => setNoteDialog(null)} onCreate={createSheet.mutate} onUpdate={updateSheet.mutate} pending={createSheet.isPending || updateSheet.isPending} />
       <PdfEditDialog sheet={pdfEditing} onClose={() => setPdfEditing(null)} onUpdate={updateSheet.mutate} pending={updateSheet.isPending} noun="note" />
 
@@ -253,6 +264,7 @@ export function NotesView() {
                     <DialogTitle className="text-left">{viewing.title}</DialogTitle>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                       <SubjectChip subject={viewing.subject} />
+                      {!isAdmin && isMine(viewing) ? <PrivateChip /> : null}
                       {viewing.chapter ? <span>{viewing.chapter}</span> : null}
                       <span>· updated {fmtDate(viewing.updatedAt)}</span>
                     </div>
@@ -264,17 +276,19 @@ export function NotesView() {
                 <NoteContent text={viewing.noteContent ?? ''} />
               </div>
               <DialogFooter className="gap-2">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    const s = viewing
-                    setViewing(null)
-                    setNoteDialog({ mode: 'edit', sheet: s })
-                  }}
-                  className="gap-1.5"
-                >
-                  <NotebookPen className="size-4" /> Edit note
-                </Button>
+                {canManage(viewing) ? (
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      const s = viewing
+                      setViewing(null)
+                      setNoteDialog({ mode: 'edit', sheet: s })
+                    }}
+                    className="gap-1.5"
+                  >
+                    <NotebookPen className="size-4" /> Edit note
+                  </Button>
+                ) : null}
                 <Button variant="secondary" onClick={() => setViewing(null)}>
                   Close
                 </Button>
@@ -287,13 +301,21 @@ export function NotesView() {
       <ConfirmDialog
         open={!!confirmDelete}
         onOpenChange={(v) => !v && setConfirmDelete(null)}
-        title={isAdmin ? 'Delete for everyone?' : 'Remove from your library?'}
+        title={
+          isAdmin
+            ? 'Delete for everyone?'
+            : confirmDelete && isMine(confirmDelete)
+              ? 'Delete your note?'
+              : 'Remove from your library?'
+        }
         description={
           isAdmin
             ? `"${confirmDelete?.title ?? ''}" will be permanently deleted for ALL users${isFileNote(confirmDelete) ? ' (the stored file is deleted too)' : ''}. This cannot be undone.`
-            : `"${confirmDelete?.title ?? ''}" will disappear from YOUR library only — other users still see it. Only an admin can delete it for everyone.`
+            : confirmDelete && isMine(confirmDelete)
+              ? `"${confirmDelete?.title ?? ''}" was visible only to you — it will be permanently deleted${isFileNote(confirmDelete) ? ' (the stored file is deleted too)' : ''}. This cannot be undone.`
+              : `"${confirmDelete?.title ?? ''}" will disappear from YOUR library only — other users still see it. Only an admin can delete it for everyone.`
         }
-        confirmLabel={isAdmin ? 'Delete for all' : 'Remove for me'}
+        confirmLabel={isAdmin ? 'Delete for all' : confirmDelete && isMine(confirmDelete) ? 'Delete' : 'Remove for me'}
         onConfirm={() => {
           if (confirmDelete) deleteSheet.mutate(confirmDelete.id)
           setConfirmDelete(null)
@@ -307,11 +329,15 @@ export function NotesView() {
 
 function NoteCard({
   sheet,
+  canEdit,
+  privateToYou,
   onView,
   onEdit,
   onDelete,
 }: {
   sheet: Sheet
+  canEdit: boolean
+  privateToYou: boolean
   onView: () => void
   onEdit: () => void
   onDelete: () => void
@@ -338,16 +364,19 @@ function NoteCard({
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
             <SubjectChip subject={sheet.subject} />
             {sheet.chapter ? <span className="truncate">{sheet.chapter}</span> : null}
+            {privateToYou ? <PrivateChip /> : null}
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
-          <button
-            onClick={onEdit}
-            className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
-            aria-label={`Edit ${sheet.title}`}
-          >
-            <Pencil className="size-3.5" />
-          </button>
+          {canEdit ? (
+            <button
+              onClick={onEdit}
+              className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-accent hover:text-foreground"
+              aria-label={`Edit ${sheet.title}`}
+            >
+              <Pencil className="size-3.5" />
+            </button>
+          ) : null}
           <button
             onClick={onDelete}
             className="rounded-md p-1.5 text-muted-foreground/60 transition-colors hover:bg-destructive/10 hover:text-destructive"
