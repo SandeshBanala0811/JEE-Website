@@ -95,7 +95,7 @@ export function AuthScreen() {
             ].map((f) => (
               <div key={f.title} className="flex gap-3">
                 <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                  <f.icon className="size-4 text-[#c0281b]" />
+                  <f.icon className="size-4 text-[#d63829]" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-[oklch(0.93_0.002_120)]">{f.title}</p>
@@ -107,7 +107,7 @@ export function AuthScreen() {
         </div>
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm font-semibold text-neutral-100">
-            <Sparkles className="size-4 text-[#c0281b]" />
+            <Sparkles className="size-4 text-[#d63829]" />
             Made By <span className="font-semibold text-[#e34c38]">Sandesh</span>
           </span>
           <p className="mt-3 text-xs text-[oklch(0.5_0.006_130)]">
@@ -266,12 +266,12 @@ function BrandMark() {
     <div className="flex items-center gap-2.5">
       <div className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 shadow-inner">
         <svg viewBox="0 0 32 32" className="size-5">
-          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#c0281b" />
+          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#d63829" />
         </svg>
       </div>
       <div>
         <p className="font-display text-[15px] font-semibold tracking-tight text-[oklch(0.95_0.002_120)]">
-          Apex<span className="text-[#c0281b]">JEE</span>
+          Apex<span className="text-[#d63829]">JEE</span>
         </p>
         <p className="text-[11px] text-[oklch(0.58_0.006_130)]">JEE Command Centre</p>
       </div>
