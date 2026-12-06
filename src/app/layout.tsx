@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "All-in-one JEE Main & Advanced preparation dashboard: formula hub, mock test tracking, analytics, revision planner, practice logs and mistake book.",
   icons: {
     icon: "data:image/svg+xml," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#101010"/><path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#e85454"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#101010"/><path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#c45b60"/></svg>'
     ),
   },
 };

@@ -105,7 +105,7 @@ function NavLink({
       aria-current={active ? 'page' : undefined}
     >
       {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary" />}
-      <item.icon className={cn('size-[17px] shrink-0 text-primary/75', active && 'text-primary')} />
+      <item.icon className={cn('size-[17px] shrink-0 text-primary/90', active && 'text-primary')} />
       {!collapsed && <span className="truncate">{item.label}</span>}
     </button>
   )
