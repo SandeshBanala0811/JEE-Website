@@ -223,7 +223,7 @@ export function MockTestsView() {
               <div className="flex flex-wrap items-center gap-2">
                 <Select value={filterType} onValueChange={(v) => setFilterType(v as typeof filterType)}>
                   <SelectTrigger className="h-8 w-[130px] text-xs" aria-label="Filter by exam type">
-                    <Filter className="size-3.5 text-muted-foreground" />
+                    <Filter className="size-3.5 text-primary" />
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

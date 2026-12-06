@@ -167,7 +167,7 @@ export function MistakesView() {
       <SectionCard contentClass="p-0" title="Mistake log" subtitle={`${visible.length} of ${mistakes.length} entries`} actions={
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-primary" />
             <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search…" className="h-8 w-36 pl-8 text-xs" />
           </div>
           <Select value={fSubject} onValueChange={(v) => setFSubject(v as 'ALL' | Subject)}>

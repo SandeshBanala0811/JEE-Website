@@ -197,7 +197,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-14 text-center', className)}>
-      <div className="mb-3 rounded-xl border bg-secondary/50 p-3 text-muted-foreground">
+      <div className="mb-3 rounded-xl border border-primary/25 bg-primary/[0.035] p-3 text-primary">
         <Icon className="size-6" />
       </div>
       <h3 className="text-sm font-semibold">{title}</h3>

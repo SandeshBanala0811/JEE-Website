@@ -351,7 +351,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
               </div>
             ) : activeGoals.length === 0 ? (
               <div className="flex flex-col items-center gap-2 py-3 text-center">
-                <Target className="size-5 text-muted-foreground/60" />
+                <Target className="size-5 text-primary" />
                 <p className="text-xs text-muted-foreground">No active goals. Plan your week in the Goals section.</p>
               </div>
             ) : (
