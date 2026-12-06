@@ -57,12 +57,12 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
     .toUpperCase()
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="apex-workspace flex h-dvh overflow-hidden">
       <Sidebar view={view} onSelect={navigate} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
-        <header className="flex h-14 shrink-0 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur md:px-6">
+        <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-background/75 px-4 backdrop-blur md:px-6">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button
@@ -90,7 +90,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
           </Sheet>
 
           <div className="min-w-0">
-            <h1 className="truncate text-sm font-semibold tracking-tight md:text-[15px]">{meta.title}</h1>
+            <h1 className="truncate font-display text-sm font-semibold tracking-tight md:text-[15px]">{meta.title}</h1>
             <p className="hidden truncate text-xs text-muted-foreground sm:block">{meta.subtitle}</p>
           </div>
 
@@ -105,10 +105,11 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
             <button
               onClick={() => setPaletteOpen(true)}
-              className="group flex h-8 items-center gap-2 rounded-lg border bg-secondary/40 px-2.5 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+              aria-label="Open command palette"
+              className="group flex h-9 min-w-0 items-center gap-2 rounded-lg border bg-secondary/60 px-3 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
             >
-              <Search className="size-3.5" />
-              <span className="hidden sm:inline">Search…</span>
+              <Search className="size-3.5 text-primary" />
+              <span className="hidden sm:inline">Search or jump to…</span>
               <kbd className="hidden items-center gap-0.5 rounded border bg-background px-1 font-mono text-[10px] sm:flex">
                 <CommandIcon className="size-2.5" />K
               </kbd>
@@ -125,7 +126,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
         {/* Page content */}
         <main id="main-scroll" className="flex-1 overflow-y-auto scroll-smooth">
-          <div className="mx-auto w-full max-w-[1200px] p-4 pb-16 md:p-6">{children}</div>
+          <div className="mx-auto w-full max-w-[1440px] p-4 pb-16 md:p-6 xl:p-8">{children}</div>
         </main>
       </div>
 

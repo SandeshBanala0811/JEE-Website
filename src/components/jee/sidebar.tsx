@@ -23,6 +23,7 @@ import {
   ChevronsLeft,
   Flame,
   Sparkles,
+  Search,
 } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
@@ -66,16 +67,16 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5 overflow-hidden">
       <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-secondary/60 shadow-inner">
-        <svg viewBox="0 0 32 32" className="size-[18px]">
-          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#10b981" />
+        <svg viewBox="0 0 32 32" className="size-[18px] text-primary">
+          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="currentColor" />
         </svg>
       </div>
       {!compact && (
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold tracking-tight">
+          <p className="truncate font-display text-lg font-bold tracking-tight">
             Apex<span className="text-primary">JEE</span>
           </p>
-          <p className="truncate text-[10px] leading-tight text-muted-foreground">JEE Command Centre</p>
+          <p className="truncate text-[10px] leading-tight text-muted-foreground">STUDY WORKSPACE</p>
         </div>
       )}
     </div>
@@ -97,14 +98,14 @@ function NavLink({
     <button
       onClick={onSelect}
       className={cn(
-        'group relative flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors',
-        active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+        'group relative flex h-9 w-full items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-[13px] font-medium transition-colors duration-150',
+        active ? 'border-primary/30 bg-accent text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
         collapsed && 'justify-center px-0'
       )}
       aria-current={active ? 'page' : undefined}
     >
       {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary" />}
-      <item.icon className={cn('size-[17px] shrink-0', active && 'text-primary')} />
+      <item.icon className={cn('size-[17px] shrink-0 text-primary/75', active && 'text-primary')} />
       {!collapsed && <span className="truncate">{item.label}</span>}
     </button>
   )
@@ -135,7 +136,7 @@ function CountdownWidget() {
         Next exam
       </div>
       <p className="mt-1 truncate text-xs font-medium text-foreground/80">{exam.label}</p>
-      <p className="tabular mt-0.5 text-lg font-semibold tracking-tight text-primary">
+      <p className="tabular font-metric mt-0.5 text-lg font-semibold tracking-tight text-primary">
         {exam.days} <span className="text-xs font-medium text-muted-foreground">days left</span>
       </p>
     </div>
@@ -151,6 +152,7 @@ export function SidebarContent({
   onSelect: (v: ViewId) => void
   collapsed: boolean
 }) {
+  const openPalette = useUiStore((s) => s.setPaletteOpen)
   return (
     <div className="flex h-full flex-col">
       <div className={cn('flex h-14 items-center border-b px-3', collapsed && 'justify-center px-0')}>
@@ -171,6 +173,15 @@ export function SidebarContent({
           </div>
         ))}
       </nav>
+      {!collapsed && (
+        <div className="mx-2 mb-2 hidden border-t pt-2 lg:block">
+          <button onClick={() => openPalette(true)} className="flex w-full items-center gap-2 rounded-lg border bg-secondary/50 px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground" aria-label="Quick search">
+            <Search className="size-4 text-primary" />
+            <span className="flex-1 text-left">Quick search</span>
+            <kbd className="font-mono text-[10px] text-primary">Ctrl K</kbd>
+          </button>
+        </div>
+      )}
       {!collapsed && <CountdownWidget />}
       <div className={cn('flex items-center gap-1 border-t p-2', collapsed && 'flex-col')}>
         <ThemeToggle />

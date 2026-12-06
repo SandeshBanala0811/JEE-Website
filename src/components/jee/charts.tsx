@@ -28,7 +28,7 @@ const SUBJECT_COLORS: Record<string, string> = {
   math: SUBJECT_META.MATHEMATICS.color,
 }
 
-export const CHART_ACCENT = '#10b981'
+export const CHART_ACCENT = 'var(--chart-1)'
 export const CHART_ACCENT_2 = '#f59e0b'
 export const CHART_VIOLET = '#8b5cf6'
 export const CHART_ROSE = '#f43f5e'
@@ -73,15 +73,15 @@ function ChartTip({ active, payload, label, formatter }: {
 }
 
 const axisProps = {
-  stroke: 'hsl(var(--muted-foreground))',
+  stroke: 'var(--muted-foreground)',
   strokeOpacity: 0.35,
   tickLine: false,
   axisLine: false,
-  tick: { fontSize: 11, fill: 'hsl(var(--muted-foreground))' },
+  tick: { fontSize: 11, fill: 'var(--muted-foreground)' },
 } as const
 
 function GridPlain() {
-  return <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+  return <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
 }
 
 /* ---------- score progression (overall area) ---------- */
@@ -98,7 +98,7 @@ export function ScoreAreaChart({ data, height = 260 }: { data: TestPoint[]; heig
         <GridPlain />
         <XAxis dataKey="label" {...axisProps} />
         <YAxis {...axisProps} domain={[0, (max: number) => Math.max(50, Math.ceil((max * 1.15) / 50) * 50)]} />
-        <Tooltip content={<ChartTip />} cursor={{ stroke: 'hsl(var(--border))' }} />
+        <Tooltip content={<ChartTip />} cursor={{ stroke: 'var(--border)' }} />
         <Area
           type="monotone"
           dataKey="total"
@@ -128,7 +128,7 @@ export function SubjectLineChart({
         <GridPlain />
         <XAxis dataKey="label" {...axisProps} />
         <YAxis {...axisProps} domain={[0, (max: number) => Math.max(50, Math.ceil(max * 1.15 / 20) * 20)]} />
-        <Tooltip content={<ChartTip />} cursor={{ stroke: 'hsl(var(--border))' }} />
+        <Tooltip content={<ChartTip />} cursor={{ stroke: 'var(--border)' }} />
         <Line type="monotone" dataKey="physics" name="Physics" stroke={SUBJECT_COLORS.physics} strokeWidth={2} dot={{ r: 2.2, strokeWidth: 0 }} activeDot={{ r: 4 }} />
         <Line type="monotone" dataKey="chemistry" name="Chemistry" stroke={SUBJECT_COLORS.chemistry} strokeWidth={2} dot={{ r: 2.2, strokeWidth: 0 }} activeDot={{ r: 4 }} />
         <Line type="monotone" dataKey="math" name="Mathematics" stroke={SUBJECT_COLORS.math} strokeWidth={2} dot={{ r: 2.2, strokeWidth: 0 }} activeDot={{ r: 4 }} />
@@ -145,7 +145,7 @@ export function AccuracyLineChart({ data, height = 220 }: { data: TestPoint[]; h
         <GridPlain />
         <XAxis dataKey="label" {...axisProps} />
         <YAxis {...axisProps} domain={[0, 100]} unit="%" />
-        <Tooltip content={<ChartTip />} cursor={{ stroke: 'hsl(var(--border))' }} />
+        <Tooltip content={<ChartTip />} cursor={{ stroke: 'var(--border)' }} />
         <Line type="monotone" dataKey="accuracy" name="Accuracy" stroke={CHART_ACCENT_2} strokeWidth={2.2} dot={{ r: 2.5, fill: CHART_ACCENT_2, strokeWidth: 0 }} activeDot={{ r: 4.5 }} />
       </LineChart>
     </ResponsiveContainer>
@@ -168,7 +168,7 @@ export function ComparisonBarChart({
         <YAxis {...axisProps} />
         <Tooltip
           content={<ChartTip />}
-          cursor={{ fill: 'hsl(var(--muted))', fillOpacity: 0.4 }}
+          cursor={{ fill: 'var(--muted)', fillOpacity: 0.4 }}
         />
         <Bar dataKey="total" name="Score" radius={[4, 4, 0, 0]} maxBarSize={26}>
           {data.map((d, i) => (
@@ -194,10 +194,10 @@ export function SubjectBarH({
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, left: 8, bottom: 0 }} barCategoryGap="26%">
         <XAxis type="number" hide domain={[0, max ?? 'dataMax']} />
-        <YAxis type="category" dataKey="label" width={88} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }} />
+        <YAxis type="category" dataKey="label" width={88} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--muted-foreground)' }} />
         <Tooltip
           content={<ChartTip />}
-          cursor={{ fill: 'hsl(var(--muted))', fillOpacity: 0.4 }}
+          cursor={{ fill: 'var(--muted)', fillOpacity: 0.4 }}
         />
         <Bar dataKey="value" name="Avg score" radius={[0, 5, 5, 0]} maxBarSize={18}>
           {data.map((d, i) => (
@@ -272,11 +272,11 @@ export function ChapterAccuracyChart({
           width={150}
           tickLine={false}
           axisLine={false}
-          tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }}
+          tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }}
         />
         <Tooltip
           content={<ChartTip />}
-          cursor={{ fill: 'hsl(var(--muted))', fillOpacity: 0.4 }}
+          cursor={{ fill: 'var(--muted)', fillOpacity: 0.4 }}
         />
         <Bar dataKey="accuracy" name="Accuracy" radius={[0, 4, 4, 0]} maxBarSize={14}>
           {data.map((d, i) => (

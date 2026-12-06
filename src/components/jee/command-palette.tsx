@@ -84,8 +84,8 @@ export function CommandPalette({ onNavigate }: { onNavigate: (v: ViewId) => void
   }
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-xl">
-      <CommandInput placeholder="Search formulas, mock tests, pages..." value={query} onValueChange={setQuery} />
+    <CommandDialog open={open} onOpenChange={setOpen} className="border-primary/20 sm:max-w-xl">
+      <CommandInput placeholder="Search chapters, formulas, pages or actions…" value={query} onValueChange={setQuery} />
       <CommandList className="max-h-[420px]">
         <CommandEmpty>{q ? 'No matches found.' : 'Start typing to search.'}</CommandEmpty>
         <CommandGroup heading="Quick actions">
@@ -106,7 +106,7 @@ export function CommandPalette({ onNavigate }: { onNavigate: (v: ViewId) => void
         <CommandGroup heading="Navigate">
           {NAV_ITEMS.map((item) => (
             <CommandItem key={item.id} onSelect={() => go(item.id)}>
-              <item.icon className="size-4" /> {item.label}
+              <item.icon className="size-4 text-primary" /> {item.label}
             </CommandItem>
           ))}
         </CommandGroup>

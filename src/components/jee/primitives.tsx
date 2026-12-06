@@ -36,8 +36,8 @@ export function PageHeader({
   return (
     <div className={cn('flex flex-wrap items-start justify-between gap-3 pb-1', className)}>
       <div className="min-w-0">
-        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h1>
-        {subtitle ? <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p> : null}
+        <h1 className="font-display text-xl font-semibold tracking-tight md:text-2xl">{title}</h1>
+        {subtitle ? <p className="mt-0.5 font-reading text-sm text-muted-foreground">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
@@ -74,7 +74,7 @@ export function StatCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: [0.21, 0.87, 0.37, 1] }}
       className={cn(
-        'group relative overflow-hidden rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)] md:p-5',
+        'apex-panel group relative overflow-hidden rounded-xl border bg-card p-4 md:p-5',
         className
       )}
     >
@@ -83,13 +83,13 @@ export function StatCard({
         <div className="min-w-0">
           <p className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
           <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="tabular text-2xl font-semibold tracking-tight md:text-[1.7rem]">{value}</span>
+            <span className="tabular font-metric text-2xl font-semibold tracking-tight md:text-[1.7rem]">{value}</span>
             {suffix ? <span className="text-sm font-medium text-muted-foreground">{suffix}</span> : null}
           </div>
           {sub ? <div className="mt-1 text-xs text-muted-foreground">{sub}</div> : null}
         </div>
         {Icon ? (
-          <div className={cn('rounded-lg border bg-secondary/60 p-2 text-secondary-foreground transition-colors', iconClass)}>
+          <div className={cn('rounded-lg border border-primary/25 bg-primary/10 p-2 text-primary transition-colors', iconClass)}>
             <Icon className="size-4" />
           </div>
         ) : null}
@@ -336,11 +336,11 @@ export function SectionCard({
   contentClass?: string
 }) {
   return (
-    <div className={cn('rounded-xl border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06)]', className)}>
+    <div className={cn('apex-panel rounded-xl border bg-card', className)}>
       {title ? (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3 md:px-5">
           <div>
-            <h2 className="text-sm font-semibold tracking-tight">{title}</h2>
+            <h2 className="font-display text-sm font-semibold tracking-tight">{title}</h2>
             {subtitle ? <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p> : null}
           </div>
           {actions ? <div className="flex items-center gap-2">{actions}</div> : null}

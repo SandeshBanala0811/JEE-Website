@@ -22,6 +22,10 @@ import {
   ArrowUpRight,
   CalendarDays,
   BookOpenCheck,
+  BookOpen,
+  FunctionSquare,
+  PencilLine,
+  ArrowRight,
 } from 'lucide-react'
 
 export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
@@ -53,10 +57,10 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
       {/* Greeting strip */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-lg font-semibold tracking-tight md:text-xl">
+          <p className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
             {greeting}, {firstName}
           </p>
-          <p className="mt-0.5 text-sm text-muted-foreground">
+          <p className="mt-1 font-reading text-sm text-muted-foreground">
             {tl
               ? 'Loading your preparation snapshot…'
               : tests.length
@@ -85,6 +89,31 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         </div>
       </div>
 
+      {/* Study workspace: real routes, no simulated progress or AI data. */}
+      <section className="apex-hero overflow-hidden rounded-2xl border px-5 py-6 sm:px-7 sm:py-8">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Your study workspace</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Your next breakthrough starts with understanding.</h2>
+            <p className="mt-3 font-reading text-sm leading-relaxed text-muted-foreground">Review a concept, practise a question, or revisit what you've learnt. One focused step at a time.</p>
+          </div>
+          <Button onClick={() => onNavigate('notes')} className="gap-2" size="lg">Continue studying <ArrowRight className="size-4" /></Button>
+        </div>
+        <div className="mt-6 grid gap-2 sm:grid-cols-3">
+          {([
+            { title: 'Short notes', subtitle: 'Review key concepts', icon: BookOpen, view: 'notes' },
+            { title: 'Formula hub', subtitle: 'Find a formula or result', icon: FunctionSquare, view: 'formulas' },
+            { title: 'Practice', subtitle: 'Work through your next set', icon: PencilLine, view: 'practice' },
+          ] as const).map(({ title, subtitle, icon: Icon, view }) => (
+            <button key={view} onClick={() => onNavigate(view)} className="group flex min-w-0 items-center gap-3 rounded-xl border bg-card/70 p-3 text-left transition-colors duration-150 hover:border-primary/40 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary"><Icon className="size-4" /></span>
+              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="block text-xs text-muted-foreground">{subtitle}</span></span>
+              <ArrowRight className="size-4 shrink-0 text-primary transition-transform motion-safe:group-hover:translate-x-0.5" />
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* Stat cards */}
       {tl ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -110,7 +139,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             value={stats.latestTotal}
             suffix={`/ ${stats.latest ? stats.latest.maxPerSubject * 3 : 300}`}
             icon={Activity}
-            iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10"
             trend={stats.latestDelta}
             trendLabel={`vs previous · ${stats.latest ? fmtDate(stats.latest.date) : ''}`}
           />
@@ -119,7 +147,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             value={stats.bestTotal}
             suffix={`/ ${stats.best ? stats.best.maxPerSubject * 3 : 300}`}
             icon={Trophy}
-            iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10"
             sub={stats.best ? `${stats.best.name} · ${fmtDate(stats.best.date)}` : undefined}
           />
           <StatCard
@@ -127,7 +154,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             value={stats.avgTotal}
             suffix={`/ 300`}
             icon={Gauge}
-            iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10"
             sub={`Average ${stats.avgPercent}% across ${stats.count} tests`}
           >
             <div className="-mb-1 mt-2">
@@ -139,7 +165,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             value={stats.overallAccuracy}
             suffix="%"
             icon={ClipboardList}
-            iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10"
             sub={`${stats.totalCorrect}/${stats.totalQuestionsAttempted} questions correct`}
           />
         </div>
@@ -154,7 +179,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             className="lg:col-span-2"
             actions={
               <Link
-                href="#/analytics"
+                href="/analytics"
                 onClick={(e) => {
                   e.preventDefault()
                   onNavigate('analytics')
@@ -206,7 +231,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+              className="apex-panel rounded-xl border bg-card p-4"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -221,7 +246,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="tabular text-lg font-semibold leading-none">{pct}%</p>
+                  <p className="tabular font-metric text-lg font-semibold leading-none">{pct}%</p>
                   <p className="text-[10px] text-muted-foreground">revised</p>
                 </div>
               </div>

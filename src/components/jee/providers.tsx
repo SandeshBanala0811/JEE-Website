@@ -5,6 +5,7 @@ import { SessionProvider } from 'next-auth/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider } from 'next-themes'
 import { Toaster } from 'sonner'
+import { MotionConfig } from 'framer-motion'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -25,7 +26,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <SessionProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <TooltipProvider delayDuration={250}>{children}</TooltipProvider>
+          <MotionConfig reducedMotion="user">
+            <TooltipProvider delayDuration={250}>{children}</TooltipProvider>
+          </MotionConfig>
           <Toaster position="bottom-right" richColors closeButton />
         </ThemeProvider>
       </QueryClientProvider>

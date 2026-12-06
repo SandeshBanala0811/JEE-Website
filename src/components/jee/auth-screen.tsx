@@ -60,7 +60,7 @@ export function AuthScreen() {
       {/* Brand panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden border-r bg-[oklch(0.168_0.003_140)] p-10 lg:flex dark:bg-[oklch(0.168_0.003_140)]">
         <div className="bg-grid-faint absolute inset-0" />
-        <div className="absolute -left-24 top-1/3 size-[420px] rounded-full bg-emerald-500/15 blur-[120px]" />
+        <div className="absolute -left-24 top-1/3 size-[420px] rounded-full bg-red-500/15 blur-[120px]" />
         <div className="absolute -bottom-32 -right-16 size-[380px] rounded-full bg-amber-500/10 blur-[110px]" />
         <div className="relative">
           <BrandMark />
@@ -70,7 +70,7 @@ export function AuthScreen() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-3xl font-semibold leading-tight tracking-tight text-[oklch(0.95_0.002_120)]"
+            className="font-display text-3xl font-semibold leading-tight tracking-tight text-[oklch(0.95_0.002_120)]"
           >
             The command centre for serious JEE aspirants.
           </motion.h1>
@@ -95,7 +95,7 @@ export function AuthScreen() {
             ].map((f) => (
               <div key={f.title} className="flex gap-3">
                 <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                  <f.icon className="size-4 text-emerald-400" />
+                  <f.icon className="size-4 text-red-400" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-[oklch(0.93_0.002_120)]">{f.title}</p>
@@ -106,9 +106,9 @@ export function AuthScreen() {
           </motion.div>
         </div>
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-50">
-            <Sparkles className="size-4 text-emerald-300" />
-            Made By <span className="font-semibold text-emerald-300">Sandesh</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-red-400/45 bg-red-400/15 px-4 py-2 text-sm font-semibold text-red-50">
+            <Sparkles className="size-4 text-red-300" />
+            Made By <span className="font-semibold text-red-300">Sandesh</span>
           </span>
           <p className="mt-3 text-xs text-[oklch(0.5_0.006_130)]">
             Built for JEE Main &amp; Advanced aspirants · Physics · Chemistry · Mathematics
@@ -266,12 +266,12 @@ function BrandMark() {
     <div className="flex items-center gap-2.5">
       <div className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 shadow-inner">
         <svg viewBox="0 0 32 32" className="size-5">
-          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#10b981" />
+          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#e85454" />
         </svg>
       </div>
       <div>
-        <p className="text-[15px] font-semibold tracking-tight text-[oklch(0.95_0.002_120)]">
-          Apex<span className="text-emerald-400">JEE</span>
+        <p className="font-display text-[15px] font-semibold tracking-tight text-[oklch(0.95_0.002_120)]">
+          Apex<span className="text-red-400">JEE</span>
         </p>
         <p className="text-[11px] text-[oklch(0.58_0.006_130)]">JEE Command Centre</p>
       </div>
