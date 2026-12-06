@@ -60,7 +60,7 @@ export function AuthScreen() {
       {/* Brand panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden border-r bg-[#0c0c0c] p-10 lg:flex dark:bg-[#0c0c0c]">
         <div className="bg-grid-faint absolute inset-0" />
-        <div className="absolute -left-24 top-1/3 size-[420px] rounded-full bg-red-200/[0.015] blur-[120px]" />
+        <div className="absolute -left-24 top-1/3 size-[420px] rounded-full bg-[#f3ad9f]/[0.015] blur-[120px]" />
         <div className="absolute -bottom-32 -right-16 size-[380px] rounded-full bg-amber-500/10 blur-[110px]" />
         <div className="relative">
           <BrandMark />
@@ -95,7 +95,7 @@ export function AuthScreen() {
             ].map((f) => (
               <div key={f.title} className="flex gap-3">
                 <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                  <f.icon className="size-4 text-[#c45b60]" />
+                  <f.icon className="size-4 text-[#c0281b]" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-[oklch(0.93_0.002_120)]">{f.title}</p>
@@ -107,8 +107,8 @@ export function AuthScreen() {
         </div>
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm font-semibold text-neutral-100">
-            <Sparkles className="size-4 text-[#c45b60]" />
-            Made By <span className="font-semibold text-[#c45b60]">Sandesh</span>
+            <Sparkles className="size-4 text-[#c0281b]" />
+            Made By <span className="font-semibold text-[#e34c38]">Sandesh</span>
           </span>
           <p className="mt-3 text-xs text-[oklch(0.5_0.006_130)]">
             Built for JEE Main &amp; Advanced aspirants · Physics · Chemistry · Mathematics
@@ -266,12 +266,12 @@ function BrandMark() {
     <div className="flex items-center gap-2.5">
       <div className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 shadow-inner">
         <svg viewBox="0 0 32 32" className="size-5">
-          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#c45b60" />
+          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#c0281b" />
         </svg>
       </div>
       <div>
         <p className="font-display text-[15px] font-semibold tracking-tight text-[oklch(0.95_0.002_120)]">
-          Apex<span className="text-[#c45b60]">JEE</span>
+          Apex<span className="text-[#c0281b]">JEE</span>
         </p>
         <p className="text-[11px] text-[oklch(0.58_0.006_130)]">JEE Command Centre</p>
       </div>

@@ -41,7 +41,7 @@ export function AnalyticsView() {
   if (isLoading) {
     return (
       <div className="space-y-5">
-        <PageHeader title={<>Performance <span className="text-primary">Analytics</span></>} subtitle="Loading your data…" />
+        <PageHeader title={<>Performance <span className="text-brand-red">Analytics</span></>} subtitle="Loading your data…" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <BlockSkeleton key={i} className="h-28" />
@@ -55,7 +55,7 @@ export function AnalyticsView() {
   if (tests.length === 0) {
     return (
       <div className="space-y-5">
-        <PageHeader title={<>Performance <span className="text-primary">Analytics</span></>} subtitle="Deep-dive into every mock and subject" />
+        <PageHeader title={<>Performance <span className="text-brand-red">Analytics</span></>} subtitle="Deep-dive into every mock and subject" />
         <EmptyState
           icon={BarChart3}
           title="Analytics unlock with mock data"
@@ -71,7 +71,7 @@ export function AnalyticsView() {
   return (
     <div className="space-y-5">
       <PageHeader
-        title={<>Performance <span className="text-primary">Analytics</span></>}
+        title={<>Performance <span className="text-brand-red">Analytics</span></>}
         subtitle="Everything updates automatically as you add, edit or delete mock tests."
       />
 

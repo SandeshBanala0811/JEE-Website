@@ -74,7 +74,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       {!compact && (
         <div className="min-w-0">
           <p className="truncate font-display text-lg font-bold tracking-tight">
-            Apex<span className="text-primary">JEE</span>
+            Apex<span className="text-brand-red">JEE</span>
           </p>
           <p className="truncate text-[10px] leading-tight text-muted-foreground">STUDY WORKSPACE</p>
         </div>
@@ -105,7 +105,7 @@ function NavLink({
       aria-current={active ? 'page' : undefined}
     >
       {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary" />}
-      <item.icon className={cn('size-[17px] shrink-0 text-primary/90', active && 'text-primary')} />
+      <item.icon className={cn('size-[17px] shrink-0 text-brand-red', active && 'text-brand-red')} />
       {!collapsed && <span className="truncate">{item.label}</span>}
     </button>
   )
