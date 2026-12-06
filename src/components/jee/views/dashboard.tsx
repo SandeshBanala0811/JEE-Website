@@ -1,10 +1,10 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { useMockTests, useProfile, useRevision, useGoals, usePractice } from '@/hooks/use-data'
-import { computeOverallStats, computeRevisionStats, computeGoalStats, computePracticeStats, nextExam, daysUntil } from '@/lib/analytics'
+import { useMockTests, useProfile, useRevision, useGoals, usePractice, useMistakes } from '@/hooks/use-data'
+import { computeOverallStats, computeRevisionStats, computeGoalStats, computePracticeStats, computeMistakeStats, nextExam, daysUntil } from '@/lib/analytics'
 import { StatCard, SectionCard, ProgressBar, EmptyState, StatSkeleton, fmtDate, ExamTypeBadge } from '@/components/jee/primitives'
 import { ScoreAreaChart, SubjectBarH, Sparkline, subjectColor } from '@/components/jee/charts'
 import { Button } from '@/components/ui/button'
@@ -34,19 +34,73 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
   const { data: revData, isLoading: rl } = useRevision()
   const { data: goals = [], isLoading: gl } = useGoals()
   const { data: practice = [] } = usePractice()
+  const { data: mistakes = [] } = useMistakes()
 
   const stats = useMemo(() => computeOverallStats(tests), [tests])
   const revStats = useMemo(() => computeRevisionStats(revData?.chapters ?? []), [revData])
   const goalStats = useMemo(() => computeGoalStats(goals), [goals])
   const prStats = useMemo(() => computePracticeStats(practice), [practice])
   const exam = nextExam(profile)
+  const [trendExam, setTrendExam] = useState('all')
+  const [trendRange, setTrendRange] = useState('all')
+  const trendStart = new Date()
+  trendStart.setHours(0, 0, 0, 0)
+  trendStart.setDate(trendStart.getDate() - Number(trendRange) + 1)
+  const trendPoints = stats.points.filter((point) =>
+    (trendExam === 'all' || point.examType === trendExam)
+    && (trendRange === 'all' || new Date(point.date) >= trendStart))
 
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
   const firstName = (profile?.name ?? 'Student').split(' ')[0]
 
   const activeGoals = goalStats.active.slice(0, 4)
+  const weakest = prStats.chapters
+    .filter((chapter) => chapter.attempted > 0 && chapter.accuracy < 100)
+    .sort((a, b) => a.accuracy - b.accuracy || b.attempted - a.attempted)[0]
+  const openMistakes = computeMistakeStats(mistakes.filter((mistake) => mistake.status === 'OPEN')).byChapter[0]
+  const dueRevision = (revData?.chapters ?? [])
+    .filter((chapter) => chapter.targetDate && (daysUntil(chapter.targetDate) ?? 1) <= 0)
+    .sort((a, b) => (a.targetDate ?? '').localeCompare(b.targetDate ?? ''))[0]
+  const suggestions = [
+    {
+      view: 'practice',
+      icon: PencilLine,
+      title: weakest ? `Practise ${weakest.chapter}` : 'Log a practice session',
+      reason: weakest
+        ? `${weakest.accuracy}% accuracy across ${weakest.attempted} attempted questions.`
+        : 'Practice logs show which chapters need another pass.',
+    },
+    {
+      view: 'mistakes',
+      icon: BookOpenCheck,
+      title: openMistakes ? `Review ${openMistakes.chapter} mistakes` : 'Open your mistake book',
+      reason: openMistakes
+        ? `${openMistakes.count} unresolved ${openMistakes.count === 1 ? 'mistake' : 'mistakes'} in this chapter.`
+        : 'Save the reasoning you want to revisit after practice.',
+    },
+    {
+      view: 'revision',
+      icon: RefreshCcw,
+      title: dueRevision ? `Revise ${dueRevision.chapter}` : 'Check your revision plan',
+      reason: dueRevision && dueRevision.targetDate
+        ? `Revision target ${fmtDate(dueRevision.targetDate)}.`
+        : 'Choose a chapter and set its next revision date.',
+    },
+  ] as const
   const recentTests = [...tests].slice(0, 5)
+  const today = new Date()
+  const studyWeek = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(today)
+    date.setDate(today.getDate() - 6 + index)
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+    const count = practice.filter((entry) => entry.date.startsWith(key)).length
+      + tests.filter((test) => test.date.startsWith(key)).length
+      + (revData?.logs ?? []).filter((log) => log.kind !== 'TARGET' && log.date.startsWith(key)).length
+    return { key, day: date.toLocaleDateString('en', { weekday: 'short' }), count }
+  })
+  const busiestDay = studyWeek.reduce<(typeof studyWeek)[number] | undefined>(
+    (best, day) => day.count > (best?.count ?? 0) ? day : best, undefined)
   const sparkData = stats.points.map((p) => ({ v: p.total }))
 
   const subjectOf = (s: 'physics' | 'chemistry' | 'math') =>
@@ -54,6 +108,22 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
   return (
     <div className="space-y-5">
+      <SectionCard title="Next up">
+        <div className="grid gap-2 sm:grid-cols-3">
+          {suggestions.map(({ view, icon: Icon, title, reason }, index) => (
+            <Link key={view} href={`/${view}`}
+              className={cn('group flex min-w-0 items-center gap-3 rounded-xl border bg-card p-3 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                index === 0 && 'border-primary/30 shadow-[0_0_16px_rgba(255,45,61,0.12)]')}>
+              <Icon className={cn('size-4 shrink-0', index === 0 ? 'text-primary' : 'text-muted-foreground')} aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">{title}</span>
+                <span className="block text-xs text-muted-foreground">{reason}</span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </SectionCard>
       {/* Greeting strip */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -89,7 +159,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         </div>
       </div>
 
-      {/* Study workspace: real routes, no simulated progress or AI data. */}
+      {/* Study workspace */}
       <section className="apex-hero overflow-hidden rounded-2xl border px-5 py-6 sm:px-7 sm:py-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-xl">
@@ -116,8 +186,8 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
       {/* Stat cards */}
       {tl ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+          {[0, 1, 2, 3, 4].map((i) => (
             <StatSkeleton key={i} />
           ))}
         </div>
@@ -133,7 +203,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <StatCard
             label="Latest score"
             value={stats.latestTotal}
@@ -152,7 +222,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           <StatCard
             label="Average score"
             value={stats.avgTotal}
-            suffix={`/ 300`}
             icon={Gauge}
             sub={`Average ${stats.avgPercent}% across ${stats.count} tests`}
           >
@@ -161,21 +230,40 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             </div>
           </StatCard>
           <StatCard
-            label="Overall accuracy"
-            value={stats.overallAccuracy}
-            suffix="%"
+            label="Mocks attempted"
+            value={stats.count}
             icon={ClipboardList}
-            sub={`${stats.totalCorrect}/${stats.totalQuestionsAttempted} questions correct`}
+          />
+          <StatCard
+            label="Overall accuracy"
+            value={stats.totalQuestionsAttempted ? stats.overallAccuracy : '—'}
+            suffix={stats.totalQuestionsAttempted ? '%' : undefined}
+            icon={ClipboardList}
+            sub={stats.totalQuestionsAttempted ? `${stats.totalCorrect}/${stats.totalQuestionsAttempted} questions correct` : 'Add question counts to a mock'}
           />
         </div>
       )}
+
+      <SectionCard title="Study activity" subtitle="Practice, mocks and revision logged over the past seven days">
+        <ul className="grid grid-cols-7 gap-1.5 sm:gap-2">
+          {studyWeek.map(({ key, day, count }) => (
+            <li key={key} aria-label={`${day}, ${count} ${count === 1 ? 'activity' : 'activities'}`} className="text-center">
+              <div className={cn('grid min-h-9 place-items-center rounded-lg border font-metric text-xs',
+                key === busiestDay?.key ? 'border-primary/40 bg-primary/10 text-primary' : count ? 'bg-muted text-foreground' : 'text-muted-foreground')}>
+                {count}
+              </div>
+              <span className="mt-1 block text-[11px] text-muted-foreground">{day}</span>
+            </li>
+          ))}
+        </ul>
+      </SectionCard>
 
       {/* Progression + subject mix */}
       {tests.length > 0 && (
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           <SectionCard
             title="Score progression"
-            subtitle="Total marks in every mock"
+            subtitle="Total marks per mock"
             className="lg:col-span-2"
             actions={
               <Link
@@ -190,7 +278,21 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
               </Link>
             }
           >
-            <ScoreAreaChart data={stats.points} />
+            <div className="mb-4 flex flex-wrap gap-2">
+              <select aria-label="Exam type" value={trendExam} onChange={(event) => setTrendExam(event.target.value)} className="rounded-lg border bg-background px-2 py-1 text-sm">
+                <option value="all">All exams</option>
+                <option value="MAIN">JEE Main</option>
+                <option value="ADVANCED">JEE Advanced</option>
+              </select>
+              <select aria-label="Date range" value={trendRange} onChange={(event) => setTrendRange(event.target.value)} className="rounded-lg border bg-background px-2 py-1 text-sm">
+                <option value="all">All time</option>
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </div>
+            {trendPoints.length ? <ScoreAreaChart data={trendPoints} /> : (
+              <p className="py-12 text-center text-sm text-muted-foreground">No mocks match these filters. Try a wider date range or another exam.</p>
+            )}
           </SectionCard>
 
           <SectionCard title="Subject-wise average" subtitle="Mean marks per subject">

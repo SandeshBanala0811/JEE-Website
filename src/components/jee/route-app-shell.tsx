@@ -12,8 +12,16 @@ import { useProfile } from '@/hooks/use-data'
 import { useMounted } from '@/hooks/use-mounted'
 import { nextExam } from '@/lib/analytics'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { Button } from '@/components/ui/button'
-import { Menu, Search, Command as CommandIcon, CalendarClock } from 'lucide-react'
+
+import { Menu, Search, Command as CommandIcon, CalendarClock, House, BookOpen, PencilLine, ClipboardList } from 'lucide-react'
+import Link from 'next/link'
+
+const mobileTabs = [
+  { view: 'dashboard', label: 'Home', icon: House, views: ['dashboard'] },
+  { view: 'notes', label: 'Resources', icon: BookOpen, views: ['notes', 'sheets', 'formulas', 'pyqs'] },
+  { view: 'practice', label: 'Practice', icon: PencilLine, views: ['practice'] },
+  { view: 'mock-tests', label: 'Mocks', icon: ClipboardList, views: ['mock-tests'] },
+] as const
 
 // Route-based app shell used by the (app) route group. It renders the
 // chrome (sidebar, topbar, command palette) in a layout so it persists
@@ -24,6 +32,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const setPaletteOpen = useUiStore((s) => s.setPaletteOpen)
+  const requestDialog = useUiStore((s) => s.requestDialog)
 
   const view = (pathname.split('/')[1] || 'dashboard') as ViewId
 
@@ -41,6 +50,22 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
     const main = document.getElementById('main-scroll')
     if (main) main.scrollTo({ top: 0 })
   }, [pathname])
+
+  useEffect(() => {
+    function quickLog(event: KeyboardEvent) {
+      const target = event.target
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+          event.key.toLowerCase() !== 'n' ||
+          (target instanceof Element && target.closest('input, textarea, select, [contenteditable], [role="textbox"], [role="dialog"], [role="alertdialog"]')) ||
+          document.querySelector('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]')) return
+      event.preventDefault()
+      requestDialog('practice', 'add-practice')
+      if (view !== 'practice') navigate('practice')
+    }
+    window.addEventListener('keydown', quickLog)
+    return () => window.removeEventListener('keydown', quickLog)
+  }, [navigate, requestDialog, view])
 
   const meta = VIEW_TITLES[view] ?? VIEW_TITLES.dashboard
   const { data: profile } = useProfile()
@@ -63,31 +88,6 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
         <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-background/75 px-4 backdrop-blur md:px-6">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden"
-                aria-label="Open navigation menu"
-                // Radix derives aria-controls from React's useId; under
-                // streaming SSR the generated value can differ between the
-                // server and the first client render (upstream issue, see
-                // radix-ui/primitives#3700). Attribute-only and cosmetic for
-                // a closed sheet — suppress the warning.
-                suppressHydrationWarning
-              >
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[264px] bg-sidebar p-0">
-              <SheetHeader className="sr-only">
-                <SheetTitle>Navigation</SheetTitle>
-                <SheetDescription>Main navigation menu</SheetDescription>
-              </SheetHeader>
-              <MobileSidebar view={view} onSelect={navigate} />
-            </SheetContent>
-          </Sheet>
 
           <div className="min-w-0">
             <h1 className="truncate font-display text-sm font-semibold tracking-tight md:text-[15px]">{meta.title}</h1>
@@ -128,6 +128,33 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
         <main id="main-scroll" className="flex-1 overflow-y-auto scroll-smooth">
           <div className="mx-auto w-full max-w-[1440px] p-4 pb-16 md:p-6 xl:p-8">{children}</div>
         </main>
+        <nav aria-label="Study navigation" className="grid shrink-0 grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden">
+          {mobileTabs.map(({ view: destination, label, icon: Icon, views }) => {
+            const active = views.some((item) => item === view)
+            return (
+              <Link key={destination} href={`/${destination}`} aria-current={active ? 'location' : undefined}
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 border-t-2 text-[11px] ${active ? 'border-primary text-primary' : 'border-transparent text-muted-foreground'}`}>
+                <Icon className="size-4" aria-hidden="true" />
+                {label}
+              </Link>
+            )
+          })}
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <button type="button" suppressHydrationWarning
+                className="flex min-h-14 flex-col items-center justify-center gap-1 border-t-2 border-transparent text-[11px] text-muted-foreground">
+                <Menu className="size-4" aria-hidden="true" /> More
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[264px] bg-sidebar p-0">
+              <SheetHeader className="sr-only">
+                <SheetTitle>Navigation</SheetTitle>
+                <SheetDescription>Main navigation menu</SheetDescription>
+              </SheetHeader>
+              <MobileSidebar view={view} onSelect={navigate} />
+            </SheetContent>
+          </Sheet>
+        </nav>
       </div>
 
       <CommandPalette onNavigate={navigate} />
