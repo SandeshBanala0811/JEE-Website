@@ -74,7 +74,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
               <CalendarDays className="size-4 text-amber-500" />
               <div className="leading-tight">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{exam.label}</p>
-                <p className="tabular text-sm font-semibold">
+                <p className="tabular font-metric text-sm font-semibold">
                   {exam.days} days <span className="text-xs font-normal text-muted-foreground">to go</span>
                 </p>
               </div>
@@ -105,8 +105,8 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             { title: 'Formula hub', subtitle: 'Find a formula or result', icon: FunctionSquare, view: 'formulas' },
             { title: 'Practice', subtitle: 'Work through your next set', icon: PencilLine, view: 'practice' },
           ] as const).map(({ title, subtitle, icon: Icon, view }) => (
-            <button key={view} onClick={() => onNavigate(view)} className="group flex min-w-0 items-center gap-3 rounded-xl border bg-card/70 p-3 text-left transition-colors duration-150 hover:border-primary/40 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary"><Icon className="size-4" /></span>
+            <button key={view} onClick={() => onNavigate(view)} className="group flex min-w-0 items-center gap-3 rounded-xl border bg-card/70 p-3 text-left transition-colors duration-150 hover:border-primary/25 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 apex-filter-active"><Icon className="size-4" /></span>
               <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="block text-xs text-muted-foreground">{subtitle}</span></span>
               <ArrowRight className="size-4 shrink-0 text-primary transition-transform motion-safe:group-hover:translate-x-0.5" />
             </button>
@@ -385,16 +385,16 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <RefreshCcw className="size-3.5 text-primary" /> Chapter completion
                   </div>
-                  <span className="tabular text-sm font-semibold">{revStats.percent}%</span>
+                  <span className="tabular font-metric text-sm font-semibold">{revStats.percent}%</span>
                 </div>
                 <ProgressBar value={revStats.percent} height="h-1.5" />
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <div className="rounded-lg border bg-secondary/40 px-3 py-2">
-                    <p className="tabular text-base font-semibold">{revStats.dueChapters.length}</p>
+                    <p className="tabular font-metric text-base font-semibold">{revStats.dueChapters.length}</p>
                     <p className="text-[10px] text-muted-foreground">chapters due</p>
                   </div>
                   <div className="rounded-lg border bg-secondary/40 px-3 py-2">
-                    <p className="tabular text-base font-semibold">{prStats.accuracy}%</p>
+                    <p className="tabular font-metric text-base font-semibold">{prStats.accuracy}%</p>
                     <p className="text-[10px] text-muted-foreground">practice accuracy</p>
                   </div>
                 </div>

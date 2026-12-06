@@ -126,14 +126,14 @@ export function GoalsView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Active goals" value={stats.active.length} icon={Target} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub="in progress right now" />
-        <StatCard label="Completed" value={stats.completed.length} icon={Trophy} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub={`${stats.completion}% completion rate`} />
+        <StatCard label="Active goals" value={stats.active.length} icon={Target} sub="in progress right now" />
+        <StatCard label="Completed" value={stats.completed.length} icon={Trophy} sub={`${stats.completion}% completion rate`} />
         <StatCard
           label="JEE Main countdown"
           value={mainDays !== null && mainDays >= 0 ? mainDays : '—'}
           suffix={mainDays !== null && mainDays >= 0 ? 'days' : ''}
           icon={CalendarClock}
-          iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10"
+         
           sub={profile?.examDateMain ? fmtDate(profile.examDateMain) : 'set in Settings'}
         />
         <StatCard
@@ -141,7 +141,7 @@ export function GoalsView() {
           value={advDays !== null && advDays >= 0 ? advDays : '—'}
           suffix={advDays !== null && advDays >= 0 ? 'days' : ''}
           icon={CalendarClock}
-          iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10"
+         
           sub={profile?.examDateAdvanced ? fmtDate(profile.examDateAdvanced) : 'set in Settings'}
         />
       </div>

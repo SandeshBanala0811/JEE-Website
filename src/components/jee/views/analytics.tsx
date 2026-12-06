@@ -87,13 +87,13 @@ export function AnalyticsView() {
           }
           sub={`Latest ${stats.latestTotal} vs previous test`}
           icon={trendUp ? TrendingUp : TrendingDown}
-          iconClass={cn('border', trendUp ? 'text-emerald-500 border-emerald-500/25 bg-emerald-500/10' : 'text-rose-500 border-rose-500/25 bg-rose-500/10')}
+          
         />
         <StatCard
           label="Consistency"
           value={`${stats.consistency}%`}
           icon={ShieldCheck}
-          iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10"
+         
           sub={`Std deviation ±${stats.stdDev} marks`}
         />
         <StatCard
@@ -101,14 +101,14 @@ export function AnalyticsView() {
           value={strongest ? strongest.label : '—'}
           sub={strongest ? `Avg ${strongest.avg}/100 · best ${strongest.best}` : undefined}
           icon={Zap}
-          iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10"
+         
         />
         <StatCard
           label="Weakest subject"
           value={weakest ? weakest.label : '—'}
           sub={weakest ? `Avg ${weakest.avg}/100 · gap ${Math.round((strongest ? strongest.avg : 0) - weakest.avg)} marks` : undefined}
           icon={Scale}
-          iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10"
+         
         />
       </div>
 
@@ -124,7 +124,7 @@ export function AnalyticsView() {
                 onClick={() => setMetric(m)}
                 className={cn(
                   'rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-                  metric === m ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:text-foreground'
+                  metric === m ? 'apex-filter-active' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {m === 'total' ? 'Marks' : 'Percent'}
@@ -153,7 +153,7 @@ export function AnalyticsView() {
                     <span className="size-2 rounded-full" style={{ background: meta.color }} />
                     {s.label}
                   </p>
-                  <p className="tabular mt-1 text-sm font-semibold">
+                  <p className="tabular font-metric mt-1 text-sm font-semibold">
                     avg {s.avg}
                     <span className="text-xs font-normal text-muted-foreground"> · best {s.best}</span>
                   </p>
@@ -168,15 +168,15 @@ export function AnalyticsView() {
           <div className="mt-3 grid grid-cols-3 gap-2">
             <div className="rounded-lg border bg-secondary/40 p-2.5">
               <p className="text-[11px] text-muted-foreground">Overall accuracy</p>
-              <p className="tabular mt-1 text-sm font-semibold">{stats.overallAccuracy}%</p>
+              <p className="tabular font-metric mt-1 text-sm font-semibold">{stats.overallAccuracy}%</p>
             </div>
             <div className="rounded-lg border bg-secondary/40 p-2.5">
               <p className="text-[11px] text-muted-foreground">Questions faced</p>
-              <p className="tabular mt-1 text-sm font-semibold">{stats.totalQuestionsAttempted}</p>
+              <p className="tabular font-metric mt-1 text-sm font-semibold">{stats.totalQuestionsAttempted}</p>
             </div>
             <div className="rounded-lg border bg-secondary/40 p-2.5">
               <p className="text-[11px] text-muted-foreground">Avg test time</p>
-              <p className="tabular mt-1 text-sm font-semibold">{Math.round(stats.totalTimeHours / Math.max(1, stats.count) * 60)}m</p>
+              <p className="tabular font-metric mt-1 text-sm font-semibold">{Math.round(stats.totalTimeHours / Math.max(1, stats.count) * 60)}m</p>
             </div>
           </div>
         </SectionCard>
@@ -207,23 +207,23 @@ export function AnalyticsView() {
         <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="rounded-lg border bg-secondary/40 p-2.5">
             <p className="text-[11px] text-muted-foreground">Main avg</p>
-            <p className="tabular mt-1 text-sm font-semibold">
+            <p className="tabular font-metric mt-1 text-sm font-semibold">
               {stats.mainStats.avg} <span className="text-xs font-normal text-muted-foreground">({stats.mainStats.count} tests)</span>
             </p>
           </div>
           <div className="rounded-lg border bg-secondary/40 p-2.5">
             <p className="text-[11px] text-muted-foreground">Main best</p>
-            <p className="tabular mt-1 text-sm font-semibold">{stats.mainStats.best}</p>
+            <p className="tabular font-metric mt-1 text-sm font-semibold">{stats.mainStats.best}</p>
           </div>
           <div className="rounded-lg border bg-secondary/40 p-2.5">
             <p className="text-[11px] text-muted-foreground">Advanced avg</p>
-            <p className="tabular mt-1 text-sm font-semibold">
+            <p className="tabular font-metric mt-1 text-sm font-semibold">
               {stats.advStats.avg} <span className="text-xs font-normal text-muted-foreground">({stats.advStats.count} tests)</span>
             </p>
           </div>
           <div className="rounded-lg border bg-secondary/40 p-2.5">
             <p className="text-[11px] text-muted-foreground">Advanced best</p>
-            <p className="tabular mt-1 text-sm font-semibold">{stats.advStats.best}</p>
+            <p className="tabular font-metric mt-1 text-sm font-semibold">{stats.advStats.best}</p>
           </div>
         </div>
       </SectionCard>
@@ -254,7 +254,7 @@ export function AnalyticsView() {
                     <div key={t.type}>
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-medium">{label}</span>
-                        <span className="tabular text-muted-foreground">
+                        <span className="tabular font-metric text-muted-foreground">
                           {t.count} · {pct}%{t.open ? ` · ${t.open} open` : ''}
                         </span>
                       </div>
@@ -266,15 +266,15 @@ export function AnalyticsView() {
                 })}
                 <div className="grid grid-cols-3 gap-2 pt-1">
                   <div className="rounded-lg border bg-secondary/40 p-2.5 text-center">
-                    <p className="tabular text-base font-semibold">{mkStats.total}</p>
+                    <p className="tabular font-metric text-base font-semibold">{mkStats.total}</p>
                     <p className="text-[10px] text-muted-foreground">recorded</p>
                   </div>
                   <div className="rounded-lg border bg-secondary/40 p-2.5 text-center">
-                    <p className="tabular text-base font-semibold">{mkStats.open}</p>
+                    <p className="tabular font-metric text-base font-semibold">{mkStats.open}</p>
                     <p className="text-[10px] text-muted-foreground">still open</p>
                   </div>
                   <div className="rounded-lg border bg-secondary/40 p-2.5 text-center">
-                    <p className="tabular text-base font-semibold">{mkStats.resolutionRate}%</p>
+                    <p className="tabular font-metric text-base font-semibold">{mkStats.resolutionRate}%</p>
                     <p className="text-[10px] text-muted-foreground">resolved</p>
                   </div>
                 </div>
@@ -288,7 +288,7 @@ export function AnalyticsView() {
                 <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <Clock3 className="size-3.5" /> Marks / hour (latest)
                 </div>
-                <p className="tabular mt-1.5 text-lg font-semibold">
+                <p className="tabular font-metric mt-1.5 text-lg font-semibold">
                   {stats.latest && stats.latest.timeTaken ? Math.round(((stats.latest.physics + stats.latest.chemistry + stats.latest.math) / stats.latest.timeTaken) * 60) : '—'}
                 </p>
               </div>
@@ -296,7 +296,7 @@ export function AnalyticsView() {
                 <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                   <Percent className="size-3.5" /> Attempt rate (latest)
                 </div>
-                <p className="tabular mt-1.5 text-lg font-semibold">
+                <p className="tabular font-metric mt-1.5 text-lg font-semibold">
                   {stats.latest ? Math.round((stats.latest.attempted / Math.max(1, stats.latest.attempted + stats.latest.unattempted)) * 100) : '—'}%
                 </p>
               </div>

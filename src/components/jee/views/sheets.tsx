@@ -73,10 +73,10 @@ export function SheetsView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Formula sheets" value={pdfs.length} suffix="PDFs" icon={FileStack} iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10" sub="Open in a new tab or download" />
-        <StatCard label="Library size" value={totalBytes > 0 ? (totalBytes / (1024 * 1024)).toFixed(1) : '0'} suffix="MB" icon={HardDrive} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" />
-        <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub="Across all sheets" />
-        <StatCard label="Subjects covered" value={subjectsCovered} icon={FileText} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="Physics · Chemistry · Maths" />
+        <StatCard label="Formula sheets" value={pdfs.length} suffix="PDFs" icon={FileStack} sub="Open in a new tab or download" />
+        <StatCard label="Library size" value={totalBytes > 0 ? (totalBytes / (1024 * 1024)).toFixed(1) : '0'} suffix="MB" icon={HardDrive} />
+        <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} sub="Across all sheets" />
+        <StatCard label="Subjects covered" value={subjectsCovered} icon={FileText} sub="Physics · Chemistry · Maths" />
       </div>
 
       {/* Filters */}
@@ -90,7 +90,7 @@ export function SheetsView() {
             onClick={() => setSubjectFilter(s.id)}
             className={cn(
               'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
-              subjectFilter === s.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+              subjectFilter === s.id ? 'apex-filter-active' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
             )}
           >
             {s.label}
@@ -190,13 +190,13 @@ function SheetCard({
 }) {
   const fileUrl = `/api/sheets/${sheet.id}/file`
   return (
-    <div className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]">
+    <div className="apex-panel group flex flex-col rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span
               className={cn(
-                'flex size-7 shrink-0 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-500'
+                'flex size-7 shrink-0 items-center justify-center rounded-lg border apex-icon'
               )}
               aria-hidden
             >
@@ -227,7 +227,7 @@ function SheetCard({
         </div>
       </div>
 
-      {sheet.description ? <p className="mt-2 line-clamp-2 flex-1 text-[11px] leading-relaxed text-muted-foreground">{sheet.description}</p> : <div className="flex-1" />}
+      {sheet.description ? <p className="mt-2 apex-reading line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">{sheet.description}</p> : <div className="flex-1" />}
 
       <div className="mt-3 flex items-center justify-between border-t pt-2.5">
         <p className="truncate text-[10px] text-muted-foreground">

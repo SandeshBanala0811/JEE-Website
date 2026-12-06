@@ -34,9 +34,9 @@ export function PageHeader({
   className?: string
 }) {
   return (
-    <div className={cn('flex flex-wrap items-start justify-between gap-3 pb-1', className)}>
+    <div className={cn('flex flex-wrap items-start justify-between gap-4 pb-2', className)}>
       <div className="min-w-0">
-        <h1 className="font-display text-xl font-semibold tracking-tight md:text-2xl">{title}</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight md:text-[1.75rem]">{title}</h1>
         {subtitle ? <p className="mt-0.5 font-reading text-sm text-muted-foreground">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -81,7 +81,7 @@ export function StatCard({
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/[0.06] to-transparent" />
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+          <p className="truncate text-xs font-medium tracking-wide text-muted-foreground">{label}</p>
           <div className="mt-1.5 flex items-baseline gap-1">
             <span className="tabular font-metric text-2xl font-semibold tracking-tight md:text-[1.7rem]">{value}</span>
             {suffix ? <span className="text-sm font-medium text-muted-foreground">{suffix}</span> : null}
@@ -89,7 +89,7 @@ export function StatCard({
           {sub ? <div className="mt-1 text-xs text-muted-foreground">{sub}</div> : null}
         </div>
         {Icon ? (
-          <div className={cn('rounded-lg border border-primary/25 bg-primary/10 p-2 text-primary transition-colors', iconClass)}>
+          <div className={cn('apex-icon rounded-lg border p-2 transition-colors', iconClass)}>
             <Icon className="size-4" />
           </div>
         ) : null}
@@ -175,7 +175,7 @@ export function ProgressBar({
         initial={{ width: 0 }}
         animate={{ width: `${Math.max(0, Math.min(100, value))}%` }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={cn('h-full rounded-full bg-primary', barClass)}
+        className={cn('h-full rounded-full bg-primary/70', barClass)}
       />
     </div>
   )

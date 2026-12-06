@@ -151,14 +151,14 @@ export function MistakesView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Total recorded" value={stats.total} icon={BookX} iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10" sub="across all subjects" />
-        <StatCard label="Still open" value={stats.open} icon={CircleDot} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="needs another revision pass" />
-        <StatCard label="Resolved" value={stats.resolved} icon={CheckCircle2} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" sub={`${stats.resolutionRate}% resolution rate`} />
+        <StatCard label="Total recorded" value={stats.total} icon={BookX} sub="across all subjects" />
+        <StatCard label="Still open" value={stats.open} icon={CircleDot} sub="needs another revision pass" />
+        <StatCard label="Resolved" value={stats.resolved} icon={CheckCircle2} sub={`${stats.resolutionRate}% resolution rate`} />
         <StatCard
           label="Top leak chapter"
           value={stats.byChapter[0]?.chapter ?? '—'}
           icon={Lightbulb}
-          iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10"
+         
           sub={stats.byChapter[0] ? `${stats.byChapter[0].count} mistakes` : 'no data yet'}
         />
       </div>

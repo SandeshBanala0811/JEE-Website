@@ -99,7 +99,7 @@ function NavLink({
       onClick={onSelect}
       className={cn(
         'group relative flex h-9 w-full items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-[13px] font-medium transition-colors duration-150',
-        active ? 'border-primary/30 bg-accent text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+        active ? 'border-primary/20 bg-accent text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
         collapsed && 'justify-center px-0'
       )}
       aria-current={active ? 'page' : undefined}
@@ -136,7 +136,7 @@ function CountdownWidget() {
         Next exam
       </div>
       <p className="mt-1 truncate text-xs font-medium text-foreground/80">{exam.label}</p>
-      <p className="tabular font-metric mt-0.5 text-lg font-semibold tracking-tight text-primary">
+      <p className="tabular font-metric mt-0.5 text-lg font-semibold tracking-tight text-foreground">
         {exam.days} <span className="text-xs font-medium text-muted-foreground">days left</span>
       </p>
     </div>
@@ -199,7 +199,7 @@ function MadeByTag({ collapsed }: { collapsed: boolean }) {
         <Tooltip>
           <TooltipTrigger asChild>
             <div
-              className="flex size-8 items-center justify-center rounded-lg border border-primary/40 bg-primary/15 text-sm font-bold text-primary"
+              className="flex size-8 items-center justify-center rounded-lg border border-border bg-secondary text-sm font-bold text-primary"
               aria-label="Made By Sandesh"
             >
               S
@@ -213,7 +213,7 @@ function MadeByTag({ collapsed }: { collapsed: boolean }) {
     )
   }
   return (
-    <div className="mx-3 mt-2 flex shrink-0 items-center justify-center gap-2 rounded-lg border border-primary/35 bg-primary/10 px-3 py-2">
+    <div className="mx-3 mt-2 flex shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-secondary/40 px-3 py-2">
       <Sparkles className="size-4 shrink-0 text-primary" />
       <p className="text-sm font-medium text-foreground">
         Made By <span className="font-bold text-primary">Sandesh</span>
@@ -269,7 +269,7 @@ export function UserMenuInline() {
       className="flex w-full items-center gap-2.5 rounded-lg border bg-secondary/40 p-2 text-left transition-colors hover:bg-accent"
     >
       <Avatar className="size-7">
-        <AvatarFallback className="bg-primary/15 text-[11px] font-semibold text-primary">
+        <AvatarFallback className="bg-secondary text-[11px] font-semibold text-primary">
           {name
             .split(' ')
             .map((p) => p[0])

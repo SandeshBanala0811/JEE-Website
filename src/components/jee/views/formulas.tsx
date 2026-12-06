@@ -139,14 +139,14 @@ export function FormulaHubView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Library size" value={formulas.length} suffix="formulas" icon={FlaskConical} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" />
-        <StatCard label="Bookmarked" value={formulas.filter((f) => f.bookmarked).length} icon={Star} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="Your personal favourites" />
-        <StatCard label="Revised" value={formulas.filter((f) => f.revised).length} icon={CheckCircle2} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub="Marked as revised" />
+        <StatCard label="Library size" value={formulas.length} suffix="formulas" icon={FlaskConical} />
+        <StatCard label="Bookmarked" value={formulas.filter((f) => f.bookmarked).length} icon={Star} sub="Your personal favourites" />
+        <StatCard label="Revised" value={formulas.filter((f) => f.revised).length} icon={CheckCircle2} sub="Marked as revised" />
         <StatCard
           label="Collections"
           value={(collections.data ?? []).length}
           icon={Layers}
-          iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10"
+         
           sub="Custom formula sets"
         />
       </div>
@@ -176,7 +176,7 @@ export function FormulaHubView() {
                       <span className={cn('size-2 rounded-full', meta.solid)} />
                       {meta.label}
                     </span>
-                    <span className="tabular text-xs">{sc?.total}</span>
+                    <span className="tabular font-metric text-xs">{sc?.total}</span>
                   </button>
                 )
               })}
@@ -195,7 +195,7 @@ export function FormulaHubView() {
                   onClick={() => setFilter(f.id)}
                   className={cn(
                     'flex flex-1 items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium transition-colors',
-                    filter === f.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                    filter === f.id ? 'apex-filter-active' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                   )}
                 >
                   <f.icon className="size-3" /> {f.label}
@@ -212,11 +212,11 @@ export function FormulaHubView() {
                   onClick={() => openChapter(null)}
                   className={cn(
                     'flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] transition-colors',
-                    !chapter ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                    !chapter ? 'apex-filter-active font-medium' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                   )}
                 >
                   All chapters
-                  <span className="tabular text-[11px]">{subjectCounts.find((x) => x.subject === subject)?.total}</span>
+                  <span className="tabular font-metric text-[11px]">{subjectCounts.find((x) => x.subject === subject)?.total}</span>
                 </button>
                 {chapters.map((c) => (
                   <button
@@ -224,13 +224,13 @@ export function FormulaHubView() {
                     onClick={() => openChapter(c.name === chapter ? null : c.name)}
                     className={cn(
                       'flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors',
-                      chapter === c.name ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                      chapter === c.name ? 'apex-filter-active font-medium' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                     )}
                   >
                     <span className="truncate">{c.name}</span>
                     <span className="flex shrink-0 items-center gap-1.5">
                       {c.bookmarked > 0 && <Star className="size-3 fill-amber-400 text-amber-400" />}
-                      <span className="tabular text-[11px]">{c.total}</span>
+                      <span className="tabular font-metric text-[11px]">{c.total}</span>
                     </span>
                   </button>
                 ))}
@@ -345,7 +345,7 @@ export function FormulaHubView() {
                 return (
                   <div
                     key={f.id}
-                    className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]"
+                    className="apex-panel group flex flex-col rounded-xl border bg-card p-4"
                     style={{ animationDelay: `${Math.min(idx, 12) * 20}ms` }}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -398,7 +398,7 @@ export function FormulaHubView() {
                       <Latex tex={f.latex} />
                     </div>
 
-                    {f.notes ? <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">{f.notes}</p> : null}
+                    {f.notes ? <p className="mt-2 apex-reading line-clamp-2 text-xs leading-relaxed text-muted-foreground">{f.notes}</p> : null}
 
                     <div className="mt-2.5 flex items-center justify-between border-t pt-2.5">
                       <div className="flex min-w-0 flex-wrap gap-1">

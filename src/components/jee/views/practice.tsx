@@ -166,10 +166,10 @@ export function PracticeView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Questions solved" value={stats.totalQuestions} icon={ListChecks} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub={`across ${stats.sessions} sessions`} />
-        <StatCard label="Accuracy" value={`${stats.accuracy}%`} icon={Percent} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" sub={`${stats.totalCorrect} correct · ${stats.totalIncorrect} incorrect`} />
-        <StatCard label="Bookmarked" value={stats.bookmarks} icon={BookMarked} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="Difficult questions flagged" />
-        <StatCard label="Chapters touched" value={stats.chapters.length} icon={Target} iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10" sub="with practice data" />
+        <StatCard label="Questions solved" value={stats.totalQuestions} icon={ListChecks} sub={`across ${stats.sessions} sessions`} />
+        <StatCard label="Accuracy" value={`${stats.accuracy}%`} icon={Percent} sub={`${stats.totalCorrect} correct · ${stats.totalIncorrect} incorrect`} />
+        <StatCard label="Bookmarked" value={stats.bookmarks} icon={BookMarked} sub="Difficult questions flagged" />
+        <StatCard label="Chapters touched" value={stats.chapters.length} icon={Target} sub="with practice data" />
       </div>
 
       {/* Chapter-wise progress */}
@@ -278,7 +278,7 @@ export function PracticeView() {
                 </div>
                 <div className="flex shrink-0 items-center gap-4">
                   <div className="text-right">
-                    <p className="tabular text-sm font-semibold">
+                    <p className="tabular font-metric text-sm font-semibold">
                       {e.correct}
                       <span className="text-xs font-normal text-muted-foreground">/{e.attempted}</span>
                     </p>

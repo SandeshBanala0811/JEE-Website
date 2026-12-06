@@ -140,10 +140,10 @@ export function PYQsView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Question papers" value={paperCount} suffix={paperCount === 1 ? 'PDF' : 'PDFs'} icon={FileQuestion} iconClass="text-cyan-500 border-cyan-500/25 bg-cyan-500/10" sub="Open in a new tab or download" />
-        <StatCard label="Subjects covered" value={subjectsCovered} icon={Layers} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" sub="Incl. full papers" />
-        <StatCard label="Years" value={yearRange} icon={CalendarDays} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="Year span of the archive" />
-        <StatCard label="Library size" value={totalBytes > 0 ? (totalBytes / (1024 * 1024)).toFixed(1) : '0'} suffix="MB" icon={HardDrive} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" />
+        <StatCard label="Question papers" value={paperCount} suffix={paperCount === 1 ? 'PDF' : 'PDFs'} icon={FileQuestion} sub="Open in a new tab or download" />
+        <StatCard label="Subjects covered" value={subjectsCovered} icon={Layers} sub="Incl. full papers" />
+        <StatCard label="Years" value={yearRange} icon={CalendarDays} sub="Year span of the archive" />
+        <StatCard label="Library size" value={totalBytes > 0 ? (totalBytes / (1024 * 1024)).toFixed(1) : '0'} suffix="MB" icon={HardDrive} />
       </div>
 
       {/* Search + exam filter */}
@@ -176,7 +176,7 @@ export function PYQsView() {
               onClick={() => setExamFilter(k.id)}
               className={cn(
                 'rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
-                examFilter === k.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                examFilter === k.id ? 'apex-filter-active' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
               )}
             >
               {k.label}
@@ -193,7 +193,7 @@ export function PYQsView() {
             onClick={() => setSubjectFilter(s.id)}
             className={cn(
               'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
-              subjectFilter === s.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+              subjectFilter === s.id ? 'apex-filter-active' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
             )}
           >
             {s.label}
@@ -298,11 +298,11 @@ export function PYQsView() {
 function PyqCard({ pyq, onEdit, onDelete }: { pyq: Pyq; onEdit: () => void; onDelete: () => void }) {
   const fileUrl = `/api/pyqs/${pyq.id}/file`
   return (
-    <div className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]">
+    <div className="apex-panel group flex flex-col rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-cyan-500/25 bg-cyan-500/10 text-cyan-500" aria-hidden>
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border apex-icon" aria-hidden>
               <FileQuestion className="size-3.5" />
             </span>
             <p className="min-w-0 truncate text-[13px] font-semibold leading-snug">{pyq.title}</p>
@@ -336,7 +336,7 @@ function PyqCard({ pyq, onEdit, onDelete }: { pyq: Pyq; onEdit: () => void; onDe
       </div>
 
       {pyq.description ? (
-        <p className="mt-2 line-clamp-2 flex-1 text-[11px] leading-relaxed text-muted-foreground">{pyq.description}</p>
+        <p className="mt-2 apex-reading line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">{pyq.description}</p>
       ) : (
         <div className="flex-1" />
       )}

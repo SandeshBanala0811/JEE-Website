@@ -58,9 +58,9 @@ export function AuthScreen() {
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="relative hidden flex-col justify-between overflow-hidden border-r bg-[oklch(0.168_0.003_140)] p-10 lg:flex dark:bg-[oklch(0.168_0.003_140)]">
+      <div className="relative hidden flex-col justify-between overflow-hidden border-r bg-[#0c0c0c] p-10 lg:flex dark:bg-[#0c0c0c]">
         <div className="bg-grid-faint absolute inset-0" />
-        <div className="absolute -left-24 top-1/3 size-[420px] rounded-full bg-red-500/15 blur-[120px]" />
+        <div className="absolute -left-24 top-1/3 size-[420px] rounded-full bg-red-500/[0.035] blur-[120px]" />
         <div className="absolute -bottom-32 -right-16 size-[380px] rounded-full bg-amber-500/10 blur-[110px]" />
         <div className="relative">
           <BrandMark />
@@ -78,7 +78,7 @@ export function AuthScreen() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="mt-3 text-[15px] leading-relaxed text-[oklch(0.68_0.006_130)]"
+            className="mt-3 font-reading text-[15px] leading-relaxed text-[oklch(0.68_0.006_130)]"
           >
             Track every mock, revise every formula, convert every mistake into marks — one workspace for Physics, Chemistry and Mathematics.
           </motion.p>
@@ -106,7 +106,7 @@ export function AuthScreen() {
           </motion.div>
         </div>
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full border border-red-400/45 bg-red-400/15 px-4 py-2 text-sm font-semibold text-red-50">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm font-semibold text-neutral-100">
             <Sparkles className="size-4 text-red-300" />
             Made By <span className="font-semibold text-red-300">Sandesh</span>
           </span>
@@ -123,12 +123,12 @@ export function AuthScreen() {
             <BrandMark />
           </div>
           <div className="mb-4 flex lg:hidden">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-sm font-semibold text-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1.5 text-sm font-semibold text-foreground">
               <Sparkles className="size-4 text-primary" />
               Made By <span className="font-bold text-primary">Sandesh</span>
             </span>
           </div>
-          <h2 className="text-xl font-semibold tracking-tight">Sign in to ApexJEE</h2>
+          <h2 className="font-display text-xl font-semibold tracking-tight">Sign in to ApexJEE</h2>
           <p className="mt-1 text-sm text-muted-foreground">Your data stays in your account — always available after refresh.</p>
 
           <Tabs defaultValue="signin" className="mt-6">
@@ -266,7 +266,7 @@ function BrandMark() {
     <div className="flex items-center gap-2.5">
       <div className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 shadow-inner">
         <svg viewBox="0 0 32 32" className="size-5">
-          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#e85454" />
+          <path d="M8 24 16 8l8 16h-4.2L16 15.6 12.2 24z" fill="#d87878" />
         </svg>
       </div>
       <div>

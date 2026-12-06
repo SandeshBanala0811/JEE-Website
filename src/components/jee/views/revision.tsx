@@ -96,14 +96,14 @@ export function RevisionView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Overall completion" value={`${stats.percent}%`} icon={RefreshCcw} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" sub={`${stats.completed} of ${stats.total} chapters completed`} />
-        <StatCard label="Chapters due" value={stats.dueChapters.length} icon={Flame} iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10" sub="Overdue targets or stale chapters" />
-        <StatCard label="Total revisions" value={stats.totalRevisions} icon={History} iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10" sub="Across all chapters" />
+        <StatCard label="Overall completion" value={`${stats.percent}%`} icon={RefreshCcw} sub={`${stats.completed} of ${stats.total} chapters completed`} />
+        <StatCard label="Chapters due" value={stats.dueChapters.length} icon={Flame} sub="Overdue targets or stale chapters" />
+        <StatCard label="Total revisions" value={stats.totalRevisions} icon={History} sub="Across all chapters" />
         <StatCard
           label="Formula sheets revised"
           value={stats.bySubject.reduce((a, s) => a + s.formulasRevised, 0)}
           icon={BookMarked}
-          iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10"
+         
           sub="Formula-only revision done"
         />
       </div>

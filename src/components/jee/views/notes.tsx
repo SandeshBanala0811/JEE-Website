@@ -51,7 +51,7 @@ function NoteContent({ text }: { text: string }) {
   return (
     <div className="space-y-3">
       {blocks.map((block, bi) => (
-        <p key={bi} className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
+        <p key={bi} className="apex-reading whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
           {block.split(/(\$[^$\n]+\$)/g).map((part, pi) =>
             part.length > 2 && part.startsWith('$') && part.endsWith('$') ? (
               <Latex key={pi} tex={part.slice(1, -1)} display={false} />
@@ -132,10 +132,10 @@ export function NotesView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Short notes" value={notes.length} icon={NotebookPen} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" sub="PDFs and written notes" />
-        <StatCard label="PDF notes" value={pdfNoteCount} icon={FileText} iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10" sub="Open in a new tab or download" />
-        <StatCard label="Written notes" value={writtenCount} icon={HardDrive} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" sub="With LaTeX support" />
-        <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" sub={pdfBytes > 0 ? `${(pdfBytes / (1024 * 1024)).toFixed(1)} MB of PDFs` : 'Across all notes'} />
+        <StatCard label="Short notes" value={notes.length} icon={NotebookPen} sub="PDFs and written notes" />
+        <StatCard label="PDF notes" value={pdfNoteCount} icon={FileText} sub="Open in a new tab or download" />
+        <StatCard label="Written notes" value={writtenCount} icon={HardDrive} sub="With LaTeX support" />
+        <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} sub={pdfBytes > 0 ? `${(pdfBytes / (1024 * 1024)).toFixed(1)} MB of PDFs` : 'Across all notes'} />
       </div>
 
       {/* Filters */}
@@ -148,7 +148,7 @@ export function NotesView() {
               onClick={() => setTypeFilter(k.id)}
               className={cn(
                 'flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors',
-                typeFilter === k.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                typeFilter === k.id ? 'apex-filter-active' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
               )}
             >
               {k.icon ? <k.icon className="size-3" /> : null} {k.label}
@@ -163,7 +163,7 @@ export function NotesView() {
             onClick={() => setSubjectFilter(s.id)}
             className={cn(
               'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
-              subjectFilter === s.id ? 'border-primary/40 bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+              subjectFilter === s.id ? 'apex-filter-active' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
             )}
           >
             {s.label}
@@ -320,14 +320,14 @@ function NoteCard({
   const fileNote = isFileNote(sheet)
   const preview = fileNote ? sheet.description : (sheet.noteContent ?? '').slice(0, 220)
   return (
-    <div className="group flex flex-col rounded-xl border bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.10)]">
+    <div className="apex-panel group flex flex-col rounded-xl border bg-card p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span
               className={cn(
                 'flex size-7 shrink-0 items-center justify-center rounded-lg border',
-                fileNote ? 'border-rose-500/25 bg-rose-500/10 text-rose-500' : 'border-amber-500/25 bg-amber-500/10 text-amber-500'
+                fileNote ? 'apex-icon' : 'border-border bg-secondary text-muted-foreground'
               )}
               aria-hidden
             >
@@ -358,7 +358,7 @@ function NoteCard({
         </div>
       </div>
 
-      {preview ? <p className="mt-2 line-clamp-2 flex-1 text-[11px] leading-relaxed text-muted-foreground">{preview}</p> : <div className="flex-1" />}
+      {preview ? <p className="mt-2 apex-reading line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">{preview}</p> : <div className="flex-1" />}
 
       <div className="mt-3 flex items-center justify-between border-t pt-2.5">
         <p className="truncate text-[10px] text-muted-foreground">

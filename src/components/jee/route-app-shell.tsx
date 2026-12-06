@@ -106,7 +106,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
             <button
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
-              className="group flex h-9 min-w-0 items-center gap-2 rounded-lg border bg-secondary/60 px-3 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+              className="group flex h-9 min-w-0 items-center gap-2 rounded-lg border bg-secondary/60 px-3 text-xs text-muted-foreground transition-colors hover:border-primary/20 hover:text-foreground"
             >
               <Search className="size-3.5 text-primary" />
               <span className="hidden sm:inline">Search or jump to…</span>

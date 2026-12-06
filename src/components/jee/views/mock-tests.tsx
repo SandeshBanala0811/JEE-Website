@@ -204,14 +204,14 @@ export function MockTestsView() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatCard label="Tests recorded" value={tests.length} icon={ClipboardList} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" />
-            <StatCard label="Personal best" value={best} suffix="/ 300" icon={Trophy} iconClass="text-amber-500 border-amber-500/25 bg-amber-500/10" />
-            <StatCard label="Average" value={avg} suffix="/ 300" icon={FileText} iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10" />
+            <StatCard label="Tests recorded" value={tests.length} icon={ClipboardList} />
+            <StatCard label="Personal best" value={best} suffix="/ 300" icon={Trophy} />
+            <StatCard label="Average" value={avg} suffix="/ 300" icon={FileText} />
             <StatCard
               label="Total test time"
               value={fmtTime(tests.reduce((a, t) => a + t.timeTaken, 0))}
               icon={Clock3}
-              iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10"
+             
             />
           </div>
 
@@ -288,7 +288,7 @@ export function MockTestsView() {
                             {total}
                             <span className="text-xs font-normal text-muted-foreground">/{t.maxPerSubject * 3}</span>
                           </TableCell>
-                          <TableCell className="tabular text-right">
+                          <TableCell className="tabular font-metric text-right">
                             <span
                               className={cn(
                                 'rounded px-1.5 py-0.5 text-xs font-medium',
@@ -392,17 +392,17 @@ export function MockTestsView() {
               <div className="grid w-full grid-cols-3 gap-2">
                 <div className="rounded-lg border bg-secondary/40 px-3 py-2 text-center">
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Total</p>
-                  <p className="tabular text-sm font-semibold">
+                  <p className="tabular font-metric text-sm font-semibold">
                     {total}/{maxTotal}
                   </p>
                 </div>
                 <div className="rounded-lg border bg-secondary/40 px-3 py-2 text-center">
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Percent</p>
-                  <p className="tabular text-sm font-semibold">{maxTotal ? Math.round((total / maxTotal) * 100) : 0}%</p>
+                  <p className="tabular font-metric text-sm font-semibold">{maxTotal ? Math.round((total / maxTotal) * 100) : 0}%</p>
                 </div>
                 <div className="rounded-lg border bg-secondary/40 px-3 py-2 text-center">
                   <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Accuracy</p>
-                  <p className="tabular text-sm font-semibold">{accuracy}%</p>
+                  <p className="tabular font-metric text-sm font-semibold">{accuracy}%</p>
                 </div>
               </div>
             </div>
@@ -477,15 +477,15 @@ function TestReport({ test, onEdit }: { test: MockTest; onEdit: () => void }) {
 
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         <div className="rounded-lg border bg-secondary/40 px-3 py-2.5">
-          <p className="tabular text-xl font-semibold">{total}</p>
+          <p className="tabular font-metric text-xl font-semibold">{total}</p>
           <p className="text-[11px] text-muted-foreground">score / {maxTotal}</p>
         </div>
         <div className="rounded-lg border bg-secondary/40 px-3 py-2.5">
-          <p className="tabular text-xl font-semibold">{pct}%</p>
+          <p className="tabular font-metric text-xl font-semibold">{pct}%</p>
           <p className="text-[11px] text-muted-foreground">percentage</p>
         </div>
         <div className="rounded-lg border bg-secondary/40 px-3 py-2.5">
-          <p className="tabular text-xl font-semibold">{acc}%</p>
+          <p className="tabular font-metric text-xl font-semibold">{acc}%</p>
           <p className="text-[11px] text-muted-foreground">accuracy</p>
         </div>
       </div>

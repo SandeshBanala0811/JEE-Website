@@ -40,10 +40,10 @@ export function SettingsView() {
       <PageHeader title="Settings & Data" subtitle="Profile, exam targets, backups and account." />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Mock tests" value={tests.length} icon={Database} iconClass="text-sky-500 border-sky-500/25 bg-sky-500/10" />
-        <StatCard label="Practice sessions" value={practice.length} icon={Database} iconClass="text-emerald-500 border-emerald-500/25 bg-emerald-500/10" />
-        <StatCard label="Mistakes logged" value={mistakes.length} icon={Database} iconClass="text-rose-500 border-rose-500/25 bg-rose-500/10" />
-        <StatCard label="Revision chapters" value={revData?.chapters.length ?? 0} icon={Database} iconClass="text-violet-500 border-violet-500/25 bg-violet-500/10" />
+        <StatCard label="Mock tests" value={tests.length} icon={Database} />
+        <StatCard label="Practice sessions" value={practice.length} icon={Database} />
+        <StatCard label="Mistakes logged" value={mistakes.length} icon={Database} />
+        <StatCard label="Revision chapters" value={revData?.chapters.length ?? 0} icon={Database} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
