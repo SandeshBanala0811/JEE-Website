@@ -3,10 +3,13 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
-import { AuthScreen } from '@/components/jee/auth-screen'
+import { Barlow_Condensed } from 'next/font/google'
+import { ApexLanding } from '@/components/jee/apex-landing'
 import { Loader2 } from 'lucide-react'
 import { Logo } from '@/components/jee/sidebar'
 import { VIEW_TITLES, type ViewId } from '@/lib/store'
+
+const barlow = Barlow_Condensed({ weight: '700', subsets: ['latin'], display: 'swap', variable: '--landing-barlow' })
 
 export default function Home() {
   const { status } = useSession()
@@ -22,7 +25,7 @@ export default function Home() {
     router.replace(target)
   }, [status, router])
 
-  if (status === 'loading' || status === 'authenticated') {
+  if (status === 'authenticated') {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background">
         <Logo />
@@ -32,5 +35,5 @@ export default function Home() {
     )
   }
 
-  return <AuthScreen />
+  return <div className={barlow.variable}><ApexLanding /></div>
 }
