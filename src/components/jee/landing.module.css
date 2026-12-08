@@ -182,8 +182,8 @@
 .heroWord {display:inline-block;animation:word-enter 760ms var(--ease-out) both}
 .heroWord:last-child {animation-delay:75ms}
 @keyframes word-enter {
-  from {opacity:.22;clip-path:inset(0 0 90%);transform:translateY(24px)}
-  to {opacity:1;clip-path:inset(0 0 0);transform:translateY(0)}
+  from {opacity:.22;clip-path:inset(-15% -10% 90%);transform:translateY(24px)}
+  to {opacity:1;clip-path:inset(-15% -10% -25%);transform:translateY(0)}
 }
 .heroPreview {animation:preview-enter 860ms var(--ease-out) both}
 @keyframes preview-enter {
@@ -201,9 +201,9 @@
 @keyframes trace-flare {0%,100% {opacity:0} 48% {opacity:1}}
 .heroPreview .previewFooter svg {transition:transform 240ms var(--ease-out)}
 .heroPreview:is(:hover,:focus-visible) .previewFooter svg {transform:translateY(4px)}
-[data-reveal="left"] {--reveal-x:-40px}
-[data-reveal="right"] {--reveal-x:40px}
-[data-reveal="up"] {--reveal-y:26px}
+.site [data-reveal="left"] {--reveal-x:-40px}
+.site [data-reveal="right"] {--reveal-x:40px}
+.site [data-reveal="up"] {--reveal-y:26px}
 .site [data-reveal][data-visible] {animation:section-enter 720ms var(--ease-out) both}
 .site [data-reveal]:focus-within {animation:none}
 @keyframes section-enter {
@@ -221,8 +221,8 @@
 .stepButton {transition:background-color 200ms,border-color 200ms,color 200ms}
 .final > div {width:min(100%,650px);margin-inline:auto}
 @media (max-width:760px) {
-  [data-reveal="left"] {--reveal-x:-23px}
-  [data-reveal="right"] {--reveal-x:23px}
+  .site [data-reveal="left"] {--reveal-x:-23px}
+  .site [data-reveal="right"] {--reveal-x:23px}
   .hero::before {inset:10% -12% 0 -12%}
   .dialogBody {grid-template-columns:1fr;width:min(100%,460px);border-top:2px solid #c96351}
   .accountArt {display:none}
