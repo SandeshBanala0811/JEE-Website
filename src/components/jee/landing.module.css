@@ -55,19 +55,56 @@
 .problem p,.scene p,.product p {color:var(--muted);line-height:1.65}
 .problem .example {margin-top:25px;padding:13px 0 13px 15px;border-left:2px solid var(--red);color:var(--ink);font-weight:600}
 .example span {color:var(--warm);margin-inline:3px}
-.study {border-top:1px solid var(--line);padding-block:56px 60px;scroll-margin-top:72px}
-.study h2 {margin-top:12px}
-.studyGrid {display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,6vw,90px);align-items:start;margin-top:42px}
-.scenes {border-left:1px solid #75382c;padding-left:20px}
-.scene {min-height:min(44vh,360px);scroll-margin-top:95px;padding-top:10px}
-.scene:last-child {min-height:min(52vh,440px)}
-.stepButton {display:flex;align-items:center;gap:10px;padding:10px;text-align:left;color:var(--ink);font-size:1.1rem;letter-spacing:-.02em;font-weight:650;border:1px solid transparent;border-radius:8px;background:transparent}
-.stepButton[aria-pressed=true] {border-color:#794135;background:#291916;color:#ffb19e}
-.stepCopy > p {margin:10px 0 0 11px;max-width:34ch}
-.desktopPanel {position:sticky;top:88px}
-.swap:not([hidden]) {animation:swap 320ms var(--ease-out) both}
-@keyframes swap {from {opacity:.35;transform:translateY(12px)} to {opacity:1;transform:translateY(0)}}
-.mobilePanel {display:none}
+.study {
+  border-top:1px solid var(--line);
+  padding-block:clamp(32px,5vw,56px) 64px;
+  scroll-margin-top:70px;
+}
+.studyTrack {max-width:940px;margin-inline:auto}
+.studyTrack[data-pinned=true]::after {
+  content:'';display:block;height:clamp(640px,138svh,1160px);
+}
+.studyStage {
+  --stage-top:84px;
+  --study-position:0;
+  --study-progress:0;
+  position:relative;
+}
+.studyTrack[data-pinned=true] .studyStage {position:sticky;top:var(--stage-top)}
+.studyHeading h2 {margin-top:8px}
+.studyNav {
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  margin:18px 0 16px;padding:4px 4px 7px;border:1px solid #49332c;border-radius:10px;background:#1c1412;
+}
+.studyNav button {
+  display:flex;justify-content:center;align-items:center;gap:7px;min-height:42px;
+  padding-inline:5px;border:1px solid transparent;border-radius:6px;background:transparent;
+  font-size:.875rem;font-weight:650;color:var(--muted);
+}
+.studyNav button:is(:hover,[aria-current=step]) {background:#33211c;color:#ffd2c5;border-color:#633b31}
+.studyMeter {
+  display:none;position:absolute;bottom:0;left:8px;right:8px;height:2px;overflow:hidden;
+  background:#432923;border-radius:2px;pointer-events:none;
+}
+.studyTrack[data-pinned=true] .studyMeter {display:block}
+.studyMeter::before {
+  content:'';display:block;width:100%;height:100%;transform-origin:left;
+  transform:scaleX(var(--study-progress));background:linear-gradient(90deg,#e45947,#ffb7a1);
+}
+.studyStrip {display:grid;gap:28px;padding:2px}
+.scene {min-width:0;scroll-margin-top:calc(var(--stage-top) + 4px)}
+.studyTrack[data-pinned=true] .studyStrip {gap:0;overflow:clip}
+.studyTrack[data-pinned=true] .scene {
+  grid-area:1 / 1;align-self:start;
+  transform:translateX(calc((var(--step-index) - var(--study-position)) * 104%));
+}
+.scene[data-step="0"] {--step-index:0}
+.scene[data-step="1"] {--step-index:1}
+.scene[data-step="2"] {--step-index:2}
+.stepCopy {padding:0 4px 12px}
+.stepCopy h3 {font-size:clamp(1.15rem,2.6vw,1.65rem);letter-spacing:-.04em;font-weight:700}
+.stepCopy > p {margin-top:4px}
+.studyStrip .product {box-shadow:none}
 .product {font-family:var(--font-reading,var(--font-geist-sans)),system-ui,sans-serif}
 .productBody {padding:clamp(16px,3vw,29px);display:grid;gap:14px;justify-items:start}
 .product h3 {font-family:var(--font-display,var(--font-geist-sans)),system-ui,sans-serif;font-size:1.24rem;letter-spacing:-.035em;line-height:1.25}
@@ -154,20 +191,19 @@
   .headerInner {min-height:62px}
   .header .actions {gap:3px}
   .header button {padding-inline:9px}
-  .hero,.problem,.studyGrid {grid-template-columns:1fr}
+  .hero,.problem {grid-template-columns:1fr}
   .hero {padding-block:42px 36px;gap:26px}
   .heroBrand {font-size:clamp(5.4rem,22vw,9rem);margin-block:15px}
   .trace {width:100%;margin-bottom:17px}
   .hero h1 + p {margin:8px 0 17px}
   .field {min-height:144px;aspect-ratio:2}
   .rings {width:min(56cqw,260px)}
-  .desktopPanel {display:none}
-  .mobilePanel {display:block;margin-top:15px}
-  .scenes {padding-left:11px}
-  .scene,.scene:last-child {min-height:auto;padding:0 0 36px;scroll-margin-top:76px}
-  .scene:last-child {padding-bottom:0}
-  
-  .studyGrid {margin-top:25px}
+  .studyStage {--stage-top:72px}
+  .studyNav {margin-block:14px 12px}
+  .studyStrip .productBody {padding:14px;gap:12px}
+  .studyStrip .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .studyStrip .choices button {padding-inline:6px}
+
 }
 
 
@@ -210,15 +246,6 @@
   from {opacity:.28;transform:translate(var(--reveal-x,0),var(--reveal-y,0))}
   to {opacity:1;transform:none}
 }
-.scenes {position:relative}
-.scenes::before {
-  content:'';position:absolute;top:0;bottom:0;left:-1px;width:2px;pointer-events:none;
-  background:linear-gradient(#ff9a89,var(--red));transform-origin:top;
-  transform:scaleY(var(--study-progress,.14));transition:transform 550ms var(--ease-out);
-}
-.scenes[data-active="1"] {--study-progress:.52}
-.scenes[data-active="2"] {--study-progress:.92}
-.stepButton {transition:background-color 200ms,border-color 200ms,color 200ms}
 .final > div {width:min(100%,650px);margin-inline:auto}
 @media (max-width:760px) {
   .site [data-reveal="left"] {--reveal-x:-23px}
@@ -231,8 +258,8 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .site,.site * {scroll-behavior:auto!important}
-  .trace,.trace::after,.heroWord,.heroPreview,.field .rings,.field::after,.swap:not([hidden]),
+  .trace,.trace::after,.heroWord,.heroPreview,.field .rings,.field::after,
   .site [data-reveal][data-visible],.dialog::backdrop,.dialogBody {animation:none}
   .trace::after {opacity:0}
-  .scenes::before,.stepButton,.heroPreview .previewFooter svg,.accountModes::before,.accountSubmit svg {transition:none}
+  .heroPreview .previewFooter svg,.accountModes::before,.accountSubmit svg {transition:none}
 }

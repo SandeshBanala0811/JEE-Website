@@ -13,6 +13,14 @@ const steps = [
 ]
 const choices = ['One-half', 'One-quarter', 'Twice as strong', 'Unchanged']
 
+function stageInset(frame: HTMLElement) {
+  return Number.parseFloat(getComputedStyle(frame).getPropertyValue('--stage-top'))
+}
+
+function focusStudyStep(index: number, formula: boolean) {
+  document.getElementById(formula ? 'sample-electric-field-formula' : 'sample-step-' + index)?.focus({ preventScroll: true })
+}
+
 export function ApexLanding() {
   const site = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -27,9 +35,13 @@ export function ApexLanding() {
   const [answer, setAnswer] = useState<number>()
   const [saved, setSaved] = useState(false)
   const scenes = useRef<(HTMLElement | null)[]>([])
-  const panels = useRef<(HTMLElement | null)[]>([])
   const quiz = useRef<HTMLElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
+  const focusOnArrival = useRef<{ index: number; formula: boolean } | null>(null)
   const [ready, setReady] = useState(false)
+  const [pinned, setPinned] = useState(false)
 
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -51,18 +63,84 @@ export function ApexLanding() {
     for (const section of site.current?.querySelectorAll('[data-reveal]') ?? []) {
       reveal.observe(section)
     }
-    const follow = new IntersectionObserver(entries => {
-      if (matchMedia('(max-width: 760px)').matches) return
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step))
-      }
-    }, { rootMargin: '-35% 0px -45% 0px' })
-    for (const scene of scenes.current) {
-      if (!scene) continue
-      follow.observe(scene)
-    }
-    return () => { load.disconnect(); follow.disconnect(); reveal.disconnect() }
+    return () => { load.disconnect(); reveal.disconnect() }
   }, [])
+
+  useEffect(() => {
+    const frame = stage.current
+    const cards = strip.current
+    if (!frame || !cards) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    function measure() {
+      if (!frame || !cards) return
+      const chromeHeight = frame.offsetHeight - cards.offsetHeight
+      const tallestCard = Math.max(...scenes.current.map(card => card?.offsetHeight ?? 0))
+      setPinned(!reduced.matches && chromeHeight + tallestCard + stageInset(frame) + 20 <= window.innerHeight)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(frame)
+    for (const scene of scenes.current) if (scene) observer.observe(scene)
+    window.addEventListener('resize', measure)
+    reduced.addEventListener('change', measure)
+    measure()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      reduced.removeEventListener('change', measure)
+    }
+  }, [])
+
+  useEffect(() => {
+    const frame = stage.current
+    const runway = track.current
+    if (!pinned || !frame || !runway) {
+      focusOnArrival.current = null
+      return
+    }
+    let scheduled = 0
+    function update() {
+      scheduled = 0
+      if (!frame || !runway) return
+      const length = runway.offsetHeight - frame.offsetHeight
+      if (length <= 0) return
+      const progress = Math.min(1, Math.max(0, (stageInset(frame) - runway.getBoundingClientRect().top) / length))
+      const phase = progress * (steps.length - 1)
+      const index = Math.floor(phase)
+      // Hold each card at rest before and after sliding so its controls stay easy to use.
+      const slide = Math.min(1, Math.max(0, (phase - index - 0.18) / 0.64))
+      const position = index + slide * slide * (3 - 2 * slide)
+      frame.style.setProperty('--study-position', String(position))
+      frame.style.setProperty('--study-progress', String(progress))
+      setActive(Math.round(position))
+      const target = focusOnArrival.current
+      if (target && Math.abs(target.index - position) < 0.015) {
+        focusOnArrival.current = null
+        requestAnimationFrame(() => focusStudyStep(target.index, target.formula))
+      }
+    }
+    function schedule() {
+      if (!scheduled) scheduled = requestAnimationFrame(update)
+    }
+    function cancelFocus() {
+      focusOnArrival.current = null
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    window.addEventListener('wheel', cancelFocus, { passive: true })
+    window.addEventListener('touchstart', cancelFocus, { passive: true })
+    const observer = new ResizeObserver(schedule)
+    observer.observe(frame)
+    observer.observe(runway)
+    update()
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('wheel', cancelFocus)
+      window.removeEventListener('touchstart', cancelFocus)
+      observer.disconnect()
+      cancelAnimationFrame(scheduled)
+    }
+  }, [pinned])
 
   useEffect(() => {
     const viewport = window.visualViewport
@@ -158,19 +236,25 @@ export function ApexLanding() {
     }
   }
 
-  function go(index: number, focus = false) {
+  function go(index: number, focus?: 'heading' | 'formula') {
+    const frame = stage.current
+    const runway = track.current
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    if (pinned && frame && runway) {
+      const length = runway.offsetHeight - frame.offsetHeight
+      const top = window.scrollY + runway.getBoundingClientRect().top - stageInset(frame)
+      focusOnArrival.current = focus ? { index, formula: focus === 'formula' } : null
+      window.scrollTo({ top: top + length * index / (steps.length - 1), behavior })
+      return
+    }
     setActive(index)
-    const mobile = matchMedia('(max-width: 760px)').matches
-    const target = mobile || !focus ? scenes.current[index] : panels.current[index]
-    if (mobile || !focus) target?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    if (focus) requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>(mobile ? '#formula-mobile' : '#formula-desktop')?.focus({ preventScroll: true })
-    })
+    scenes.current[index]?.scrollIntoView({ block: 'start', behavior })
+    if (focus) requestAnimationFrame(() => focusStudyStep(index, focus === 'formula'))
   }
 
   function revisit() {
     setFormula(true)
-    go(0, true)
+    go(0, 'formula')
   }
 
   function actions(header = false) {
@@ -179,7 +263,7 @@ export function ApexLanding() {
     return <div className={styles.actions}>{header ? <>{login}{register}</> : <>{register}{login}</>}</div>
   }
 
-  function panel(index: number, layout: 'mobile' | 'desktop') {
+  function panel(index: number) {
     return (
       <div className={styles.product}>
         <div className={styles.productBar}><span>Sample study session</span><span>Physics / Electrostatics</span></div>
@@ -191,15 +275,15 @@ export function ApexLanding() {
             </div>
             <h3>Electric field of a point charge</h3>
             <p>{formula ? 'E is the field magnitude, k is Coulomb’s constant, |q| is the charge magnitude, and r is the distance from the charge.' : 'Electric field is force per unit positive test charge. It points away from a positive source charge and toward a negative one.'}</p>
-            <div className={styles.equation} id={'formula-' + layout} tabIndex={-1}>E = k|q| / r<sup>2</sup></div>
-            <button type="button" className={styles.secondary} onClick={() => go(1)}>Practise a question</button>
+            <div className={styles.equation} id="sample-electric-field-formula" tabIndex={-1}>E = k|q| / r<sup>2</sup></div>
+            <button type="button" className={styles.secondary} onClick={() => go(1, 'heading')}>Practise a question</button>
           </>}
           {index === 1 && <>
             <h3>What happens to the electric field if you double your distance from the charge?</h3>
             <div className={styles.choices}>{choices.map((choice, i) => <button type="button" key={choice} aria-pressed={answer === i} onClick={() => setAnswer(i)}>{choice}</button>)}</div>
             <div aria-live="polite">{answer !== undefined && <p><strong>{answer === 1 ? 'Correct.' : 'The field drops to one-quarter.'}</strong> Doubling r multiplies r² by 4, so the field becomes E/4.</p>}</div>
-            {answer !== undefined && answer !== 1 && !saved && <button type="button" className={styles.secondary} onClick={() => { setSaved(true); go(2) }}>Save to sample Mistake Book</button>}
-            {(saved || answer === 1) && <button type="button" className={styles.secondary} onClick={() => go(2)}>See what to revisit</button>}
+            {answer !== undefined && answer !== 1 && !saved && <button type="button" className={styles.secondary} onClick={() => { setSaved(true); go(2, 'heading') }}>Save to sample Mistake Book</button>}
+            {(saved || answer === 1) && <button type="button" className={styles.secondary} onClick={() => go(2, 'heading')}>See what to revisit</button>}
           </>}
           {index === 2 && <>
             <h3>Sample Mistake Book</h3>
@@ -251,26 +335,37 @@ export function ApexLanding() {
           </div>
         </section>
 
-        <section className={styles.study} id="study-session" ref={quiz}>
-          <div data-reveal="left">
-            <p className={styles.kicker}>Sample study session / Electrostatics</p>
-            <h2>One chapter, three steps.</h2>
-          </div>
-          <div className={styles.studyGrid}>
-            <div className={styles.scenes} data-active={active}>
-              {steps.map(({ title, text, icon: Icon }, index) => (
-                <article className={styles.scene} key={title} data-step={index} ref={node => { scenes.current[index] = node }}>
-                  <div className={styles.stepCopy} data-reveal={index % 2 === 0 ? 'left' : 'right'}>
-                    <button className={styles.stepButton} type="button" aria-pressed={active === index} onClick={() => setActive(index)}><Icon size={20} aria-hidden="true" />{title}</button>
-                    <p>{text}</p>
-                  </div>
-                  <div className={styles.mobilePanel} data-reveal={index % 2 === 0 ? 'right' : 'left'}>{(index === 0 || ready) && panel(index, 'mobile')}</div>
-                </article>
-              ))}
-            </div>
-            <div className={styles.desktopPanel}>
-              <div data-reveal="right">
-                {steps.map((step, index) => <section key={step.title} className={styles.swap} hidden={active !== index} ref={node => { panels.current[index] = node }}>{(index === 0 || ready) && panel(index, 'desktop')}</section>)}
+        <section className={styles.study} id="study-session" ref={quiz} aria-labelledby="sample-title">
+          <div className={styles.studyTrack} ref={track} data-pinned={pinned}>
+            <div className={styles.studyStage} ref={stage}>
+              <div className={styles.studyHeading}>
+                <p className={styles.kicker}>Sample study session / Electrostatics</p>
+                <h2 id="sample-title">One chapter, three steps.</h2>
+              </div>
+              <nav className={styles.studyNav} aria-label="Sample study steps">
+                {['Revise', 'Practise', 'Revisit'].map((label, index) => {
+                  const Icon = steps[index].icon
+                  return <button key={label} type="button" aria-current={active === index ? 'step' : undefined} onClick={() => go(index)}><Icon size={16} aria-hidden="true" />{label}</button>
+                })}
+                <span className={styles.studyMeter} aria-hidden="true" />
+              </nav>
+              <div className={styles.studyStrip} ref={strip}>
+                {steps.map(({ title, text }, index) => (
+                  <article
+                    key={title}
+                    className={styles.scene}
+                    data-step={index}
+                    aria-labelledby={'sample-step-' + index}
+                    inert={pinned && active !== index}
+                    ref={node => { scenes.current[index] = node }}
+                  >
+                    <div className={styles.stepCopy}>
+                      <h3 id={'sample-step-' + index} tabIndex={-1}>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                    {(index === 0 || ready) && panel(index)}
+                  </article>
+                ))}
               </div>
             </div>
           </div>
