@@ -108,7 +108,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
   return (
     <div className="space-y-5">
-      <SectionCard title="Next up">
+      <SectionCard title="Next up" className="apex-dashboard-glow">
         <div className="grid gap-2 sm:grid-cols-3">
           {suggestions.map(({ view, icon: Icon, title, reason }, index) => (
             <Link key={view} href={`/${view}`}
@@ -160,7 +160,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
       </div>
 
       {/* Study workspace */}
-      <section className="apex-hero overflow-hidden rounded-2xl border px-5 py-6 sm:px-7 sm:py-8">
+      <section className="apex-hero apex-dashboard-glow overflow-hidden rounded-2xl border px-5 py-6 sm:px-7 sm:py-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Your study workspace</p>
