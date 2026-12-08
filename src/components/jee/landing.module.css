@@ -35,21 +35,28 @@
 .heroPreview:hover {border-color:#ac5b49}
 .productBar {background:#1b1513;border-bottom:1px solid #392b26;display:flex;justify-content:space-between;gap:8px;padding:15px 18px;font-size:.8125rem;font-weight:650}
 .productBar span:last-child {color:#d3aea1;text-align:right}
-.field {container-type:inline-size;overflow:hidden;position:relative;display:grid;place-items:center;min-height:220px;aspect-ratio:1.57;background:radial-gradient(ellipse at 50% 50%,#692a1f 0,transparent 62%),repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 28px),#1b1210}
-.field::before,.field::after {content:'';position:absolute;background:#f6997e42}
-.field::before {width:100%;height:1px;top:50%}
-.field::after {width:1px;height:100%;left:50%}
-.rings {width:min(72cqw,290px);aspect-ratio:1;display:grid;place-items:center;position:relative;z-index:1}
-.rings i {position:absolute;border:1px solid #e5684e75;width:100%;aspect-ratio:1;border-radius:50%}
-.rings i:nth-child(2) {width:80%;border-color:#e5684e90}
-.rings i:nth-child(3) {width:61%;border-color:#ed785faf}
-.rings i:nth-child(4) {width:43%;border-color:#f28268c0}
-.rings i:nth-child(5) {width:25%;border-color:#ffa389e0}
-.rings b {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:1.45rem;color:#1d0c08;background:#f58268;box-shadow:0 0 36px #ec6148}
-.fieldLabel {position:absolute;right:17px;bottom:14px;color:#ffc2b0;font-family:var(--landing-type);font-size:.85rem;font-variant-numeric:tabular-nums}
-.previewFooter {padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #392b26}
-.previewFooter span {display:block;color:var(--muted);font-size:.8125rem}
-.previewFooter strong {display:block;margin-top:2px;font-size:1.15rem;letter-spacing:-.025em}
+.previewBody {
+  padding:clamp(16px,3vw,26px);
+  background:radial-gradient(ellipse at 10% 5%,#6f2b1a33,transparent 74%),#181413;
+}
+.previewBody h2 {font-size:clamp(1.4rem,3vw,2.05rem);letter-spacing:-.045em}
+.previewFlow {position:relative;display:grid;gap:9px;margin:16px 0 0;padding:0;list-style:none}
+.previewFlow::before {
+  content:'';position:absolute;top:16px;bottom:16px;left:27px;width:1px;
+  background:linear-gradient(#bd5d4c,#6c3b31);
+}
+.previewFlow li {
+  display:flex;align-items:center;gap:12px;min-width:0;padding:9px;
+  border:1px solid #49332b;border-radius:9px;background:#2a1d18b8;
+}
+.previewIcon {
+  position:relative;display:grid;place-items:center;flex:0 0 34px;height:34px;
+  border:1px solid #754b3e;border-radius:7px;background:#32211b;color:var(--warm);
+}
+.previewFlow strong {display:block;font-size:.875rem}
+.previewFlow p {color:var(--muted);font-size:.8125rem;line-height:1.38}
+.previewFooter {padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #392b26}
+.previewFooter strong {font-size:.875rem}
 .previewFooter svg {color:var(--warm)}
 .problem {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);border-top:1px solid var(--line);padding-block:clamp(49px,8vw,100px)}
 .site h2 {font-size:clamp(2rem,4.2vw,4.15rem);line-height:1.08;letter-spacing:-.06em;font-weight:700}
@@ -141,19 +148,11 @@
 .accountArt {
   position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
   padding:34px;min-height:410px;border-right:1px solid #60392d;
-  background:radial-gradient(ellipse at 50% 52%,#6b3025 0%,transparent 66%),#2a1915;
+  background:radial-gradient(ellipse at 35% 78%,#5a3025,transparent 78%),#251814;
 }
 .accountArt .brand {align-self:flex-start;color:var(--ink);font-size:1.45rem}
-.accountArt p {font-size:clamp(2.4rem,4.3vw,3.25rem);font-weight:700;line-height:1;letter-spacing:-.065em;color:#ffe5d9}
-.accountDiagram {
-  position:absolute;inset:0 0 16%;z-index:-1;display:grid;place-items:center;
-  background:linear-gradient(90deg,transparent calc(50% - .5px),#ff9a891c 50%,transparent calc(50% + .5px)),
-    linear-gradient(transparent calc(50% - .5px),#ff9a892b 50%,transparent calc(50% + .5px)),
-    repeating-linear-gradient(0deg,#ffb19e0b 0 1px,transparent 1px 25px),
-    repeating-linear-gradient(90deg,#ffb19e0b 0 1px,transparent 1px 25px);
-  mask-image:linear-gradient(transparent,#000 26% 72%,transparent);
-}
-.accountDiagram .rings {width:min(84%,272px);transform:rotateX(22deg) rotate(-14deg)}
+.accountArtTitle {font-size:clamp(2.4rem,4.3vw,3.25rem);font-weight:700;line-height:1;letter-spacing:-.065em;color:#ffe5d9}
+.accountArt .accountArtNote {margin-top:12px;color:#dcbeb4;font-size:.875rem;line-height:1.5;max-width:25ch}
 .accountContent {padding:34px;min-width:0;align-self:center}
 .accountBrand {display:none}
 .dialog h2 {padding-right:28px;font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:21px}
@@ -205,8 +204,6 @@
   .heroBrand {font-size:clamp(5.4rem,22vw,9rem);margin-block:15px}
   .trace {width:100%;margin-bottom:17px}
   .hero h1 + p {margin:8px 0 17px}
-  .field {min-height:144px;aspect-ratio:2}
-  .rings {width:min(56cqw,260px)}
   .studyStage {--stage-top:72px;--study-peek:20px;--study-gap:10px}
   .studyHeading .kicker {font-size:.6875rem;letter-spacing:.095em}
   .studyHeading h2 {font-size:clamp(1.4rem,5.7vw,2.4rem);margin-top:4px}
@@ -240,10 +237,6 @@
   from {opacity:.4;transform:translate(34px,18px) scale(.975)}
   to {opacity:1;transform:none}
 }
-.field .rings {animation:charge-enter 1100ms 100ms var(--ease-out) both}
-@keyframes charge-enter {from {opacity:.35;transform:scale(.65)} to {opacity:1;transform:scale(1)}}
-.field::after {animation:scan 950ms var(--ease-out) both}
-@keyframes scan {from {left:0;opacity:.12} to {left:50%;opacity:1}}
 .trace::after {
   content:'';position:absolute;right:3%;top:-2px;width:5px;height:5px;border-radius:50%;
   background:#ff907b;box-shadow:0 0 10px 3px #e35643;animation:trace-flare 700ms ease-out both;
@@ -272,7 +265,7 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .site,.site * {scroll-behavior:auto!important}
-  .trace,.trace::after,.heroWord,.heroPreview,.field .rings,.field::after,
+  .trace,.trace::after,.heroWord,.heroPreview,
   .site [data-reveal][data-visible],.dialog::backdrop,.dialogBody {animation:none}
   .trace::after {opacity:0}
   .heroPreview .previewFooter svg,.accountModes::before,.accountSubmit svg {transition:none}

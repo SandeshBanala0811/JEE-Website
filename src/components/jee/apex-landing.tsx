@@ -11,6 +11,12 @@ const steps = [
   { title: 'Practise a question.', text: 'Use the formula to predict how the field changes with distance.', icon: Crosshair },
   { title: 'See what to revisit.', text: 'Find the mistake you saved and jump back to the formula for your next revision.', icon: Bookmark },
 ]
+const previewSteps = [
+  { label: 'Revise', detail: 'Review the electric field formula' },
+  { label: 'Practise', detail: 'Predict what happens when distance doubles' },
+  { label: 'Revisit', detail: 'Find what to review in your Mistake Book' },
+]
+
 const choices = ['One-half', 'One-quarter', 'Twice as strong', 'Unchanged']
 
 function stageInset(frame: HTMLElement) {
@@ -316,11 +322,21 @@ export function ApexLanding() {
           </div>
           <a className={styles.heroPreview} href="#study-session">
             <div className={styles.productBar}><span>Sample study session</span><span>Physics</span></div>
-            <div className={styles.field} aria-hidden="true">
-              <div className={styles.rings}><i/><i/><i/><i/><i/><b>+</b></div>
-              <div className={styles.fieldLabel}>E ∝ 1/r²</div>
+            <div className={styles.previewBody}>
+              <h2>Electrostatics</h2>
+              <ul className={styles.previewFlow}>
+                {previewSteps.map(({ label, detail }, index) => {
+                  const Icon = steps[index].icon
+                  return (
+                    <li key={label}>
+                      <span className={styles.previewIcon}><Icon size={17} aria-hidden="true" /></span>
+                      <div><strong>{label}</strong><p>{detail}</p></div>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
-            <div className={styles.previewFooter}><div><span>Chapter</span><strong>Electrostatics</strong></div><ArrowDown size={20} aria-hidden="true" /></div>
+            <div className={styles.previewFooter}><strong>Try the sample session</strong><ArrowDown size={18} aria-hidden="true" /></div>
           </a>
         </section>
 
@@ -384,11 +400,11 @@ export function ApexLanding() {
         <div className={styles.dialogBody}>
           <button type="button" className={styles.close} aria-label="Close account dialog" onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>
           <div className={styles.accountArt}>
-            <div aria-hidden="true" className={styles.accountDiagram}>
-              <div className={styles.rings}><i/><i/><i/><i/><i/><b>+</b></div>
-            </div>
             <span className={styles.brand}>Apex<span>JEE</span></span>
-            <p>JEE Main<br />&amp; Advanced</p>
+            <div>
+              <p className={styles.accountArtTitle}>JEE Main<br />&amp; Advanced</p>
+              <p className={styles.accountArtNote}>Save your practice, mistakes, and revision progress.</p>
+            </div>
           </div>
           <div className={styles.accountContent}>
             <p className={styles.accountBrand}>Apex<span>JEE</span></p>
