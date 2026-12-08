@@ -283,6 +283,20 @@ export function ApexLanding() {
           </>}
           {index === 1 && <>
             <h3>A 4 kg box has a 14 N force to the right and a 6 N force to the left. What is its acceleration magnitude?</h3>
+            <svg
+              className="block h-auto w-full max-w-[360px] justify-self-center"
+              viewBox="0 0 310 58"
+              role="img"
+              aria-label="Horizontal forces on a 4 kg box. 6 newtons point left and 14 newtons point right."
+            >
+              <rect x="115" y="20" width="70" height="28" rx="5" fill="#29201c" stroke="#8a665a" />
+              <path d="M115 34H67m7-6-7 6 7 6 M185 34H297m-7-6 7 6-7 6" fill="none" stroke="#ff9a89" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <g fill="currentColor" fontSize="13" fontWeight="600" textAnchor="middle">
+                <text x="91" y="20">6 N</text>
+                <text x="150" y="39">4 kg</text>
+                <text x="241" y="20">14 N</text>
+              </g>
+            </svg>
             <div className={styles.choices}>{choices.map((choice, i) => <button type="button" key={choice} aria-pressed={answer === i} onClick={() => setAnswer(i)}>{choice}</button>)}</div>
             <div aria-live="polite">{answer !== undefined && <p><strong>{answer === 1 ? 'Correct.' : 'The acceleration is 2 m/s².'}</strong> The forces oppose each other, so the net force is 14 − 6 = 8 N to the right. Divide by 4 kg to get 2 m/s².</p>}</div>
             {answer !== undefined && answer !== 1 && !saved && <button type="button" className={styles.secondary} onClick={() => { setSaved(true); go(2, 'heading') }}>Save to sample Mistake Book</button>}
