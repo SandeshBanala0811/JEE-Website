@@ -208,8 +208,13 @@
   .field {min-height:144px;aspect-ratio:2}
   .rings {width:min(56cqw,260px)}
   .studyStage {--stage-top:72px;--study-peek:20px;--study-gap:10px}
-  .studyNav {margin-block:14px 12px}
-  .studyStrip .productBody {padding:14px;gap:12px}
+  .studyHeading .kicker {font-size:.6875rem;letter-spacing:.095em}
+  .studyHeading h2 {font-size:clamp(1.4rem,5.7vw,2.4rem);margin-top:4px}
+  .studyNav {margin-block:10px}
+  .stepCopy {padding-bottom:8px}
+  .stepCopy p,.studyStrip .productBody p {font-size:.875rem;line-height:1.5}
+  .studyStrip .productBar {align-items:center;padding:10px 12px;font-size:.75rem}
+  .studyStrip .productBody {padding:12px;gap:10px}
   .studyStrip .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   .studyStrip .choices button {padding-inline:6px}
 
