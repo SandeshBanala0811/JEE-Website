@@ -4,7 +4,7 @@ ApexJEE is a study dashboard for JEE Main and Advanced, made by **Sandesh**.
 
 ## Using the website
 
-Sign in with your username and password. Creating an account requires an invite code.
+Create an account with your name, username, and password. Sign in with your username and password.
 
 | Section | What you can do |
 | --- | --- |
@@ -36,7 +36,6 @@ SUPABASE_DATABASE_URL="<runtime PostgreSQL connection string>"
 SUPABASE_DIRECT_URL="<direct PostgreSQL connection string>"
 NEXTAUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="<random secret for local sessions>"
-INVITE_CODE="<invite code for local signup>"
 ```
 
 Initialize a fresh development database and start the site.

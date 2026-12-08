@@ -15,7 +15,7 @@ export function AuthScreen() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [signin, setSignin] = useState({ username: '', password: '' })
-  const [signup, setSignup] = useState({ name: '', username: '', password: '', inviteCode: '' })
+  const [signup, setSignup] = useState({ name: '', username: '', password: '' })
 
   const doSignIn = async (username: string, password: string) => {
     setLoading(true)
@@ -230,18 +230,6 @@ export function AuthScreen() {
                     onChange={(e) => setSignup({ ...signup, password: e.target.value })}
                   />
                   <p className="text-xs text-muted-foreground">Minimum 8 characters.</p>
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="su-invite">Invite code</Label>
-                  <Input
-                    id="su-invite"
-                    type="text"
-                    required
-                    placeholder="Ask Sandesh for the code"
-                    value={signup.inviteCode}
-                    onChange={(e) => setSignup({ ...signup, inviteCode: e.target.value })}
-                  />
-                  <p className="text-xs text-muted-foreground">Sign-ups are invite-only — get the current code from the admin.</p>
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
