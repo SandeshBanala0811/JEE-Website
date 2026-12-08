@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { signIn } from 'next-auth/react'
 import { ArrowDown, ArrowRight, BookOpen, Bookmark, Crosshair, Eye, EyeOff, LockKeyhole, UserRound, X } from 'lucide-react'
+import { CreatorCredit } from '@/components/jee/creator-credit'
 import styles from './landing.module.css'
 
 type Mode = 'login' | 'register'
@@ -333,6 +334,7 @@ export function ApexLanding() {
             <h1>Know what to study next.</h1>
             <p>Revise a concept, practise it, and see where you need more work.</p>
             {actions()}
+            <CreatorCredit className="mt-5 px-3 py-2 text-sm" onDark />
           </div>
           <a className={styles.heroPreview} href="#study-session">
             <div className={styles.productBar}><span>Sample study session</span><span>Physics</span></div>
@@ -406,7 +408,6 @@ export function ApexLanding() {
           </div>
         </section>
       </main>
-      <footer className={styles.footer}><span className={styles.brand}>Apex<span>JEE</span></span><span>Made by Sandesh</span></footer>
 
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="account-title" onClose={dismiss} onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close()

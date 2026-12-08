@@ -1,5 +1,6 @@
 'use client'
 
+import { CreatorCredit } from '@/components/jee/creator-credit'
 import { useSession, signOut } from 'next-auth/react'
 import { useUiStore, type ViewId } from '@/lib/store'
 import { nextExam } from '@/lib/analytics'
@@ -22,7 +23,6 @@ import {
   PanelLeftOpen,
   ChevronsLeft,
   Flame,
-  Sparkles,
   Search,
 } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -213,11 +213,8 @@ function MadeByTag({ collapsed }: { collapsed: boolean }) {
     )
   }
   return (
-    <div className="mx-3 mt-2 flex shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-secondary/40 px-3 py-2">
-      <Sparkles className="size-4 shrink-0 text-primary" />
-      <p className="text-sm font-medium text-foreground">
-        Made By <span className="font-bold text-primary">Sandesh</span>
-      </p>
+    <div className="mx-3 mt-2 flex shrink-0">
+      <CreatorCredit className="w-full justify-center px-3 py-2 text-sm" />
     </div>
   )
 }

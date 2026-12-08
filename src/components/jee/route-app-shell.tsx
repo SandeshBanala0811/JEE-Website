@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useUiStore, VIEW_TITLES, type ViewId } from '@/lib/store'
+import { CreatorCredit } from '@/components/jee/creator-credit'
 import { Sidebar, MobileSidebar } from '@/components/jee/sidebar'
 import { CommandPalette } from '@/components/jee/command-palette'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
@@ -31,6 +32,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const sidebarCollapsed = useUiStore((s) => s.collapsed)
   const setPaletteOpen = useUiStore((s) => s.setPaletteOpen)
   const requestDialog = useUiStore((s) => s.requestDialog)
 
@@ -91,7 +93,8 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
           <div className="min-w-0">
             <h1 className="truncate font-display text-sm font-semibold tracking-tight md:text-[15px]">{meta.title}</h1>
-            <p className="hidden truncate text-xs text-muted-foreground sm:block">{meta.subtitle}</p>
+            <p className={sidebarCollapsed ? 'hidden' : 'hidden truncate text-xs text-muted-foreground lg:block'}>{meta.subtitle}</p>
+            <CreatorCredit className={sidebarCollapsed ? 'mt-0.5' : 'mt-0.5 lg:hidden'} />
           </div>
 
           <div className="ml-auto flex items-center gap-1.5 md:gap-2">
