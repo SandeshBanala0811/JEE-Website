@@ -104,11 +104,8 @@ export function ApexLanding() {
       const length = runway.offsetHeight - frame.offsetHeight
       if (length <= 0) return
       const progress = Math.min(1, Math.max(0, (stageInset(frame) - runway.getBoundingClientRect().top) / length))
-      const phase = progress * (steps.length - 1)
-      const index = Math.floor(phase)
-      // Hold each card at rest before and after sliding so its controls stay easy to use.
-      const slide = Math.min(1, Math.max(0, (phase - index - 0.18) / 0.64))
-      const position = index + slide * slide * (3 - 2 * slide)
+      // Give the first and last cards a short reading window. Between them the strip moves continuously.
+      const position = Math.min(1, Math.max(0, (progress - 0.08) / 0.84)) * (steps.length - 1)
       frame.style.setProperty('--study-position', String(position))
       frame.style.setProperty('--study-progress', String(progress))
       setActive(Math.round(position))
