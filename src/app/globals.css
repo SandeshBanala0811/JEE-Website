@@ -210,6 +210,12 @@
 .dark .apex-workspace {
   background: radial-gradient(ellipse at 20% 0%, #f3ad9f04 0%, transparent 48%), var(--background);
 }
+.dark .apex-workspace main[data-view="dashboard"] {
+  background:
+    radial-gradient(ellipse 420px 300px at 98% 36%, #d6382912, transparent 75%),
+    radial-gradient(ellipse 360px 240px at 1% 74%, #d638290b, transparent 76%),
+    var(--background);
+}
 .apex-hero {
   background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 1.5%, var(--card)), var(--card) 52%);
 }

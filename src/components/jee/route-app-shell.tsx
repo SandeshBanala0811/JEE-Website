@@ -125,7 +125,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page content */}
-        <main id="main-scroll" className="flex-1 overflow-y-auto scroll-smooth">
+        <main id="main-scroll" data-view={view} className="flex-1 overflow-y-auto scroll-smooth">
           <div className="mx-auto w-full max-w-[1440px] p-4 pb-16 md:p-6 xl:p-8">{children}</div>
         </main>
         <nav aria-label="Study navigation" className="grid shrink-0 grid-cols-5 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden">
