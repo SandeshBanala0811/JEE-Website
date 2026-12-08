@@ -7,24 +7,24 @@ import styles from './landing.module.css'
 
 type Mode = 'login' | 'register'
 const steps = [
-  { title: 'Revise the concept.', text: 'Start with the electric field of a point charge. Switch between the short note and formula sheet.', icon: BookOpen },
-  { title: 'Practise a question.', text: 'Use the formula to predict how the field changes with distance.', icon: Crosshair },
+  { title: 'Revise the concept.', text: 'Start with Newton’s second law. Switch between the short note and formula sheet.', icon: BookOpen },
+  { title: 'Practise a question.', text: 'Find the net force, then use it to calculate the acceleration.', icon: Crosshair },
   { title: 'See what to revisit.', text: 'Find the mistake you saved and jump back to the formula for your next revision.', icon: Bookmark },
 ]
 const previewSteps = [
-  { label: 'Revise', detail: 'Review the electric field formula' },
-  { label: 'Practise', detail: 'Predict what happens when distance doubles' },
+  { label: 'Revise', detail: 'Review Newton’s second law' },
+  { label: 'Practise', detail: 'Calculate acceleration from opposing forces' },
   { label: 'Revisit', detail: 'Find what to review in your Mistake Book' },
 ]
 
-const choices = ['One-half', 'One-quarter', 'Twice as strong', 'Unchanged']
+const choices = ['3.5 m/s²', '2 m/s²', '5 m/s²', '8 m/s²']
 
 function stageInset(frame: HTMLElement) {
   return Number.parseFloat(getComputedStyle(frame).getPropertyValue('--stage-top'))
 }
 
 function focusStudyStep(index: number, formula: boolean) {
-  document.getElementById(formula ? 'sample-electric-field-formula' : 'sample-step-' + index)?.focus({ preventScroll: true })
+  document.getElementById(formula ? 'sample-net-force-formula' : 'sample-step-' + index)?.focus({ preventScroll: true })
 }
 
 export function ApexLanding() {
@@ -269,31 +269,31 @@ export function ApexLanding() {
   function panel(index: number) {
     return (
       <div className={styles.product}>
-        <div className={styles.productBar}><span>Sample study session</span><span>Physics / Electrostatics</span></div>
+        <div className={styles.productBar}><span>Sample study session</span><span>Physics / Laws of Motion</span></div>
         <div className={styles.productBody}>
           {index === 0 && <>
             <div className={styles.switcher} aria-label="Revision material">
               <button type="button" aria-pressed={!formula} onClick={() => setFormula(false)}>Short note</button>
               <button type="button" aria-pressed={formula} onClick={() => setFormula(true)}>Formula sheet</button>
             </div>
-            <h3>Electric field of a point charge</h3>
-            <p>{formula ? 'E is the field magnitude, k is Coulomb’s constant, |q| is the charge magnitude, and r is the distance from the charge.' : 'Electric field is force per unit positive test charge. It points away from a positive source charge and toward a negative one.'}</p>
-            <div className={styles.equation} id="sample-electric-field-formula" tabIndex={-1}>E = k|q| / r<sup>2</sup></div>
+            <h3>Newton’s second law</h3>
+            <p>{formula ? 'Fₙₑₜ is the vector sum of the external forces, m is mass, and a is acceleration. Rearrange to get a = Fₙₑₜ / m.' : 'Acceleration points in the direction of the net force. Combine all the forces on the object before dividing by its mass.'}</p>
+            <div className={styles.equation} id="sample-net-force-formula" tabIndex={-1}>F<sub>net</sub> = ma</div>
             <button type="button" className={styles.secondary} onClick={() => go(1, 'heading')}>Practise a question</button>
           </>}
           {index === 1 && <>
-            <h3>What happens to the electric field if you double your distance from the charge?</h3>
+            <h3>A 4 kg box has a 14 N force to the right and a 6 N force to the left. What is its acceleration magnitude?</h3>
             <div className={styles.choices}>{choices.map((choice, i) => <button type="button" key={choice} aria-pressed={answer === i} onClick={() => setAnswer(i)}>{choice}</button>)}</div>
-            <div aria-live="polite">{answer !== undefined && <p><strong>{answer === 1 ? 'Correct.' : 'The field drops to one-quarter.'}</strong> Doubling r multiplies r² by 4, so the field becomes E/4.</p>}</div>
+            <div aria-live="polite">{answer !== undefined && <p><strong>{answer === 1 ? 'Correct.' : 'The acceleration is 2 m/s².'}</strong> The forces oppose each other, so the net force is 14 − 6 = 8 N to the right. Divide by 4 kg to get 2 m/s².</p>}</div>
             {answer !== undefined && answer !== 1 && !saved && <button type="button" className={styles.secondary} onClick={() => { setSaved(true); go(2, 'heading') }}>Save to sample Mistake Book</button>}
             {(saved || answer === 1) && <button type="button" className={styles.secondary} onClick={() => go(2, 'heading')}>See what to revisit</button>}
           </>}
           {index === 2 && <>
             <h3>Sample Mistake Book</h3>
-            <p>{saved ? 'Saved · Electric field when distance doubles' : 'An incorrect answer can be saved here from the practice step.'}</p>
+            <p>{saved ? 'Saved · Acceleration with opposing forces' : 'An incorrect answer can be saved here from the practice step.'}</p>
             <div className={styles.suggestion}>
               <p>Sample dashboard suggestion</p>
-              <h3>Revisit electric field</h3>
+              <h3>Revisit net force and acceleration</h3>
               <button type="button" className={styles.secondary} onClick={revisit}>Open the exact formula</button>
             </div>
           </>}
@@ -323,7 +323,7 @@ export function ApexLanding() {
           <a className={styles.heroPreview} href="#study-session">
             <div className={styles.productBar}><span>Sample study session</span><span>Physics</span></div>
             <div className={styles.previewBody}>
-              <h2>Electrostatics</h2>
+              <h2>Laws of Motion</h2>
               <ul className={styles.previewFlow}>
                 {previewSteps.map(({ label, detail }, index) => {
                   const Icon = steps[index].icon
@@ -344,7 +344,7 @@ export function ApexLanding() {
           <h2 data-reveal="left">You finished a mock.<br />What should you study next?</h2>
           <div data-reveal="right">
             <p>When your scores, mistakes, and revision materials sit in different places, it’s easy to finish a mock without a clear plan for what comes next. ApexJEE brings short notes, formula sheets, question practice, and the Mistake Book into one workspace. The difference is what happens after you get something wrong. You can save the mistake, find the concept behind it, and know what to revise in your next session.</p>
-            <p className={styles.example}>Missed an electric field question <span>→</span> Save the mistake <span>→</span> Revisit the formula</p>
+            <p className={styles.example}>Missed a net force question <span>→</span> Save the mistake <span>→</span> Revisit the formula</p>
           </div>
         </section>
 
@@ -352,7 +352,7 @@ export function ApexLanding() {
           <div className={styles.studyTrack} ref={track} data-pinned={pinned}>
             <div className={styles.studyStage} ref={stage}>
               <div className={styles.studyHeading}>
-                <p className={styles.kicker}>Sample study session / Electrostatics</p>
+                <p className={styles.kicker}>Sample study session / Laws of Motion</p>
                 <h2 id="sample-title">One chapter, three steps.</h2>
               </div>
               <nav className={styles.studyNav} aria-label="Sample study steps">
