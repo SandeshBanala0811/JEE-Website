@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { signIn } from 'next-auth/react'
-import { ArrowDown, BookOpen, Bookmark, Crosshair } from 'lucide-react'
+import { ArrowDown, ArrowRight, BookOpen, Bookmark, Crosshair, Eye, EyeOff, LockKeyhole, UserRound, X } from 'lucide-react'
 import styles from './landing.module.css'
 
 type Mode = 'login' | 'register'
@@ -14,12 +14,14 @@ const steps = [
 const choices = ['One-half', 'One-quarter', 'Twice as strong', 'Unchanged']
 
 export function ApexLanding() {
+  const site = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const request = useRef(0)
   const [mode, setMode] = useState<Mode>('login')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [active, setActive] = useState(0)
   const [formula, setFormula] = useState(false)
   const [answer, setAnswer] = useState<number>()
@@ -41,9 +43,14 @@ export function ApexLanding() {
     if (quiz.current) load.observe(quiz.current)
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) entry.target.setAttribute('data-visible', '')
+        if (!entry.isIntersecting) continue
+        entry.target.setAttribute('data-visible', '')
+        reveal.unobserve(entry.target)
       }
-    }, { threshold: 0.12 })
+    }, { threshold: 0.18, rootMargin: '0px 0px -24px 0px' })
+    for (const section of site.current?.querySelectorAll('[data-reveal]') ?? []) {
+      reveal.observe(section)
+    }
     const follow = new IntersectionObserver(entries => {
       if (matchMedia('(max-width: 760px)').matches) return
       for (const entry of entries) {
@@ -52,7 +59,6 @@ export function ApexLanding() {
     }, { rootMargin: '-35% 0px -45% 0px' })
     for (const scene of scenes.current) {
       if (!scene) continue
-      reveal.observe(scene)
       follow.observe(scene)
     }
     return () => { load.disconnect(); follow.disconnect(); reveal.disconnect() }
@@ -75,6 +81,7 @@ export function ApexLanding() {
 
   function selectMode(next: Mode) {
     setMode(next)
+    setShowPassword(false)
     setError('')
   }
 
@@ -209,7 +216,7 @@ export function ApexLanding() {
   }
 
   return (
-    <div className={styles.site}>
+    <div className={styles.site} ref={site}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a className={styles.brand} href="#top">Apex<span>JEE</span></a>
@@ -220,7 +227,7 @@ export function ApexLanding() {
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>The study workspace for JEE Main & Advanced</p>
-            <div className={styles.heroBrand}>Apex<span>JEE</span></div>
+            <div className={styles.heroBrand}><span className={styles.heroWord}>Apex</span><span className={styles.heroWord}>JEE</span></div>
             <div className={styles.trace} aria-hidden="true" />
             <h1>Know what to study next.</h1>
             <p>Revise a concept, practise it, and see where you need more work.</p>
@@ -237,36 +244,44 @@ export function ApexLanding() {
         </section>
 
         <section className={styles.problem}>
-          <h2>You finished a mock.<br />What should you study next?</h2>
-          <div>
+          <h2 data-reveal="left">You finished a mock.<br />What should you study next?</h2>
+          <div data-reveal="right">
             <p>When your scores, mistakes, and revision materials sit in different places, it’s easy to finish a mock without a clear plan for what comes next. ApexJEE brings short notes, formula sheets, question practice, and the Mistake Book into one workspace. The difference is what happens after you get something wrong. You can save the mistake, find the concept behind it, and know what to revise in your next session.</p>
             <p className={styles.example}>Missed an electric field question <span>→</span> Save the mistake <span>→</span> Revisit the formula</p>
           </div>
         </section>
 
         <section className={styles.study} id="study-session" ref={quiz}>
-          <p className={styles.kicker}>Sample study session / Electrostatics</p>
-          <h2>One chapter, three steps.</h2>
+          <div data-reveal="left">
+            <p className={styles.kicker}>Sample study session / Electrostatics</p>
+            <h2>One chapter, three steps.</h2>
+          </div>
           <div className={styles.studyGrid}>
-            <div className={styles.scenes}>
+            <div className={styles.scenes} data-active={active}>
               {steps.map(({ title, text, icon: Icon }, index) => (
                 <article className={styles.scene} key={title} data-step={index} ref={node => { scenes.current[index] = node }}>
-                  <button className={styles.stepButton} type="button" aria-pressed={active === index} onClick={() => setActive(index)}><Icon size={20} aria-hidden="true" />{title}</button>
-                  <p>{text}</p>
-                  <div className={styles.mobilePanel}>{(index === 0 || ready) && panel(index, 'mobile')}</div>
+                  <div className={styles.stepCopy} data-reveal={index % 2 === 0 ? 'left' : 'right'}>
+                    <button className={styles.stepButton} type="button" aria-pressed={active === index} onClick={() => setActive(index)}><Icon size={20} aria-hidden="true" />{title}</button>
+                    <p>{text}</p>
+                  </div>
+                  <div className={styles.mobilePanel} data-reveal={index % 2 === 0 ? 'right' : 'left'}>{(index === 0 || ready) && panel(index, 'mobile')}</div>
                 </article>
               ))}
             </div>
             <div className={styles.desktopPanel}>
-              {steps.map((step, index) => <section key={step.title} className={styles.swap} hidden={active !== index} ref={node => { panels.current[index] = node }}>{(index === 0 || ready) && panel(index, 'desktop')}</section>)}
+              <div data-reveal="right">
+                {steps.map((step, index) => <section key={step.title} className={styles.swap} hidden={active !== index} ref={node => { panels.current[index] = node }}>{(index === 0 || ready) && panel(index, 'desktop')}</section>)}
+              </div>
             </div>
           </div>
         </section>
 
         <section className={styles.final}>
-          <h2>Start with one chapter.</h2>
-          <p>Create an account to save your practice, mistakes, and revision progress.</p>
-          {actions()}
+          <div data-reveal="up">
+            <h2>Start with one chapter.</h2>
+            <p>Create an account to save your practice, mistakes, and revision progress.</p>
+            {actions()}
+          </div>
         </section>
       </main>
       <footer className={styles.footer}><span className={styles.brand}>Apex<span>JEE</span></span><span>Made by Sandesh</span></footer>
@@ -275,20 +290,40 @@ export function ApexLanding() {
         if (event.target === event.currentTarget) dialog.current?.close()
       }}>
         <div className={styles.dialogBody}>
-          <button type="button" className={styles.close} aria-label="Close account dialog" onClick={() => dialog.current?.close()}>×</button>
-          <h2 id="account-title">{mode === 'register' ? 'Create account' : 'Log in'}</h2>
-          <div className={styles.switcher} aria-label="Account form">
-            <button type="button" disabled={pending} aria-pressed={mode === 'login'} onClick={() => selectMode('login')}>Log in</button>
-            <button type="button" disabled={pending} aria-pressed={mode === 'register'} onClick={() => selectMode('register')}>Create account</button>
+          <button type="button" className={styles.close} aria-label="Close account dialog" onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>
+          <div className={styles.accountArt}>
+            <div aria-hidden="true" className={styles.accountDiagram}>
+              <div className={styles.rings}><i/><i/><i/><i/><i/><b>+</b></div>
+            </div>
+            <span className={styles.brand}>Apex<span>JEE</span></span>
+            <p>JEE Main<br />&amp; Advanced</p>
           </div>
-          <form key={mode} onSubmit={submit} aria-busy={pending}>
-            {mode === 'register' && <label>Name<input name="name" autoComplete="name" required maxLength={60} readOnly={pending} /></label>}
-            <label>Username<input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required readOnly={pending} /></label>
-            <label>Password<input type="password" name="password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required readOnly={pending} /></label>
-            {mode === 'register' && <p className={styles.hint}>Use at least 8 characters for your password.</p>}
-            <div role="alert">{error && <p className={styles.error}>{error}</p>}</div>
-            <button className={styles.primary} type="submit" disabled={pending}>{pending ? (mode === 'register' ? 'Creating account…' : 'Logging in…') : (mode === 'register' ? 'Create account' : 'Log in')}</button>
-          </form>
+          <div className={styles.accountContent}>
+            <p className={styles.accountBrand}>Apex<span>JEE</span></p>
+            <h2 id="account-title">{mode === 'register' ? 'Create account' : 'Log in'}</h2>
+            <div className={styles.accountModes} data-mode={mode} aria-label="Account form">
+              <button type="button" disabled={pending} aria-pressed={mode === 'login'} onClick={() => { if (mode !== 'login') selectMode('login') }}>Log in</button>
+              <button type="button" disabled={pending} aria-pressed={mode === 'register'} onClick={() => { if (mode !== 'register') selectMode('register') }}>Create account</button>
+            </div>
+            <form key={mode} onSubmit={submit} aria-busy={pending}>
+              {mode === 'register' && <label>Name<span className={styles.accountField}><UserRound size={16} aria-hidden="true" /><input name="name" autoComplete="name" required maxLength={60} readOnly={pending} /></span></label>}
+              <label>Username<span className={styles.accountField}><UserRound size={16} aria-hidden="true" /><input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required readOnly={pending} /></span></label>
+              <label htmlFor="account-password">Password</label>
+              <div className={styles.accountField}>
+                <LockKeyhole size={16} aria-hidden="true" />
+                <input id="account-password" type={showPassword ? 'text' : 'password'} name="password" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} aria-describedby={mode === 'register' ? 'password-hint' : undefined} required readOnly={pending} />
+                <button type="button" className={styles.passwordToggle} aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(value => !value)}>
+                  {showPassword ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+                </button>
+              </div>
+              {mode === 'register' && <p className={styles.hint} id="password-hint">Use at least 8 characters for your password.</p>}
+              <div className={styles.accountError} role="alert">{error && <p className={styles.error}>{error}</p>}</div>
+              <button className={styles.primary + ' ' + styles.accountSubmit} type="submit" disabled={pending}>
+                {pending ? (mode === 'register' ? 'Creating account…' : 'Logging in…') : (mode === 'register' ? 'Create account' : 'Log in')}
+                {!pending && <ArrowRight size={17} aria-hidden="true" />}
+              </button>
+            </form>
+          </div>
         </div>
       </dialog>
     </div>

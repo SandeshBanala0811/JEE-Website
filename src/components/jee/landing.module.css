@@ -11,7 +11,7 @@
 .headerInner,.hero,.problem,.study,.footer {width:min(100% - 96px,1280px);margin-inline:auto}
 .headerInner,.footer {min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand {font-size:1.3rem;font-weight:800;letter-spacing:-.055em;white-space:nowrap;text-decoration:none;color:var(--ink)}
-.brand span,.heroBrand span {color:var(--red)}
+.brand span,.heroWord:last-child,.accountBrand span {color:var(--red)}
 .actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .header .actions {flex-wrap:nowrap}
 .primary,.textButton,.secondary,.switcher button,.choices button {
@@ -29,7 +29,7 @@
 .trace {height:1px;background:linear-gradient(90deg,var(--red) 80%,#d6382900);width:calc(100% + clamp(36px,6vw,94px));transform-origin:left;animation:trace 700ms cubic-bezier(.22,.7,.3,1) both;margin-bottom:24px;position:relative}
 @keyframes trace {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 .hero h1 {font-size:clamp(1.65rem,3.4vw,3.1rem);letter-spacing:-.06em;line-height:1.06}
-.hero h1 + p,.final > p {margin:14px 0 24px;color:var(--muted);font-size:1.0625rem;line-height:1.6;max-width:38ch}
+.hero h1 + p,.final p {margin:14px 0 24px;color:var(--muted);font-size:1.0625rem;line-height:1.6;max-width:38ch}
 .heroPreview,.product {display:block;min-width:0;border:1px solid #50352d;border-radius:14px;overflow:hidden;background:#191513;color:inherit;text-decoration:none;box-shadow:0 18px 54px #0006}
 .heroPreview:hover {border-color:#ac5b49}
 .productBar {background:#1b1513;border-bottom:1px solid #392b26;display:flex;justify-content:space-between;gap:8px;padding:15px 18px;font-size:.8125rem;font-weight:650}
@@ -63,9 +63,9 @@
 .scene:last-child {min-height:min(52vh,440px)}
 .stepButton {display:flex;align-items:center;gap:10px;padding:10px;text-align:left;color:var(--ink);font-size:1.1rem;letter-spacing:-.02em;font-weight:650;border:1px solid transparent;border-radius:8px;background:transparent}
 .stepButton[aria-pressed=true] {border-color:#794135;background:#291916;color:#ffb19e}
-.scene > p {margin:10px 0 0 11px;max-width:34ch}
+.stepCopy > p {margin:10px 0 0 11px;max-width:34ch}
 .desktopPanel {position:sticky;top:88px}
-.swap:not([hidden]) {animation:swap 240ms ease-out both}
+.swap:not([hidden]) {animation:swap 320ms var(--ease-out) both}
 @keyframes swap {from {opacity:.35;transform:translateY(12px)} to {opacity:1;transform:translateY(0)}}
 .mobilePanel {display:none}
 .product {font-family:var(--font-reading,var(--font-geist-sans)),system-ui,sans-serif}
@@ -77,21 +77,75 @@
 .equation {width:100%;color:#ffc4b5;background:#281814;border:1px solid #593226;border-radius:8px;padding:15px;font:1.35rem var(--font-geist-mono),monospace}
 .suggestion {border-top:1px solid var(--line);padding-top:14px;width:100%;display:grid;gap:9px;justify-items:start}
 .final {text-align:center;padding:clamp(58px,11vw,130px) 20px;background:radial-gradient(ellipse at bottom,#401e16,transparent 69%),#17110f;border-block:1px solid var(--line)}
-.final > p {margin-inline:auto}
+.final p {margin-inline:auto}
 .final .actions {justify-content:center}
 .footer {color:var(--muted);font-size:.875rem}
 .locked {overflow:hidden;scrollbar-gutter:stable;overscroll-behavior:none}
 .dialog {position:fixed;inset:var(--visible-top,0px) 0 auto;margin:0;border:0;padding:12px;width:100%;max-width:none;height:var(--visible-height,100dvh);max-height:none;background:transparent;color:var(--ink);font-family:var(--font-geist-sans),sans-serif;overflow:auto;overscroll-behavior:contain}
 .dialog[open] {display:flex}
-.dialog::backdrop {background:#000c}
-.dialogBody {position:relative;width:min(100%,440px);margin:auto;padding:26px;background:#201815;border:1px solid #604236;border-radius:14px;box-shadow:0 35px 90px #0009;animation:drop 240ms ease-out both}
-@keyframes drop {from {opacity:0;transform:translateY(-15px)} to {opacity:1;transform:translateY(0)}}
-.dialog h2 {padding-right:36px;font-size:2rem;margin-bottom:18px}
-.close {position:absolute;right:10px;top:9px;width:44px;height:44px;color:var(--ink);background:transparent;border:0;border-radius:8px;font-size:1.65rem}
-.close:hover {background:#392920}
-.dialog form {display:grid;gap:12px;margin-top:16px}
-.dialog label {display:grid;gap:5px;font-size:.875rem;font-weight:650}
-.dialog input {min-width:0;width:100%;min-height:44px;border:1px solid #694d41;border-radius:7px;background:#140f0d;color:var(--ink);font:inherit;font-size:1rem;padding:8px 12px}
+.dialog::backdrop {background:#080605d9;backdrop-filter:blur(7px);animation:dim 240ms ease-out both}
+@keyframes dim {from {opacity:0} to {opacity:1}}
+.dialogBody {
+  position:relative;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);
+  width:min(100%,780px);margin:auto;overflow:hidden;
+  background:#1c1614;border:1px solid #65463e;border-radius:19px;
+  box-shadow:0 28px 96px #000b,0 0 44px #d638291a;animation:drop 240ms var(--ease-out) both;
+}
+@keyframes drop {from {opacity:0;transform:translateY(-20px) scale(.985)} to {opacity:1;transform:translateY(0) scale(1)}}
+.accountArt {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  padding:34px;min-height:410px;border-right:1px solid #60392d;
+  background:radial-gradient(ellipse at 50% 52%,#6b3025 0%,transparent 66%),#2a1915;
+}
+.accountArt .brand {align-self:flex-start;color:var(--ink);font-size:1.45rem}
+.accountArt p {font-family:var(--landing-barlow),'Arial Narrow',sans-serif;font-size:3.6rem;font-weight:700;line-height:.94;letter-spacing:-.02em;color:#ffe5d9}
+.accountDiagram {
+  position:absolute;inset:0 0 16%;z-index:-1;display:grid;place-items:center;
+  background:linear-gradient(90deg,transparent calc(50% - .5px),#ff9a891c 50%,transparent calc(50% + .5px)),
+    linear-gradient(transparent calc(50% - .5px),#ff9a892b 50%,transparent calc(50% + .5px)),
+    repeating-linear-gradient(0deg,#ffb19e0b 0 1px,transparent 1px 25px),
+    repeating-linear-gradient(90deg,#ffb19e0b 0 1px,transparent 1px 25px);
+  mask-image:linear-gradient(transparent,#000 26% 72%,transparent);
+}
+.accountDiagram .rings {width:min(84%,272px);transform:rotateX(22deg) rotate(-14deg)}
+.accountContent {padding:34px;min-width:0;align-self:center}
+.accountBrand {display:none}
+.dialog h2 {padding-right:28px;font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:21px}
+.close {
+  position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:44px;height:44px;
+  color:#d8c6bf;background:#241c19;border:1px solid #4c3932;border-radius:9px;
+}
+.close:hover {color:var(--ink);background:#392920}
+.accountModes {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #49332c;border-radius:10px;background:#140f0e}
+.accountModes::before {
+  content:'';position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc(50% - 6px);
+  border:1px solid #78493c;border-radius:7px;background:#37231d;
+  transition:transform 240ms var(--ease-out);
+}
+.accountModes[data-mode=register]::before {transform:translateX(calc(100% + 4px))}
+.accountModes button {min-height:40px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:.875rem;font-weight:650;padding-inline:6px}
+.accountModes button[aria-pressed=true] {color:#ffd2c5}
+.dialog form {display:grid;gap:12px;margin-top:20px}
+.dialog label {display:grid;gap:6px;font-size:.875rem;font-weight:650}
+.dialog label[for=account-password] + .accountField {margin-top:-6px}
+.accountField {
+  display:flex;align-items:center;min-width:0;gap:10px;padding-left:12px;border:1px solid #594137;
+  border-radius:8px;background:#130f0e;color:#c18c7b;transition:border-color 160ms,box-shadow 160ms;
+}
+.accountField:focus-within {border-color:#f0836f;box-shadow:0 0 0 3px #ed74532b}
+.accountField > svg {flex:none}
+.dialog input {min-width:0;width:100%;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;padding:8px 10px 8px 0}
+.dialog input:focus-visible {outline:0}
+.passwordToggle {flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:7px;background:transparent;color:#d6aea1}
+.passwordToggle:hover {color:var(--ink);background:#281c17}
+.accountError:empty {display:none}
+.accountSubmit {
+  position:relative;min-height:47px;margin-top:4px;background:linear-gradient(110deg,#ef806c,#df5141);border-color:#ee8d7c;
+  box-shadow:0 5px 19px #d6382926;transition:box-shadow 180ms,background-color 180ms;
+}
+.accountSubmit:hover {background:linear-gradient(110deg,#ff927e,#f06854);box-shadow:0 6px 24px #d6382950}
+.accountSubmit svg {position:absolute;right:14px;top:50%;transform:translateY(-50%);transition:transform 180ms}
+.accountSubmit:hover svg {transform:translate(3px,-50%)}
 .hint,.error {font-size:.875rem;line-height:1.45}
 .hint {color:var(--muted)}
 .error {color:#ffab9a}
@@ -112,10 +166,73 @@
   .scenes {padding-left:11px}
   .scene,.scene:last-child {min-height:auto;padding:0 0 36px;scroll-margin-top:76px}
   .scene:last-child {padding-bottom:0}
-  .scene[data-visible] .mobilePanel {animation:swap 280ms ease-out both}
+  
   .studyGrid {margin-top:25px}
 }
+
+
+.site {--ease-out:cubic-bezier(.2,.72,.26,1)}
+.site main {overflow-x:clip;scroll-margin-top:70px}
+.hero {position:relative;isolation:isolate}
+.hero::before {
+  content:'';position:absolute;z-index:-1;inset:2% -9% 3% 10%;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 46%,#48231a85,transparent 58%);
+}
+.heroBrand {display:flex;align-items:baseline}
+.heroWord {display:inline-block;animation:word-enter 760ms var(--ease-out) both}
+.heroWord:last-child {animation-delay:75ms}
+@keyframes word-enter {
+  from {opacity:.22;clip-path:inset(0 0 90%);transform:translateY(24px)}
+  to {opacity:1;clip-path:inset(0 0 0);transform:translateY(0)}
+}
+.heroPreview {animation:preview-enter 860ms var(--ease-out) both}
+@keyframes preview-enter {
+  from {opacity:.4;transform:translate(34px,18px) scale(.975)}
+  to {opacity:1;transform:none}
+}
+.field .rings {animation:charge-enter 1100ms 100ms var(--ease-out) both}
+@keyframes charge-enter {from {opacity:.35;transform:scale(.65)} to {opacity:1;transform:scale(1)}}
+.field::after {animation:scan 950ms var(--ease-out) both}
+@keyframes scan {from {left:0;opacity:.12} to {left:50%;opacity:1}}
+.trace::after {
+  content:'';position:absolute;right:3%;top:-2px;width:5px;height:5px;border-radius:50%;
+  background:#ff907b;box-shadow:0 0 10px 3px #e35643;animation:trace-flare 700ms ease-out both;
+}
+@keyframes trace-flare {0%,100% {opacity:0} 48% {opacity:1}}
+.heroPreview .previewFooter svg {transition:transform 240ms var(--ease-out)}
+.heroPreview:is(:hover,:focus-visible) .previewFooter svg {transform:translateY(4px)}
+[data-reveal="left"] {--reveal-x:-40px}
+[data-reveal="right"] {--reveal-x:40px}
+[data-reveal="up"] {--reveal-y:26px}
+.site [data-reveal][data-visible] {animation:section-enter 720ms var(--ease-out) both}
+.site [data-reveal]:focus-within {animation:none}
+@keyframes section-enter {
+  from {opacity:.28;transform:translate(var(--reveal-x,0),var(--reveal-y,0))}
+  to {opacity:1;transform:none}
+}
+.scenes {position:relative}
+.scenes::before {
+  content:'';position:absolute;top:0;bottom:0;left:-1px;width:2px;pointer-events:none;
+  background:linear-gradient(#ff9a89,var(--red));transform-origin:top;
+  transform:scaleY(var(--study-progress,.14));transition:transform 550ms var(--ease-out);
+}
+.scenes[data-active="1"] {--study-progress:.52}
+.scenes[data-active="2"] {--study-progress:.92}
+.stepButton {transition:background-color 200ms,border-color 200ms,color 200ms}
+.final > div {width:min(100%,650px);margin-inline:auto}
+@media (max-width:760px) {
+  [data-reveal="left"] {--reveal-x:-23px}
+  [data-reveal="right"] {--reveal-x:23px}
+  .hero::before {inset:10% -12% 0 -12%}
+  .dialogBody {grid-template-columns:1fr;width:min(100%,460px);border-top:2px solid #c96351}
+  .accountArt {display:none}
+  .accountContent {padding:24px clamp(16px,5vw,28px)}
+  .accountContent .accountBrand {display:block;font-size:.95rem;font-weight:800;letter-spacing:-.04em;margin-bottom:10px}
+}
 @media (prefers-reduced-motion:reduce) {
-  .trace,.swap:not([hidden]),.dialogBody,.scene[data-visible] .mobilePanel {animation:none}
   .site,.site * {scroll-behavior:auto!important}
+  .trace,.trace::after,.heroWord,.heroPreview,.field .rings,.field::after,.swap:not([hidden]),
+  .site [data-reveal][data-visible],.dialog::backdrop,.dialogBody {animation:none}
+  .trace::after {opacity:0}
+  .scenes::before,.stepButton,.heroPreview .previewFooter svg,.accountModes::before,.accountSubmit svg {transition:none}
 }
