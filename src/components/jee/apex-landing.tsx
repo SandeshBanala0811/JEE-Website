@@ -331,7 +331,7 @@ export function ApexLanding() {
             <p className={styles.kicker}>The study workspace for JEE Main & Advanced</p>
             <div className={styles.heroBrand}><span className={styles.heroWord}>Apex</span><span className={styles.heroWord}>JEE</span></div>
             <div className={styles.trace} aria-hidden="true" />
-            <h1>Know what to study next.</h1>
+            <h1>Your JEE prep, at your pace.</h1>
             <p>Revise a concept, practise it, and see where you need more work.</p>
             {actions()}
             <CreatorCredit className="mt-5 px-3 py-2 text-sm" onDark />
