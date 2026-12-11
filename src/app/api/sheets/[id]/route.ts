@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { sheetAccessWhere } from '@/lib/sheet-access'
 import { requireAuth, unauthorized, serverError, notFound } from '@/lib/api-helpers'
 
 const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
@@ -25,7 +26,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (!session) return unauthorized()
   const { id } = await params
   try {
-    const existing = await db.sheet.findUnique({ where: { id } })
+    const existing = await db.sheet.findFirst({ where: { id, ...sheetAccessWhere(session.user.id) } })
     if (!existing) return notFound('Sheet not found')
     const body = (await req.json()) as Record<string, unknown>
 
@@ -70,7 +71,7 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   if (!session) return unauthorized()
   const { id } = await params
   try {
-    const existing = await db.sheet.findUnique({ where: { id }, select: { id: true } })
+    const existing = await db.sheet.findFirst({ where: { id, ...sheetAccessWhere(session.user.id) }, select: { id: true } })
     if (!existing) return notFound('Sheet not found')
 
     const me = await db.user.findUnique({ where: { id: session.user!.id }, select: { role: true } })

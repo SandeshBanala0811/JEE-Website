@@ -1,4 +1,5 @@
 import { db } from '@/lib/db'
+import { sheetAccessWhere } from '@/lib/sheet-access'
 import { requireAuth } from '@/lib/api-helpers'
 import { CHAPTERS, REVISION_EXCLUDED, SUBJECTS } from '@/lib/chapters'
 import type {
@@ -186,6 +187,7 @@ export async function getSheets(): Promise<{ sheets: Sheet[] }> {
   })
   const hiddenIds = new Set(hidden.map((h) => h.sheetId))
   const sheets = await db.sheet.findMany({
+    where: sheetAccessWhere(userId),
     orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
     select: SHEET_SELECT,
   })

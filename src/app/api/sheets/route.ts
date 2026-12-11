@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { sheetAccessWhere } from '@/lib/sheet-access'
 import { requireAuth, unauthorized, serverError, badRequest } from '@/lib/api-helpers'
 
 const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
@@ -38,7 +39,7 @@ export async function GET(req: Request) {
     const subject = searchParams.get('subject')
     const kind = searchParams.get('kind')
 
-    const where: Record<string, unknown> = {}
+    const where = sheetAccessWhere(session.user.id)
     if (subject) where.subject = subject
     if (kind) where.kind = kind
 

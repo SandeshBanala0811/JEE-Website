@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useFormulas, useFormulaState, useCollections, useCreateCollection, useDeleteCollection, useCollectionFormula } from '@/hooks/use-data'
 import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
 import { Latex } from '@/components/jee/latex'
@@ -25,6 +25,7 @@ import {
   ListChecks,
   FlaskConical,
   ChevronLeft,
+  Maximize2,
 } from 'lucide-react'
 import type { Formula } from '@/lib/types'
 
@@ -46,6 +47,8 @@ export function FormulaHubView() {
   const [filter, setFilter] = useState<Filter>('all')
   const [collectionsOpen, setCollectionsOpen] = useState(false)
   const [newColName, setNewColName] = useState('')
+  const [expandedFormula, setExpandedFormula] = useState<Formula | null>(null)
+  const expandTrigger = useRef<HTMLButtonElement | null>(null)
   const [addToFormula, setAddToFormula] = useState<Formula | null>(null)
 
   const chapters = useMemo(() => {
@@ -345,7 +348,7 @@ export function FormulaHubView() {
                 return (
                   <div
                     key={f.id}
-                    className="apex-panel group flex flex-col rounded-xl border bg-card p-4"
+                    className="apex-panel group flex min-w-0 flex-col rounded-xl border bg-card p-4"
                     style={{ animationDelay: `${Math.min(idx, 12) * 20}ms` }}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -394,8 +397,22 @@ export function FormulaHubView() {
                       </div>
                     </div>
 
-                    <div className="mt-2.5 min-h-[52px] flex-1 overflow-x-auto rounded-lg border bg-secondary/30 px-3 py-2">
-                      <Latex tex={f.latex} />
+                    <div className="mt-2.5 flex min-w-0 flex-1 items-start gap-1 rounded-lg border bg-secondary/30 p-2">
+                      <div className="min-w-0 flex-1 overflow-x-auto px-1 [&_.katex-display]:my-1 [&_.katex-display]:text-left">
+                        <Latex tex={f.latex} />
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 shrink-0"
+                        aria-label={`Expand formula: ${f.title}`}
+                        onClick={(event) => {
+                          expandTrigger.current = event.currentTarget
+                          setExpandedFormula(f)
+                        }}
+                      >
+                        <Maximize2 className="size-4" aria-hidden="true" />
+                      </Button>
                     </div>
 
                     {f.notes ? <p className="mt-2 apex-reading line-clamp-2 text-xs leading-relaxed text-muted-foreground">{f.notes}</p> : null}
@@ -446,6 +463,33 @@ export function FormulaHubView() {
           )}
         </div>
       </div>
+
+      <Dialog open={expandedFormula !== null} onOpenChange={(open) => !open && setExpandedFormula(null)}>
+        <DialogContent
+          className="grid min-w-0 grid-cols-[minmax(0,1fr)] p-4 sm:max-w-4xl sm:p-6"
+          onCloseAutoFocus={(event) => {
+            if (expandTrigger.current?.isConnected) {
+              event.preventDefault()
+              expandTrigger.current.focus()
+            }
+          }}
+        >
+          <DialogHeader className="pr-8 text-left">
+            <DialogTitle>{expandedFormula?.title}</DialogTitle>
+            <DialogDescription>{expandedFormula?.chapter}</DialogDescription>
+          </DialogHeader>
+          {expandedFormula && (
+            <div
+              className="max-h-[50dvh] min-w-0 overflow-auto rounded-lg border bg-secondary/30 p-3 [&_.katex-display]:my-1 [&_.katex-display]:text-left"
+              tabIndex={0}
+              role="region"
+              aria-label="Equation"
+            >
+              <Latex tex={expandedFormula.latex} />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Collections manager */}
       <Dialog open={collectionsOpen} onOpenChange={setCollectionsOpen}>

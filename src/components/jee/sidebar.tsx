@@ -23,10 +23,8 @@ import {
   PanelLeftOpen,
   ChevronsLeft,
   Flame,
-  Search,
 } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { ThemeToggle } from '@/components/jee/theme-toggle'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useMounted } from '@/hooks/use-mounted'
 
@@ -152,13 +150,11 @@ export function SidebarContent({
   onSelect: (v: ViewId) => void
   collapsed: boolean
 }) {
-  const openPalette = useUiStore((s) => s.setPaletteOpen)
   return (
     <div className="flex h-full flex-col">
       <div className={cn('flex h-14 items-center border-b px-3', collapsed && 'justify-center px-0')}>
         <Logo compact={collapsed} />
       </div>
-      <MadeByTag collapsed={collapsed} />
       <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-3" aria-label="Main navigation">
         {NAV.map((group) => (
           <div key={group.section}>
@@ -173,48 +169,11 @@ export function SidebarContent({
           </div>
         ))}
       </nav>
-      {!collapsed && (
-        <div className="mx-2 mb-2 hidden border-t pt-2 lg:block">
-          <button onClick={() => openPalette(true)} className="flex w-full items-center gap-2 rounded-lg border bg-secondary/50 px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground" aria-label="Quick search">
-            <Search className="size-4 text-primary" />
-            <span className="flex-1 text-left">Quick search</span>
-            <kbd className="font-mono text-[10px] text-primary">Ctrl K</kbd>
-          </button>
-        </div>
-      )}
       {!collapsed && <CountdownWidget />}
-      <div className={cn('flex items-center gap-1 border-t p-2', collapsed && 'flex-col')}>
-        <ThemeToggle />
-        <CollapseButton />
+      <div className="shrink-0 border-t pb-2">
+        {!collapsed && <div className="px-3 pt-2"><CreatorCredit /></div>}
+        <div className="flex justify-center px-2 pt-1"><CollapseButton /></div>
       </div>
-    </div>
-  )
-}
-
-/** Creator credit below the sidebar logo. */
-function MadeByTag({ collapsed }: { collapsed: boolean }) {
-  if (collapsed) {
-    return (
-      <div className="flex shrink-0 justify-center pt-2">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div
-              className="flex size-8 items-center justify-center rounded-lg border border-border bg-secondary text-sm font-bold text-primary"
-              aria-label="Made By Sandesh"
-            >
-              S
-            </div>
-          </TooltipTrigger>
-          <TooltipContent side="right" className="text-xs">
-            Made By Sandesh
-          </TooltipContent>
-        </Tooltip>
-      </div>
-    )
-  }
-  return (
-    <div className="mx-3 mt-2 flex shrink-0">
-      <CreatorCredit className="w-full justify-center px-3 py-2 text-sm" />
     </div>
   )
 }
