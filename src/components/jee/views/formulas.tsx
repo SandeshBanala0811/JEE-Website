@@ -41,6 +41,7 @@ export function FormulaHubView() {
   const deleteCollection = useDeleteCollection()
   const colFormula = useCollectionFormula()
 
+  const [feedback, setFeedback] = useState<{ id: string; kind: 'bookmark' | 'revised'; sequence: number } | null>(null)
   const [subject, setSubject] = useState<Subject>('PHYSICS')
   const [chapter, setChapter] = useState<string | null>(null)
   const [query, setQuery] = useState('')
@@ -112,8 +113,14 @@ export function FormulaHubView() {
     [formulas]
   )
 
-  const toggleBookmark = (f: Formula) => state.mutate({ formulaId: f.id, bookmarked: !f.bookmarked })
-  const toggleRevised = (f: Formula) => state.mutate({ formulaId: f.id, revised: !f.revised })
+  const toggleBookmark = (f: Formula) => {
+    if (!f.bookmarked) setFeedback((previous) => ({ id: f.id, kind: 'bookmark', sequence: (previous?.sequence ?? 0) + 1 }))
+    state.mutate({ formulaId: f.id, bookmarked: !f.bookmarked })
+  }
+  const toggleRevised = (f: Formula) => {
+    if (!f.revised) setFeedback((previous) => ({ id: f.id, kind: 'revised', sequence: (previous?.sequence ?? 0) + 1 }))
+    state.mutate({ formulaId: f.id, revised: !f.revised })
+  }
 
   const colsFor = (formulaId: string) =>
     (collections.data ?? []).filter((c) => c.items.some((i) => i.formulaId === formulaId))
@@ -381,7 +388,7 @@ export function FormulaHubView() {
                               )}
                               aria-label={f.bookmarked ? 'Remove bookmark' : 'Bookmark formula'}
                             >
-                              <Star className={cn('size-4', f.bookmarked && 'fill-amber-400')} />
+                              <Star key={feedback?.id === f.id && feedback.kind === 'bookmark' ? feedback.sequence : 'idle'} className={cn('size-4', f.bookmarked && 'fill-amber-400', f.bookmarked && feedback?.id === f.id && feedback.kind === 'bookmark' && 'apex-feedback-pop')} />
                             </button>
                           </TooltipTrigger>
                           <TooltipContent>{f.bookmarked ? 'Remove bookmark' : 'Bookmark'}</TooltipContent>
@@ -396,7 +403,7 @@ export function FormulaHubView() {
                               )}
                               aria-label={f.revised ? 'Mark as not revised' : 'Mark as revised'}
                             >
-                              <CheckCircle2 className="size-4" />
+                              <CheckCircle2 key={feedback?.id === f.id && feedback.kind === 'revised' ? feedback.sequence : 'idle'} className={cn('size-4', f.revised && feedback?.id === f.id && feedback.kind === 'revised' && 'apex-feedback-check')} />
                             </button>
                           </TooltipTrigger>
                           <TooltipContent>{f.revised ? 'Mark not revised' : 'Mark revised'}</TooltipContent>
