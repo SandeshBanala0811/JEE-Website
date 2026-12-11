@@ -1,4 +1,5 @@
 import { db } from '@/lib/db'
+import { sheetAccessWhere } from '@/lib/sheet-access'
 import { requireAuth, unauthorized, notFound, serverError } from '@/lib/api-helpers'
 
 // Streams the stored PDF bytes. Open in a browser tab (inline) or download
@@ -9,8 +10,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!session) return unauthorized()
   const { id } = await params
   try {
-    const sheet = await db.sheet.findUnique({
-      where: { id },
+    const sheet = await db.sheet.findFirst({
+      where: { id, ...sheetAccessWhere(session.user.id) },
       select: { data: true, fileName: true, mimeType: true, title: true },
     })
     if (!sheet?.data) return notFound('File not found')
@@ -24,7 +25,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         'Content-Type': sheet.mimeType || 'application/pdf',
         'Content-Length': String(sheet.data.byteLength),
         'Content-Disposition': `${download ? 'attachment' : 'inline'}; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(name)}`,
-        'Cache-Control': 'private, max-age=86400',
+        'Cache-Control': 'private, no-store',
       },
     })
   } catch (e) {

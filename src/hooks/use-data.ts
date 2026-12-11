@@ -43,7 +43,7 @@ import type { MockTest, Profile, Formula, FormulaCollection, RevisionChapter, Re
 
 /* ---------------- profile ---------------- */
 export function useProfile() {
-  return useQuery({ queryKey: qk.profile, queryFn: fetchProfile })
+  return useQuery({ queryKey: qk.profile, queryFn: fetchProfile, staleTime: 60_000 })
 }
 export function useUpdateProfile() {
   const qc = useQueryClient()
@@ -59,7 +59,7 @@ export function useUpdateProfile() {
 
 /* ---------------- mock tests ---------------- */
 export function useMockTests() {
-  return useQuery({ queryKey: qk.mockTests, queryFn: fetchMockTests })
+  return useQuery({ queryKey: qk.mockTests, queryFn: fetchMockTests, staleTime: 60_000 })
 }
 export function useCreateMockTest() {
   const qc = useQueryClient()
@@ -134,7 +134,7 @@ export function useFormulaState() {
 
 /* ---------------- collections ---------------- */
 export function useCollections() {
-  return useQuery({ queryKey: qk.collections, queryFn: fetchCollections })
+  return useQuery({ queryKey: qk.collections, queryFn: fetchCollections, staleTime: 60_000 })
 }
 export function useCreateCollection() {
   const qc = useQueryClient()
@@ -187,7 +187,7 @@ export function useCollectionFormula() {
 
 /* ---------------- revision ---------------- */
 export function useRevision() {
-  return useQuery({ queryKey: qk.revision, queryFn: fetchRevision })
+  return useQuery({ queryKey: qk.revision, queryFn: fetchRevision, staleTime: 60_000 })
 }
 export function useUpdateRevisionChapter() {
   const qc = useQueryClient()
@@ -230,7 +230,7 @@ export function useAddRevisionLog() {
 
 /* ---------------- practice ---------------- */
 export function usePractice() {
-  return useQuery({ queryKey: qk.practice, queryFn: fetchPractice })
+  return useQuery({ queryKey: qk.practice, queryFn: fetchPractice, staleTime: 60_000 })
 }
 export function useCreatePractice() {
   const qc = useQueryClient()
@@ -269,7 +269,7 @@ export function useDeletePractice() {
 
 /* ---------------- mistakes ---------------- */
 export function useMistakes() {
-  return useQuery({ queryKey: qk.mistakes, queryFn: fetchMistakes })
+  return useQuery({ queryKey: qk.mistakes, queryFn: fetchMistakes, staleTime: 60_000 })
 }
 export function useCreateMistake() {
   const qc = useQueryClient()
@@ -308,7 +308,7 @@ export function useDeleteMistake() {
 
 /* ---------------- goals ---------------- */
 export function useGoals() {
-  return useQuery({ queryKey: qk.goals, queryFn: fetchGoals })
+  return useQuery({ queryKey: qk.goals, queryFn: fetchGoals, staleTime: 60_000 })
 }
 export function useCreateGoal() {
   const qc = useQueryClient()

@@ -1,17 +1,19 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireAuth, unauthorized, serverError, badRequest, parseDate } from '@/lib/api-helpers'
+import { requireAuth, unauthorized, serverError, badRequest, parseDate, timedReadJson } from '@/lib/api-helpers'
 import { SUBJECTS, MISTAKE_TYPES } from '@/lib/chapters'
 
 export async function GET() {
+  const startedAt = performance.now()
   const session = await requireAuth()
   if (!session) return unauthorized()
+  const readStartedAt = performance.now()
   try {
     const mistakes = await db.mistake.findMany({
       where: { userId: session.user.id },
       orderBy: { date: 'desc' },
     })
-    return NextResponse.json(mistakes)
+    return timedReadJson(mistakes, startedAt, readStartedAt)
   } catch (e) {
     console.error('GET mistakes', e)
     return serverError()

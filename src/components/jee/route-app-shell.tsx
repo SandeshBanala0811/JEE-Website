@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useUiStore, VIEW_TITLES, type ViewId } from '@/lib/store'
-import { CreatorCredit } from '@/components/jee/creator-credit'
 import { Sidebar, MobileSidebar } from '@/components/jee/sidebar'
 import { CommandPalette } from '@/components/jee/command-palette'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
@@ -14,7 +13,7 @@ import { useMounted } from '@/hooks/use-mounted'
 import { nextExam } from '@/lib/analytics'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
-import { Menu, Search, Command as CommandIcon, CalendarClock, House, BookOpen, PencilLine, ClipboardList } from 'lucide-react'
+import { Menu, Search, CalendarClock, House, BookOpen, PencilLine, ClipboardList } from 'lucide-react'
 import Link from 'next/link'
 
 const mobileTabs = [
@@ -72,6 +71,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
   const meta = VIEW_TITLES[view] ?? VIEW_TITLES.dashboard
   const { data: profile } = useProfile()
   const mounted = useMounted()
+  const searchShortcut = mounted && /^Mac/.test(navigator.platform) ? '⌘K' : 'Ctrl K'
   // Gated until mounted so the server and the first client render agree on
   // this conditional subtree (radix id consumers follow it in the header).
   const exam = mounted ? nextExam(profile) : null
@@ -85,7 +85,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="apex-workspace flex h-dvh overflow-hidden">
-      <Sidebar view={view} onSelect={navigate} />
+      <Sidebar view={view} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
@@ -94,7 +94,6 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
           <div className="min-w-0">
             <h1 className="truncate font-display text-sm font-semibold tracking-tight md:text-[15px]">{meta.title}</h1>
             <p className={sidebarCollapsed ? 'hidden' : 'hidden truncate text-xs text-muted-foreground lg:block'}>{meta.subtitle}</p>
-            <CreatorCredit className={sidebarCollapsed ? 'mt-0.5' : 'mt-0.5 lg:hidden'} />
           </div>
 
           <div className="ml-auto flex items-center gap-1.5 md:gap-2">
@@ -114,7 +113,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
               <Search className="size-3.5 text-primary" />
               <span className="hidden sm:inline">Search or jump to…</span>
               <kbd className="hidden items-center gap-0.5 rounded border bg-background px-1 font-mono text-[10px] sm:flex">
-                <CommandIcon className="size-2.5" />K
+                {searchShortcut}
               </kbd>
             </button>
 
@@ -154,7 +153,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
                 <SheetTitle>Navigation</SheetTitle>
                 <SheetDescription>Main navigation menu</SheetDescription>
               </SheetHeader>
-              <MobileSidebar view={view} onSelect={navigate} />
+              <MobileSidebar view={view} onNavigate={() => setMobileOpen(false)} />
             </SheetContent>
           </Sheet>
         </nav>

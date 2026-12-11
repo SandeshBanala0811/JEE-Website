@@ -1,17 +1,19 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireAuth, unauthorized, serverError, badRequest, parseDate } from '@/lib/api-helpers'
+import { requireAuth, unauthorized, serverError, badRequest, parseDate, timedReadJson } from '@/lib/api-helpers'
 import { GOAL_CATEGORIES } from '@/lib/chapters'
 
 export async function GET() {
+  const startedAt = performance.now()
   const session = await requireAuth()
   if (!session) return unauthorized()
+  const readStartedAt = performance.now()
   try {
     const goals = await db.goal.findMany({
       where: { userId: session.user.id },
       orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
     })
-    return NextResponse.json(goals)
+    return timedReadJson(goals, startedAt, readStartedAt)
   } catch (e) {
     console.error('GET goals', e)
     return serverError()

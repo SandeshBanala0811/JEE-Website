@@ -1,4 +1,5 @@
 import { db } from '@/lib/db'
+import { sheetAccessWhere } from '@/lib/sheet-access'
 import { requireAuth } from '@/lib/api-helpers'
 import { CHAPTERS, REVISION_EXCLUDED, SUBJECTS } from '@/lib/chapters'
 import type {
@@ -122,31 +123,28 @@ export async function getCollections(): Promise<FormulaCollection[]> {
 }
 
 export async function getRevision(): Promise<{ chapters: RevisionChapter[]; logs: RevisionLog[] }> {
-  const userId = await authedUserId()
-  // Lazily seed the full chapter list on first access (same as the API route).
-  const count = await db.revisionChapter.count({ where: { userId } })
-  if (count === 0) {
+  return readRevision(await authedUserId())
+}
+
+export async function readRevision(userId: string): Promise<{ chapters: RevisionChapter[]; logs: RevisionLog[] }> {
+  const loadChapters = () => db.revisionChapter.findMany({
+    where: { userId },
+    orderBy: [{ subject: 'asc' }, { chapter: 'asc' }],
+  })
+  const [savedChapters, logs] = await Promise.all([
+    loadChapters(),
+    db.revisionLog.findMany({ where: { userId }, orderBy: { date: 'desc' }, take: 120 }),
+  ])
+  let chapters = savedChapters
+  if (chapters.length === 0) {
     const rows = SUBJECTS.flatMap((subject) =>
       CHAPTERS[subject]
-        .filter((c) => !REVISION_EXCLUDED.has(c))
+        .filter((chapter) => !REVISION_EXCLUDED.has(chapter))
         .map((chapter) => ({ userId, subject, chapter }))
     )
-    for (let i = 0; i < rows.length; i += 60) {
-      await db.revisionChapter.createMany({ data: rows.slice(i, i + 60) })
-    }
+    await db.revisionChapter.createMany({ data: rows, skipDuplicates: true })
+    chapters = await loadChapters()
   }
-
-  const [chapters, logs] = await Promise.all([
-    db.revisionChapter.findMany({
-      where: { userId },
-      orderBy: [{ subject: 'asc' }, { chapter: 'asc' }],
-    }),
-    db.revisionLog.findMany({
-      where: { userId },
-      orderBy: { date: 'desc' },
-      take: 120,
-    }),
-  ])
   return json({ chapters, logs })
 }
 
@@ -178,16 +176,21 @@ export async function getGoals(): Promise<Goal[]> {
 }
 
 export async function getSheets(): Promise<{ sheets: Sheet[] }> {
-  const userId = await authedUserId()
-  // Hide sheets this user personally deleted (non-admin delete = hide-for-self).
-  const hidden = await db.sheetUserState.findMany({
-    where: { userId, deleted: true },
-    select: { sheetId: true },
-  })
-  const hiddenIds = new Set(hidden.map((h) => h.sheetId))
+  return readSheets(await authedUserId())
+}
+
+export async function readSheets(
+  userId: string,
+  filters: { subject?: string; kind?: string } = {},
+): Promise<{ sheets: Sheet[] }> {
   const sheets = await db.sheet.findMany({
+    where: {
+      ...sheetAccessWhere(userId),
+      ...filters,
+      userStates: { none: { userId, deleted: true } },
+    },
     orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
     select: SHEET_SELECT,
   })
-  return json({ sheets: sheets.filter((s) => !hiddenIds.has(s.id)) })
+  return json({ sheets })
 }

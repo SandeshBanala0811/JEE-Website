@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { CreatorCredit } from '@/components/jee/creator-credit'
 import { useSession, signOut } from 'next-auth/react'
 import { useUiStore, type ViewId } from '@/lib/store'
@@ -23,10 +24,8 @@ import {
   PanelLeftOpen,
   ChevronsLeft,
   Flame,
-  Search,
 } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { ThemeToggle } from '@/components/jee/theme-toggle'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useMounted } from '@/hooks/use-mounted'
 
@@ -87,16 +86,18 @@ function NavLink({
   item,
   active,
   collapsed,
-  onSelect,
+  onNavigate,
 }: {
   item: { id: ViewId; label: string; icon: React.ComponentType<{ className?: string }> }
   active: boolean
   collapsed: boolean
-  onSelect: () => void
+  onNavigate?: () => void
 }) {
   const link = (
-    <button
-      onClick={onSelect}
+    <Link
+      href={`/${item.id}`}
+      onNavigate={onNavigate}
+      aria-label={collapsed ? item.label : undefined}
       className={cn(
         'group relative flex h-9 w-full items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-[13px] font-medium transition-colors duration-150',
         active ? 'border-primary/20 bg-accent text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
@@ -107,7 +108,7 @@ function NavLink({
       {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary" />}
       <item.icon className={cn('size-[17px] shrink-0 text-brand-red', active && 'text-brand-red')} />
       {!collapsed && <span className="truncate">{item.label}</span>}
-    </button>
+    </Link>
   )
   if (!collapsed) return link
   return (
@@ -145,20 +146,18 @@ function CountdownWidget() {
 
 export function SidebarContent({
   view,
-  onSelect,
+  onNavigate,
   collapsed,
 }: {
   view: ViewId
-  onSelect: (v: ViewId) => void
+  onNavigate?: () => void
   collapsed: boolean
 }) {
-  const openPalette = useUiStore((s) => s.setPaletteOpen)
   return (
     <div className="flex h-full flex-col">
       <div className={cn('flex h-14 items-center border-b px-3', collapsed && 'justify-center px-0')}>
         <Logo compact={collapsed} />
       </div>
-      <MadeByTag collapsed={collapsed} />
       <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-3" aria-label="Main navigation">
         {NAV.map((group) => (
           <div key={group.section}>
@@ -167,54 +166,17 @@ export function SidebarContent({
             )}
             <div className="space-y-0.5">
               {group.items.map((item) => (
-                <NavLink key={item.id} item={item} active={view === item.id} collapsed={collapsed} onSelect={() => onSelect(item.id)} />
+                <NavLink key={item.id} item={item} active={view === item.id} collapsed={collapsed} onNavigate={onNavigate} />
               ))}
             </div>
           </div>
         ))}
       </nav>
-      {!collapsed && (
-        <div className="mx-2 mb-2 hidden border-t pt-2 lg:block">
-          <button onClick={() => openPalette(true)} className="flex w-full items-center gap-2 rounded-lg border bg-secondary/50 px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground" aria-label="Quick search">
-            <Search className="size-4 text-primary" />
-            <span className="flex-1 text-left">Quick search</span>
-            <kbd className="font-mono text-[10px] text-primary">Ctrl K</kbd>
-          </button>
-        </div>
-      )}
       {!collapsed && <CountdownWidget />}
-      <div className={cn('flex items-center gap-1 border-t p-2', collapsed && 'flex-col')}>
-        <ThemeToggle />
-        <CollapseButton />
+      <div className="shrink-0 border-t pb-2">
+        {!collapsed && <div className="px-3 pt-2"><CreatorCredit /></div>}
+        <div className="flex justify-center px-2 pt-1"><CollapseButton /></div>
       </div>
-    </div>
-  )
-}
-
-/** Creator credit below the sidebar logo. */
-function MadeByTag({ collapsed }: { collapsed: boolean }) {
-  if (collapsed) {
-    return (
-      <div className="flex shrink-0 justify-center pt-2">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div
-              className="flex size-8 items-center justify-center rounded-lg border border-border bg-secondary text-sm font-bold text-primary"
-              aria-label="Made By Sandesh"
-            >
-              S
-            </div>
-          </TooltipTrigger>
-          <TooltipContent side="right" className="text-xs">
-            Made By Sandesh
-          </TooltipContent>
-        </Tooltip>
-      </div>
-    )
-  }
-  return (
-    <div className="mx-3 mt-2 flex shrink-0">
-      <CreatorCredit className="w-full justify-center px-3 py-2 text-sm" />
     </div>
   )
 }
@@ -239,7 +201,7 @@ function CollapseButton() {
   )
 }
 
-export function Sidebar({ view, onSelect }: { view: ViewId; onSelect: (v: ViewId) => void }) {
+export function Sidebar({ view }: { view: ViewId }) {
   const collapsed = useUiStore((s) => s.collapsed)
   return (
     <aside
@@ -248,13 +210,13 @@ export function Sidebar({ view, onSelect }: { view: ViewId; onSelect: (v: ViewId
         collapsed ? 'w-[64px]' : 'w-[236px]'
       )}
     >
-      <SidebarContent view={view} onSelect={onSelect} collapsed={collapsed} />
+      <SidebarContent view={view} collapsed={collapsed} />
     </aside>
   )
 }
 
-export function MobileSidebar({ view, onSelect }: { view: ViewId; onSelect: (v: ViewId) => void }) {
-  return <SidebarContent view={view} onSelect={onSelect} collapsed={false} />
+export function MobileSidebar({ view, onNavigate }: { view: ViewId; onNavigate?: () => void }) {
+  return <SidebarContent view={view} onNavigate={onNavigate} collapsed={false} />
 }
 
 export function UserMenuInline() {

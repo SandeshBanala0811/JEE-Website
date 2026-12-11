@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
 import { motion } from 'framer-motion'
 import { useMockTests, useProfile, useRevision, useGoals, usePractice, useMistakes } from '@/hooks/use-data'
 import { computeOverallStats, computeRevisionStats, computeGoalStats, computePracticeStats, computeMistakeStats, nextExam, daysUntil } from '@/lib/analytics'
@@ -22,19 +23,18 @@ import {
   ArrowUpRight,
   CalendarDays,
   BookOpenCheck,
-  BookOpen,
-  FunctionSquare,
   PencilLine,
   ArrowRight,
 } from 'lucide-react'
 
 export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
-  const { data: tests = [], isLoading: tl } = useMockTests()
+  const { data: session } = useSession()
+  const { data: tests = [], isLoading: tl, isLoadingError: mockLoadFailed, refetch: retryMocks } = useMockTests()
   const { data: profile, isLoading: pl } = useProfile()
   const { data: revData, isLoading: rl } = useRevision()
   const { data: goals = [], isLoading: gl } = useGoals()
-  const { data: practice = [] } = usePractice()
-  const { data: mistakes = [] } = useMistakes()
+  const { data: practice = [], isLoading: practiceLoading } = usePractice()
+  const { data: mistakes = [], isLoading: mistakesLoading } = useMistakes()
 
   const stats = useMemo(() => computeOverallStats(tests), [tests])
   const revStats = useMemo(() => computeRevisionStats(revData?.chapters ?? []), [revData])
@@ -52,7 +52,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
-  const firstName = (profile?.name ?? 'Student').split(' ')[0]
+  const firstName = (profile?.name ?? session?.user?.name ?? 'Student').split(' ')[0]
 
   const activeGoals = goalStats.active.slice(0, 4)
   const weakest = prStats.chapters
@@ -62,32 +62,14 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
   const dueRevision = (revData?.chapters ?? [])
     .filter((chapter) => chapter.targetDate && (daysUntil(chapter.targetDate) ?? 1) <= 0)
     .sort((a, b) => (a.targetDate ?? '').localeCompare(b.targetDate ?? ''))[0]
-  const suggestions = [
-    {
-      view: 'practice',
-      icon: PencilLine,
-      title: weakest ? `Practise ${weakest.chapter}` : 'Log a practice session',
-      reason: weakest
-        ? `${weakest.accuracy}% accuracy across ${weakest.attempted} attempted questions.`
-        : 'Practice logs show which chapters need another pass.',
-    },
-    {
-      view: 'mistakes',
-      icon: BookOpenCheck,
-      title: openMistakes ? `Review ${openMistakes.chapter} mistakes` : 'Open your mistake book',
-      reason: openMistakes
-        ? `${openMistakes.count} unresolved ${openMistakes.count === 1 ? 'mistake' : 'mistakes'} in this chapter.`
-        : 'Save the reasoning you want to revisit after practice.',
-    },
-    {
-      view: 'revision',
-      icon: RefreshCcw,
-      title: dueRevision ? `Revise ${dueRevision.chapter}` : 'Check your revision plan',
-      reason: dueRevision && dueRevision.targetDate
-        ? `Revision target ${fmtDate(dueRevision.targetDate)}.`
-        : 'Choose a chapter and set its next revision date.',
-    },
-  ] as const
+  const nextAction = dueRevision?.targetDate
+    ? { view: 'revision', icon: RefreshCcw, title: `Revise ${dueRevision.chapter}`, reason: `Revision target ${fmtDate(dueRevision.targetDate)}.` }
+    : openMistakes
+      ? { view: 'mistakes', icon: BookOpenCheck, title: `Review ${openMistakes.chapter} mistakes`, reason: `${openMistakes.count} unresolved ${openMistakes.count === 1 ? 'mistake' : 'mistakes'} in this chapter.` }
+      : weakest
+        ? { view: 'practice', icon: PencilLine, title: `Practise ${weakest.chapter}`, reason: `${weakest.accuracy}% accuracy across ${weakest.attempted} attempted questions.` }
+        : { view: 'practice', icon: PencilLine, title: 'Log a practice session', reason: 'Practice logs show which chapters need another pass.' }
+  const NextActionIcon = nextAction.icon
   const recentTests = [...tests].slice(0, 5)
   const today = new Date()
   const studyWeek = Array.from({ length: 7 }, (_, index) => {
@@ -108,22 +90,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
   return (
     <div className="space-y-5">
-      <SectionCard title="Next up" className="apex-dashboard-glow">
-        <div className="grid gap-2 sm:grid-cols-3">
-          {suggestions.map(({ view, icon: Icon, title, reason }, index) => (
-            <Link key={view} href={`/${view}`}
-              className={cn('group flex min-w-0 items-center gap-3 rounded-xl border bg-card p-3 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-                index === 0 && 'border-primary/30 shadow-[0_0_16px_rgba(255,45,61,0.12)]')}>
-              <Icon className={cn('size-4 shrink-0', index === 0 ? 'text-primary' : 'text-muted-foreground')} aria-hidden="true" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold">{title}</span>
-                <span className="block text-xs text-muted-foreground">{reason}</span>
-              </span>
-              <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </SectionCard>
       {/* Greeting strip */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -133,7 +99,9 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           <p className="mt-1 font-reading text-sm text-muted-foreground">
             {tl
               ? 'Loading your preparation snapshot…'
-              : tests.length
+              : mockLoadFailed
+                ? 'Could not load your mock results.'
+                : tests.length
                 ? `${stats.count} mock ${stats.count === 1 ? 'test' : 'tests'} recorded · overall accuracy ${stats.overallAccuracy}%`
                 : 'Set up your first mock test to unlock your analytics.'}
           </p>
@@ -159,30 +127,23 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         </div>
       </div>
 
-      {/* Study workspace */}
-      <section className="apex-hero apex-dashboard-glow overflow-hidden rounded-2xl border px-5 py-6 sm:px-7 sm:py-8">
-        <div className="flex flex-wrap items-end justify-between gap-5">
-          <div className="max-w-xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Your study workspace</p>
-            <h2 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Your next breakthrough starts with understanding.</h2>
-            <p className="mt-3 font-reading text-sm leading-relaxed text-muted-foreground">Review a concept, practise a question, or revisit what you've learnt. One focused step at a time.</p>
-          </div>
-          <Button onClick={() => onNavigate('notes')} className="gap-2" size="lg">Continue studying <ArrowRight className="size-4" /></Button>
-        </div>
-        <div className="mt-6 grid gap-2 sm:grid-cols-3">
-          {([
-            { title: 'Short notes', subtitle: 'Review key concepts', icon: BookOpen, view: 'notes' },
-            { title: 'Formula hub', subtitle: 'Find a formula or result', icon: FunctionSquare, view: 'formulas' },
-            { title: 'Practice', subtitle: 'Work through your next set', icon: PencilLine, view: 'practice' },
-          ] as const).map(({ title, subtitle, icon: Icon, view }) => (
-            <button key={view} onClick={() => onNavigate(view)} className="group flex min-w-0 items-center gap-3 rounded-xl border bg-card/70 p-3 text-left transition-colors duration-150 hover:border-primary/25 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 apex-filter-active"><Icon className="size-4" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="block text-xs text-muted-foreground">{subtitle}</span></span>
-              <ArrowRight className="size-4 shrink-0 text-primary transition-transform motion-safe:group-hover:translate-x-0.5" />
-            </button>
-          ))}
-        </div>
-      </section>
+      <SectionCard title="Next up" className="apex-dashboard-glow">
+        {rl || practiceLoading || mistakesLoading ? (
+          <p role="status" className="p-3 text-sm text-muted-foreground">Finding your next study action…</p>
+        ) : (
+          <Link
+            href={`/${nextAction.view}`}
+            className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/30 bg-card p-4 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <NextActionIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold">{nextAction.title}</span>
+              <span className="block text-xs text-muted-foreground">{nextAction.reason}</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          </Link>
+        )}
+      </SectionCard>
 
       {/* Stat cards */}
       {tl ? (
@@ -191,6 +152,13 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             <StatSkeleton key={i} />
           ))}
         </div>
+      ) : mockLoadFailed ? (
+        <EmptyState
+          icon={ClipboardList}
+          title="Could not load mock results"
+          description="Try loading your mock results again."
+          action={<Button variant="outline" onClick={() => void retryMocks()}>Try again</Button>}
+        />
       ) : tests.length === 0 ? (
         <EmptyState
           icon={ClipboardList}
@@ -245,17 +213,21 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
       )}
 
       <SectionCard title="Study activity" subtitle="Practice, mocks and revision logged over the past seven days">
-        <ul className="grid grid-cols-7 gap-1.5 sm:gap-2">
-          {studyWeek.map(({ key, day, count }) => (
-            <li key={key} aria-label={`${day}, ${count} ${count === 1 ? 'activity' : 'activities'}`} className="text-center">
-              <div className={cn('grid min-h-9 place-items-center rounded-lg border font-metric text-xs',
-                key === busiestDay?.key ? 'border-primary/40 bg-primary/10 text-primary' : count ? 'bg-muted text-foreground' : 'text-muted-foreground')}>
-                {count}
-              </div>
-              <span className="mt-1 block text-[11px] text-muted-foreground">{day}</span>
-            </li>
-          ))}
-        </ul>
+        {tl || rl || practiceLoading ? (
+          <p role="status" className="text-sm text-muted-foreground">Loading study activity…</p>
+        ) : (
+          <ul className="grid grid-cols-7 gap-1.5 sm:gap-2">
+            {studyWeek.map(({ key, day, count }) => (
+              <li key={key} aria-label={`${day}, ${count} ${count === 1 ? 'activity' : 'activities'}`} className="text-center">
+                <div className={cn('grid min-h-9 place-items-center rounded-lg border font-metric text-xs',
+                  key === busiestDay?.key ? 'border-primary/40 bg-primary/10 text-primary' : count ? 'bg-muted text-foreground' : 'text-muted-foreground')}>
+                  {count}
+                </div>
+                <span className="mt-1 block text-[11px] text-muted-foreground">{day}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </SectionCard>
 
       {/* Progression + subject mix */}
@@ -379,7 +351,9 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           }
           contentClass="p-0"
         >
-          {tests.length === 0 ? (
+          {tl || mockLoadFailed ? (
+            <p className="p-5 text-sm text-muted-foreground">{tl ? 'Loading mock tests…' : 'Could not load mock tests.'}</p>
+          ) : tests.length === 0 ? (
             <div className="p-5 text-sm text-muted-foreground">No tests recorded yet.</div>
           ) : (
             <div className="overflow-x-auto">
@@ -475,7 +449,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           </SectionCard>
 
           <SectionCard title="Revision pulse" subtitle="Completion and practice accuracy">
-            {rl ? (
+            {rl || practiceLoading ? (
               <div className="space-y-3">
                 {[0, 1].map((i) => (
                   <div key={i} className="h-9 animate-pulse rounded bg-muted" />

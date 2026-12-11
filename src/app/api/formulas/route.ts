@@ -1,10 +1,11 @@
-import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireAuth, unauthorized, serverError } from '@/lib/api-helpers'
+import { requireAuth, unauthorized, serverError, timedReadJson } from '@/lib/api-helpers'
 
 export async function GET(req: Request) {
+  const startedAt = performance.now()
   const session = await requireAuth()
   if (!session) return unauthorized()
+  const readStartedAt = performance.now()
   try {
     const { searchParams } = new URL(req.url)
     const subject = searchParams.get('subject')
@@ -53,7 +54,7 @@ export async function GET(req: Request) {
       }
     }
 
-    return NextResponse.json({ formulas: items })
+    return timedReadJson({ formulas: items }, startedAt, readStartedAt)
   } catch (e) {
     console.error('GET formulas', e)
     return serverError()
