@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { useSheets, useCreateSheet, useUpdateSheet, useDeleteSheet, useProfile } from '@/hooks/use-data'
 import { SUBJECTS } from '@/lib/chapters'
 import { Latex } from '@/components/jee/latex'
-import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, fmtDate } from '@/components/jee/primitives'
+import { PageHeader, EmptyState, BlockSkeleton, StatCard, ConfirmDialog, StatSkeleton, fmtDate } from '@/components/jee/primitives'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -66,7 +66,7 @@ function NoteContent({ text }: { text: string }) {
 }
 
 export function NotesView() {
-  const { data, isLoading } = useSheets()
+  const { data, isLoading, isLoadingError, refetch } = useSheets()
   const { data: profile } = useProfile()
   const isAdmin = profile?.role === 'ADMIN'
   const sheets = data?.sheets ?? []
@@ -132,10 +132,14 @@ export function NotesView() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Short notes" value={notes.length} icon={NotebookPen} sub="PDFs and written notes" />
-        <StatCard label="PDF notes" value={pdfNoteCount} icon={FileText} sub="Open in a new tab or download" />
-        <StatCard label="Written notes" value={writtenCount} icon={HardDrive} sub="With LaTeX support" />
-        <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} sub={pdfBytes > 0 ? `${(pdfBytes / (1024 * 1024)).toFixed(1)} MB of PDFs` : 'Across all notes'} />
+        {isLoading ? [0, 1, 2, 3].map((i) => <StatSkeleton key={i} />) : !isLoadingError && (
+          <>
+            <StatCard label="Short notes" value={notes.length} icon={NotebookPen} sub="PDFs and written notes" />
+            <StatCard label="PDF notes" value={pdfNoteCount} icon={FileText} sub="Open in a new tab or download" />
+            <StatCard label="Written notes" value={writtenCount} icon={HardDrive} sub="With LaTeX support" />
+            <StatCard label="Chapters tagged" value={chaptersTagged} icon={MapPin} sub={pdfBytes > 0 ? `${(pdfBytes / (1024 * 1024)).toFixed(1)} MB of PDFs` : 'Across all notes'} />
+          </>
+        )}
       </div>
 
       {/* Filters */}
@@ -186,6 +190,13 @@ export function NotesView() {
             <BlockSkeleton key={i} className="h-44" />
           ))}
         </div>
+      ) : isLoadingError ? (
+        <EmptyState
+          icon={NotebookPen}
+          title="Could not load short notes"
+          description="Try loading the notes library again."
+          action={<Button variant="outline" onClick={() => void refetch()}>Try again</Button>}
+        />
       ) : notes.length === 0 ? (
         <EmptyState
           icon={NotebookPen}

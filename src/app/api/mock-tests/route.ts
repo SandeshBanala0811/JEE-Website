@@ -1,16 +1,18 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireAuth, unauthorized, serverError, parseDate } from '@/lib/api-helpers'
+import { requireAuth, unauthorized, serverError, parseDate, timedReadJson } from '@/lib/api-helpers'
 
 export async function GET() {
+  const startedAt = performance.now()
   const session = await requireAuth()
   if (!session) return unauthorized()
+  const readStartedAt = performance.now()
   try {
     const tests = await db.mockTest.findMany({
       where: { userId: session.user.id },
       orderBy: { date: 'desc' },
     })
-    return NextResponse.json(tests)
+    return timedReadJson(tests, startedAt, readStartedAt)
   } catch (e) {
     console.error('GET mock-tests', e)
     return serverError()

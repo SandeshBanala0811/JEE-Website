@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireAuth, unauthorized, serverError, badRequest, parseDate } from '@/lib/api-helpers'
+import { requireAuth, unauthorized, serverError, badRequest, parseDate, timedReadJson } from '@/lib/api-helpers'
 
 export async function GET() {
+  const startedAt = performance.now()
   const session = await requireAuth()
   if (!session) return unauthorized()
+  const readStartedAt = performance.now()
   try {
     const user = await db.user.findUnique({
       where: { id: session.user.id },
@@ -20,7 +22,7 @@ export async function GET() {
       },
     })
     if (!user) return unauthorized()
-    return NextResponse.json(user)
+    return timedReadJson(user, startedAt, readStartedAt)
   } catch (e) {
     console.error('GET profile', e)
     return serverError()

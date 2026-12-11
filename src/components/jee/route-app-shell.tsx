@@ -85,7 +85,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="apex-workspace flex h-dvh overflow-hidden">
-      <Sidebar view={view} onSelect={navigate} />
+      <Sidebar view={view} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
@@ -153,7 +153,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
                 <SheetTitle>Navigation</SheetTitle>
                 <SheetDescription>Main navigation menu</SheetDescription>
               </SheetHeader>
-              <MobileSidebar view={view} onSelect={navigate} />
+              <MobileSidebar view={view} onNavigate={() => setMobileOpen(false)} />
             </SheetContent>
           </Sheet>
         </nav>

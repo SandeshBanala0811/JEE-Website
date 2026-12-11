@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { sheetAccessWhere } from '@/lib/sheet-access'
-import { requireAuth, unauthorized, serverError, badRequest } from '@/lib/api-helpers'
+import { readSheets } from '@/lib/server-data'
+import { requireAuth, unauthorized, serverError, badRequest, timedReadJson } from '@/lib/api-helpers'
 
 const SHEET_SUBJECTS = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS', 'GENERAL']
 const MAX_PDF_BYTES = 50 * 1024 * 1024 // 50 MB
@@ -32,30 +32,17 @@ function normalizeSubject(v: unknown, fallback = 'GENERAL'): string {
 }
 
 export async function GET(req: Request) {
+  const startedAt = performance.now()
   const session = await requireAuth()
   if (!session) return unauthorized()
+  const readStartedAt = performance.now()
   try {
     const { searchParams } = new URL(req.url)
-    const subject = searchParams.get('subject')
-    const kind = searchParams.get('kind')
-
-    const where = sheetAccessWhere(session.user.id)
-    if (subject) where.subject = subject
-    if (kind) where.kind = kind
-
-    // Hide sheets this user personally deleted (non-admin delete = hide-for-self).
-    const hidden = await db.sheetUserState.findMany({
-      where: { userId: session.user!.id, deleted: true },
-      select: { sheetId: true },
+    const result = await readSheets(session.user.id, {
+      subject: searchParams.get('subject') || undefined,
+      kind: searchParams.get('kind') || undefined,
     })
-    const hiddenIds = new Set(hidden.map((h) => h.sheetId))
-
-    const sheets = await db.sheet.findMany({
-      where,
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
-      select: SHEET_SELECT,
-    })
-    return NextResponse.json({ sheets: sheets.filter((s) => !hiddenIds.has(s.id)) })
+    return timedReadJson(result, startedAt, readStartedAt)
   } catch (e) {
     console.error('GET sheets', e)
     return serverError()

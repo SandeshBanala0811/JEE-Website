@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { CreatorCredit } from '@/components/jee/creator-credit'
 import { useSession, signOut } from 'next-auth/react'
 import { useUiStore, type ViewId } from '@/lib/store'
@@ -85,16 +86,18 @@ function NavLink({
   item,
   active,
   collapsed,
-  onSelect,
+  onNavigate,
 }: {
   item: { id: ViewId; label: string; icon: React.ComponentType<{ className?: string }> }
   active: boolean
   collapsed: boolean
-  onSelect: () => void
+  onNavigate?: () => void
 }) {
   const link = (
-    <button
-      onClick={onSelect}
+    <Link
+      href={`/${item.id}`}
+      onNavigate={onNavigate}
+      aria-label={collapsed ? item.label : undefined}
       className={cn(
         'group relative flex h-9 w-full items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-[13px] font-medium transition-colors duration-150',
         active ? 'border-primary/20 bg-accent text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
@@ -105,7 +108,7 @@ function NavLink({
       {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-primary" />}
       <item.icon className={cn('size-[17px] shrink-0 text-brand-red', active && 'text-brand-red')} />
       {!collapsed && <span className="truncate">{item.label}</span>}
-    </button>
+    </Link>
   )
   if (!collapsed) return link
   return (
@@ -143,11 +146,11 @@ function CountdownWidget() {
 
 export function SidebarContent({
   view,
-  onSelect,
+  onNavigate,
   collapsed,
 }: {
   view: ViewId
-  onSelect: (v: ViewId) => void
+  onNavigate?: () => void
   collapsed: boolean
 }) {
   return (
@@ -163,7 +166,7 @@ export function SidebarContent({
             )}
             <div className="space-y-0.5">
               {group.items.map((item) => (
-                <NavLink key={item.id} item={item} active={view === item.id} collapsed={collapsed} onSelect={() => onSelect(item.id)} />
+                <NavLink key={item.id} item={item} active={view === item.id} collapsed={collapsed} onNavigate={onNavigate} />
               ))}
             </div>
           </div>
@@ -198,7 +201,7 @@ function CollapseButton() {
   )
 }
 
-export function Sidebar({ view, onSelect }: { view: ViewId; onSelect: (v: ViewId) => void }) {
+export function Sidebar({ view }: { view: ViewId }) {
   const collapsed = useUiStore((s) => s.collapsed)
   return (
     <aside
@@ -207,13 +210,13 @@ export function Sidebar({ view, onSelect }: { view: ViewId; onSelect: (v: ViewId
         collapsed ? 'w-[64px]' : 'w-[236px]'
       )}
     >
-      <SidebarContent view={view} onSelect={onSelect} collapsed={collapsed} />
+      <SidebarContent view={view} collapsed={collapsed} />
     </aside>
   )
 }
 
-export function MobileSidebar({ view, onSelect }: { view: ViewId; onSelect: (v: ViewId) => void }) {
-  return <SidebarContent view={view} onSelect={onSelect} collapsed={false} />
+export function MobileSidebar({ view, onNavigate }: { view: ViewId; onNavigate?: () => void }) {
+  return <SidebarContent view={view} onNavigate={onNavigate} collapsed={false} />
 }
 
 export function UserMenuInline() {

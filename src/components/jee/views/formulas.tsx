@@ -33,7 +33,7 @@ type Subject = (typeof SUBJECTS)[number]
 type Filter = 'all' | 'bookmarked' | 'unrevised'
 
 export function FormulaHubView() {
-  const { data, isLoading } = useFormulas()
+  const { data, isLoading, isLoadingError, refetch } = useFormulas()
   const formulas = data?.formulas ?? []
   const state = useFormulaState()
   const collections = useCollections()
@@ -322,6 +322,13 @@ export function FormulaHubView() {
                 <BlockSkeleton key={i} className="h-40" />
               ))}
             </div>
+          ) : isLoadingError ? (
+            <EmptyState
+              icon={Search}
+              title="Could not load formulas"
+              description="Try loading the formula library again."
+              action={<Button variant="outline" onClick={() => void refetch()}>Try again</Button>}
+            />
           ) : shown.length === 0 ? (
             <EmptyState
               icon={Search}

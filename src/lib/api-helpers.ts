@@ -42,3 +42,14 @@ export function clampFloat(value: unknown, min: number, max: number, fallback = 
   if (Number.isNaN(n)) return fallback
   return Math.max(min, Math.min(max, n))
 }
+
+export function timedReadJson(value: unknown, startedAt: number, readStartedAt: number) {
+  const auth = (readStartedAt - startedAt).toFixed(1)
+  const read = (performance.now() - readStartedAt).toFixed(1)
+  return NextResponse.json(value, {
+    headers: {
+      'Cache-Control': 'private, no-store',
+      'Server-Timing': `auth;dur=${auth}, read;dur=${read}`,
+    },
+  })
+}
