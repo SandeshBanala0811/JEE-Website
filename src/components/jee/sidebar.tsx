@@ -100,7 +100,7 @@ function NavLink({
       aria-label={collapsed ? item.label : undefined}
       className={cn(
         'group relative flex h-9 w-full items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-[13px] font-medium transition-colors duration-150',
-        active ? 'border-primary/20 bg-accent text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+        active ? 'apex-nav-active' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
         collapsed && 'justify-center px-0'
       )}
       aria-current={active ? 'page' : undefined}

@@ -253,3 +253,39 @@
 /* Reference red for brand marks and icons; contrast-adjusted ink for fine text. */
 .text-primary { color: var(--primary-ink); }
 .text-brand-red, svg.text-primary, .text-primary > svg { color: var(--primary); }
+
+/* Study workspace polish. Motion is scoped to user interactions. */
+.apex-workspace .apex-panel {
+  border-radius: 16px;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 2.5%, var(--card)), var(--card));
+  transition: border-color 180ms ease, box-shadow 180ms ease, translate 180ms ease;
+}
+.apex-workspace .apex-panel:focus-within {
+  border-color: #ea583459;
+  box-shadow: 0 5px 20px #ea583414;
+}
+@media (hover: hover) and (pointer: fine) {
+  .apex-workspace .apex-panel:hover {
+    border-color: #ea583459;
+    box-shadow: 0 8px 24px #ea58341f;
+  }
+}
+.apex-nav-active { background: #ea58341f; color: #b63c20; }
+.dark .apex-nav-active { color: #f18a6d; }
+.apex-nav-active svg { color: inherit; }
+.apex-skeleton {
+  background: linear-gradient(90deg, var(--muted) 25%, var(--secondary) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+}
+@keyframes apex-shimmer { to { background-position: -200% 0; } }
+@keyframes apex-pop { 0%,100% { scale: 1; } 45% { scale: 1.25; } }
+@keyframes apex-check { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .apex-skeleton { animation: apex-shimmer 1.2s linear infinite; }
+  .apex-feedback-pop { animation: apex-pop 220ms ease-out; }
+  .apex-feedback-check path { stroke-dasharray: 24; animation: apex-check 220ms ease-out; }
+  .apex-workspace button:enabled:active { scale: .97; }
+  @media (hover: hover) and (pointer: fine) {
+    .apex-workspace .apex-panel:hover { translate: 0 -2px; }
+  }
+}

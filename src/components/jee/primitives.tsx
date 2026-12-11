@@ -219,15 +219,15 @@ export function EmptyRowAction({ label, onClick }: { label: string; onClick: () 
 export function StatSkeleton({ className }: { className?: string }) {
   return (
     <div className={cn('rounded-xl border bg-card p-5', className)}>
-      <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-      <div className="mt-3 h-7 w-20 animate-pulse rounded bg-muted" />
-      <div className="mt-2 h-3 w-32 animate-pulse rounded bg-muted/70" />
+      <div className="h-3 w-24 apex-skeleton rounded bg-muted" />
+      <div className="mt-3 h-7 w-20 apex-skeleton rounded bg-muted" />
+      <div className="mt-2 h-3 w-32 apex-skeleton rounded bg-muted/70" />
     </div>
   )
 }
 
 export function BlockSkeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-xl border bg-card', className)} />
+  return <div className={cn('apex-skeleton rounded-xl border bg-card', className)} />
 }
 
 /* ---------- row actions menu ---------- */
