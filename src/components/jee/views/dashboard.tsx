@@ -134,75 +134,101 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-        <SectionCard title="Next up" className="col-span-2 apex-dashboard-glow">
-          {rl || practiceLoading || mistakesLoading ? (
-            <p role="status" className="p-3 text-sm text-muted-foreground">Finding your next study action…</p>
-          ) : (
-            <Link
-              href={`/${nextAction.view}`}
-              className="flex min-w-0 items-center gap-4 rounded-xl border border-primary/30 bg-card p-4 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-5"
-            >
-              <NextActionIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-semibold">{nextAction.title}</span>
-                <span className="block text-xs text-muted-foreground">{nextAction.reason}</span>
-              </span>
-              <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            </Link>
-          )}
-        </SectionCard>
-
-        <SectionCard title="Syllabus revised" className="col-span-2" subtitle={rl ? undefined : `${revStats.completed} of ${revStats.total} chapters`}>
-          {rl ? <div className="apex-skeleton h-24 rounded-xl" /> : (
-            <div className="grid grid-cols-3 gap-2 text-center">
-              {SUBJECTS.map((subject) => {
-                const meta = SUBJECT_META[subject]
-                const percent = revStats.bySubject.find((entry) => entry.subject === subject)?.percent ?? 0
-                return (
-                  <div key={subject} className="grid min-w-0 justify-items-center gap-2">
-                    <div
-                      role="img"
-                      aria-label={`${meta.label}, ${percent}% revised`}
-                      className="apex-progress-ring grid aspect-square w-full max-w-24 place-items-center rounded-full p-[7px]"
-                      style={{ backgroundImage: `conic-gradient(${meta.color} ${percent}%, var(--muted) 0)` }}
-                    >
-                      <span className="grid size-full place-items-center rounded-full bg-card tabular text-base font-semibold" aria-hidden="true">{percent}%</span>
+      <div className="apex-dashboard-overview grid items-start gap-3 lg:grid-cols-2 lg:gap-4">
+        <div className="grid min-w-0 gap-3">
+          <SectionCard title="Next up" className="apex-overview-section apex-dashboard-glow">
+            {rl || practiceLoading || mistakesLoading ? (
+              <p role="status" className="p-3 text-sm text-muted-foreground">Finding your next study action…</p>
+            ) : (
+              <Link
+                href={`/${nextAction.view}`}
+                className="flex min-w-0 items-center gap-4 rounded-xl border border-primary/30 bg-card p-3 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <NextActionIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-semibold">{nextAction.title}</span>
+                  <span className="block text-xs text-muted-foreground">{nextAction.reason}</span>
+                </span>
+                <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              </Link>
+            )}
+          </SectionCard>
+          <div className="grid grid-cols-2 gap-3">
+            {tl ? <StatSkeleton /> : (
+              <StatCard label="Latest mock" value={tests.length ? stats.latestTotal : '—'} icon={Activity}
+                suffix={stats.latest ? `/ ${mockMaximum(stats.latest)}` : undefined}
+                sub={tests.length ? 'Recent mock scores' : 'Log a mock to see your score'}>
+                {latestScores.length > 1 && <div className="mt-2"><Sparkline data={latestScores} height={35} /></div>}
+              </StatCard>
+            )}
+            {mistakesLoading ? <StatSkeleton /> : (
+              <StatCard label="Mistakes saved" value={mistakes.length} icon={BookMarked}
+                sub={`${mistakes.filter((mistake) => mistake.status === 'OPEN').length} to review`} />
+            )}
+          </div>
+          {tests.length > 0 && (
+            <SectionCard title="Subject-wise average" subtitle="Average percentage of available marks" className="apex-overview-section">
+              <div className="grid grid-cols-3 gap-2 text-center">
+                {stats.subjects.map((subject) => {
+                  const fill = Math.min(100, Math.max(0, subject.averagePercent))
+                  const color = subjectColor(subject.subject)
+                  return (
+                    <div key={subject.subject} className="grid min-w-0 justify-items-center gap-2">
+                      <div role="img" aria-label={`${subject.label}, ${subject.averagePercent}% average`}
+                        className="grid aspect-square w-full max-w-16 place-items-center rounded-full p-[5px]"
+                        style={{ backgroundImage: `conic-gradient(${color} ${fill}%, var(--muted) 0)` }}>
+                        <span aria-hidden="true" className="grid size-full place-items-center rounded-full bg-card tabular text-sm font-semibold">{subject.averagePercent}%</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">{subject.subject === 'math' ? 'Maths' : subject.label}</span>
+                      <span className="text-xs tabular">Best {subject.best}/{subject.bestMaximum}</span>
                     </div>
-                    <span className="text-xs text-muted-foreground">{subject === 'MATHEMATICS' ? 'Maths' : meta.label}</span>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </SectionCard>
-        {tl ? <StatSkeleton /> : (
-          <StatCard label="Latest mock score" value={tests.length ? stats.latestTotal : '—'} icon={Activity}
-            suffix={stats.latest ? `/ ${mockMaximum(stats.latest)}` : undefined}
-            sub={tests.length ? 'Recent mock scores' : 'Log a mock to see your score'}>
-            {latestScores.length > 1 && <div className="mt-4"><Sparkline data={latestScores} height={35} /></div>}
-          </StatCard>
-        )}
-        {mistakesLoading ? <StatSkeleton /> : (
-          <StatCard label="Mistakes saved" value={mistakes.length} icon={BookMarked}
-            sub={`${mistakes.filter((mistake) => mistake.status === 'OPEN').length} to review`} />
-        )}
-        <SectionCard title="Study activity" subtitle="Practice, mocks and revision over the last 14 weeks" className="col-span-2">
-          {tl || rl || practiceLoading ? <div className="apex-skeleton h-24 rounded-xl" /> : (
-            <>
-              <div role="img" aria-label={`Logged study activity over 14 weeks, ${activity.reduce((sum, day) => sum + day.count, 0)} activities`}
-                className="grid grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-1">
-                {activity.map(({ key, count }) => (
-                  <span key={key} title={`${key}: ${count} ${count === 1 ? 'activity' : 'activities'}`}
-                    className="aspect-square rounded-sm"
-                    style={{ background: count ? `color-mix(in srgb, var(--apex-secondary-accent) ${Math.min(28 + count * 16, 100)}%, var(--muted))` : 'var(--muted)' }}
-                    aria-hidden="true" />
-                ))}
+                  )
+                })}
               </div>
-              <p className="mt-3 text-right text-xs text-muted-foreground">Less to more activity</p>
-            </>
+            </SectionCard>
           )}
-        </SectionCard>
+        </div>
+        <div className="grid min-w-0 gap-3">
+          <SectionCard title="Syllabus revised" className="apex-overview-section" subtitle={rl ? undefined : `${revStats.completed} of ${revStats.total} chapters`}>
+            {rl ? <div className="apex-skeleton h-24 rounded-xl" /> : (
+              <div className="grid grid-cols-3 gap-2 text-center">
+                {SUBJECTS.map((subject) => {
+                  const meta = SUBJECT_META[subject]
+                  const percent = revStats.bySubject.find((entry) => entry.subject === subject)?.percent ?? 0
+                  return (
+                    <div key={subject} className="grid min-w-0 justify-items-center gap-2">
+                      <div
+                        role="img"
+                        aria-label={`${meta.label}, ${percent}% revised`}
+                        className="apex-progress-ring grid aspect-square w-full max-w-16 place-items-center rounded-full p-[5px]"
+                        style={{ backgroundImage: `conic-gradient(${meta.color} ${percent}%, var(--muted) 0)` }}
+                      >
+                        <span className="grid size-full place-items-center rounded-full bg-card tabular text-base font-semibold" aria-hidden="true">{percent}%</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">{subject === 'MATHEMATICS' ? 'Maths' : meta.label}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </SectionCard>
+          <SectionCard title="Study activity" subtitle="Last 14 weeks" className="apex-overview-section" contentClass="px-4 py-3 md:px-5 md:py-3">
+            {tl || rl || practiceLoading ? <div className="apex-skeleton h-24 rounded-xl" /> : (
+              <>
+                <div role="img" aria-label={`Logged study activity over 14 weeks, ${activity.reduce((sum, day) => sum + day.count, 0)} activities`}
+                  className="grid max-w-52 grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-[3px]">
+                  {activity.map(({ key, count }) => (
+                    <span key={key} title={`${key}: ${count} ${count === 1 ? 'activity' : 'activities'}`}
+                      className="aspect-square rounded-sm"
+                      style={{ background: count ? `color-mix(in srgb, var(--apex-secondary-accent) ${Math.min(28 + count * 16, 100)}%, var(--muted))` : 'var(--muted)' }}
+                      aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="mt-2 max-w-52 text-right text-xs text-muted-foreground">Less to more activity</p>
+              </>
+            )}
+          </SectionCard>
+        </div>
       </div>
 
       {/* Stat cards */}
@@ -262,11 +288,10 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
       {/* Progression + subject mix */}
       {tests.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <div>
           <SectionCard
             title="Score progression"
             subtitle="Total marks per mock"
-            className="lg:col-span-2"
             actions={
               <Link
                 href="/analytics"
@@ -294,26 +319,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             {trendPoints.length ? <ScoreAreaChart data={trendPoints} /> : (
               <p className="py-12 text-center text-sm text-muted-foreground">No mocks match these filters. Try a wider date range or another exam.</p>
             )}
-          </SectionCard>
-
-          <SectionCard title="Subject-wise average" subtitle="Average percentage of available marks">
-            <div className="grid grid-cols-3 gap-2 text-center">
-              {stats.subjects.map((subject) => {
-                const fill = Math.min(100, Math.max(0, subject.averagePercent))
-                const color = subjectColor(subject.subject)
-                return (
-                  <div key={subject.subject} className="grid min-w-0 justify-items-center gap-2">
-                    <div role="img" aria-label={`${subject.label}, ${subject.averagePercent}% average`}
-                      className="grid aspect-square w-full max-w-24 place-items-center rounded-full p-1.5"
-                      style={{ backgroundImage: `conic-gradient(${color} ${fill}%, var(--muted) 0)` }}>
-                      <span aria-hidden="true" className="grid size-full place-items-center rounded-full bg-card tabular text-sm font-semibold">{subject.averagePercent}%</span>
-                    </div>
-                    <span className="text-xs text-muted-foreground">{subject.subject === 'math' ? 'Maths' : subject.label}</span>
-                    <span className="text-xs tabular">Best {subject.best}/{subject.bestMaximum}</span>
-                  </div>
-                )
-              })}
-            </div>
           </SectionCard>
         </div>
       )}
