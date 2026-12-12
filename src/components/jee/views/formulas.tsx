@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useFormulas, useFormulaState, useCollections, useCreateCollection, useDeleteCollection, useCollectionFormula } from '@/hooks/use-data'
 import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
+import { FormulaFlashcards } from '@/components/jee/formula-flashcards'
 import { Latex } from '@/components/jee/latex'
 import { PageHeader, EmptyState, BlockSkeleton, StatCard } from '@/components/jee/primitives'
 import { Button } from '@/components/ui/button'
@@ -137,14 +138,17 @@ export function FormulaHubView() {
         title="Formula Hub"
         subtitle={`Search, bookmark and revise ${formulas.length} formulas — organised chapter by chapter. PDF sheets live in the Sheets & Notes tab.`}
         actions={
-          <Button variant="outline" onClick={() => setCollectionsOpen(true)} className="gap-1.5">
-            <Layers className="size-4" /> Collections
-            {(collections.data ?? []).length > 0 ? (
-              <span className="ml-0.5 rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary">
-                {(collections.data ?? []).length}
-              </span>
-            ) : null}
-          </Button>
+          <>
+            <FormulaFlashcards formulas={shown} />
+            <Button variant="outline" onClick={() => setCollectionsOpen(true)} className="gap-1.5">
+              <Layers className="size-4" /> Collections
+              {(collections.data ?? []).length > 0 ? (
+                <span className="ml-0.5 rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary">
+                  {(collections.data ?? []).length}
+                </span>
+              ) : null}
+            </Button>
+          </>
         }
       />
 

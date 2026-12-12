@@ -1,10 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useUiStore, VIEW_TITLES, type ViewId } from '@/lib/store'
 import { Sidebar, MobileSidebar } from '@/components/jee/sidebar'
+import { QuickPracticeLog } from '@/components/jee/quick-practice-log'
 import { CommandPalette } from '@/components/jee/command-palette'
 import { ThemeToggle } from '@/components/jee/theme-toggle'
 import { UserDropdown } from '@/components/jee/user-menu'
@@ -33,7 +34,9 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const sidebarCollapsed = useUiStore((s) => s.collapsed)
   const setPaletteOpen = useUiStore((s) => s.setPaletteOpen)
-  const requestDialog = useUiStore((s) => s.requestDialog)
+  const [quickLogOpen, setQuickLogOpen] = useState(false)
+  const mobileMenuTrigger = useRef<HTMLButtonElement>(null)
+  const quickLogTrigger = useRef<HTMLElement | null>(null)
 
   const view = (pathname.split('/')[1] || 'dashboard') as ViewId
 
@@ -61,12 +64,12 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
           (target instanceof Element && target.closest('input, textarea, select, [contenteditable], [role="textbox"], [role="dialog"], [role="alertdialog"]')) ||
           document.querySelector('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]')) return
       event.preventDefault()
-      requestDialog('practice', 'add-practice')
-      if (view !== 'practice') navigate('practice')
+      quickLogTrigger.current = target instanceof HTMLElement ? target : null
+      setQuickLogOpen(true)
     }
     window.addEventListener('keydown', quickLog)
     return () => window.removeEventListener('keydown', quickLog)
-  }, [navigate, requestDialog, view])
+  }, [])
 
   const meta = VIEW_TITLES[view] ?? VIEW_TITLES.dashboard
   const { data: profile } = useProfile()
@@ -117,6 +120,18 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
               </kbd>
             </button>
 
+            <button
+              type="button"
+              aria-keyshortcuts="N"
+              onClick={(event) => {
+                quickLogTrigger.current = event.currentTarget
+                setQuickLogOpen(true)
+              }}
+              className="hidden h-9 shrink-0 items-center gap-2 rounded-lg border px-3 text-xs hover:bg-accent lg:flex"
+            >
+              <PencilLine className="size-3.5 text-primary" aria-hidden="true" />
+              Log practice
+            </button>
             <ThemeToggle />
 
             <div className="mx-1 hidden h-5 w-px bg-border sm:block" />
@@ -143,23 +158,46 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
           })}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <button type="button" suppressHydrationWarning
+              <button ref={mobileMenuTrigger} type="button" suppressHydrationWarning
                 className="flex min-h-14 flex-col items-center justify-center gap-1 border-t-2 border-transparent text-[11px] text-muted-foreground">
                 <Menu className="size-4" aria-hidden="true" /> More
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[264px] bg-sidebar p-0">
+            <SheetContent side="left" className="flex w-[264px] flex-col gap-0 bg-sidebar p-0">
               <SheetHeader className="sr-only">
                 <SheetTitle>Navigation</SheetTitle>
                 <SheetDescription>Main navigation menu</SheetDescription>
               </SheetHeader>
-              <MobileSidebar view={view} onNavigate={() => setMobileOpen(false)} />
+              <button
+                type="button"
+                className="mx-3 mt-12 flex items-center gap-2 rounded-lg border border-primary/25 p-3 text-sm font-semibold hover:bg-accent"
+                onClick={() => {
+                  quickLogTrigger.current = mobileMenuTrigger.current
+                  setMobileOpen(false)
+                  setQuickLogOpen(true)
+                }}
+              >
+                <PencilLine className="size-4" aria-hidden="true" /> Log practice
+              </button>
+              <div className="min-h-0 flex-1">
+                <MobileSidebar view={view} onNavigate={() => setMobileOpen(false)} />
+              </div>
             </SheetContent>
           </Sheet>
         </nav>
       </div>
 
       <CommandPalette onNavigate={navigate} />
+      <QuickPracticeLog
+        open={quickLogOpen}
+        onOpenChange={setQuickLogOpen}
+        onCloseAutoFocus={(event) => {
+          if (quickLogTrigger.current?.isConnected) {
+            event.preventDefault()
+            quickLogTrigger.current.focus()
+          }
+        }}
+      />
     </div>
   )
 }
