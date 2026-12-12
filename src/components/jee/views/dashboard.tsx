@@ -216,7 +216,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             {tl || rl || practiceLoading ? <div className="apex-skeleton h-24 rounded-xl" /> : (
               <>
                 <div role="img" aria-label={`Logged study activity over 14 weeks, ${activity.reduce((sum, day) => sum + day.count, 0)} activities`}
-                  className="grid max-w-52 grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-[3px]">
+                  className="grid max-w-[263px] grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-[3px]">
                   {activity.map(({ key, count }) => (
                     <span key={key} title={`${key}: ${count} ${count === 1 ? 'activity' : 'activities'}`}
                       className="aspect-square rounded-sm"
@@ -224,7 +224,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                       aria-hidden="true" />
                   ))}
                 </div>
-                <p className="mt-2 max-w-52 text-right text-xs text-muted-foreground">Less to more activity</p>
+                <p className="mt-2 max-w-[263px] text-right text-xs text-muted-foreground">Less to more activity</p>
               </>
             )}
           </SectionCard>
