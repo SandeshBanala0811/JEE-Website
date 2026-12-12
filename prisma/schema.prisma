@@ -92,7 +92,8 @@ model MockTest {
   userId        String
   name          String
   date          DateTime
-  examType      String // MAIN | ADVANCED
+  examType      String // MAIN | ADVANCED | BITSAT | EAMCET | CUSTOM
+  scoring       Json?
   physics       Float
   chemistry     Float
   math          Float

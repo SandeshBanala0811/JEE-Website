@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import { examTypeOf, scoreMock, validateScoring } from '@/lib/mock-scoring'
+import { Prisma } from '@prisma/client'
 import { db } from '@/lib/db'
 import { requireAuth, unauthorized, serverError, notFound, parseDate } from '@/lib/api-helpers'
 
@@ -33,7 +35,12 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
     const name = typeof body.name === 'string' && body.name.trim() ? body.name.trim() : existing.name
     const date = parseDate(body.date) ?? existing.date
-    const examType = body.examType === 'ADVANCED' || body.examType === 'MAIN' ? body.examType : existing.examType
+    const examType = examTypeOf(body.examType) ?? examTypeOf(existing.examType) ?? 'MAIN'
+    const scoring = validateScoring(examType, body.scoring ?? existing.scoring)
+    if (examType !== 'MAIN' && examType !== 'ADVANCED' && !scoring) {
+      return NextResponse.json({ error: 'Check the exam name, marking rules and question counts.' }, { status: 400 })
+    }
+    const derived = scoring ? scoreMock(scoring) : null
     const maxPerSubject = body.maxPerSubject !== undefined
       ? Math.max(10, Math.min(1000, Number(body.maxPerSubject) || 100))
       : existing.maxPerSubject
@@ -46,7 +53,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     const correct = num('correct', existing.correct, 0, 1000)
     const incorrect = num('incorrect', existing.incorrect, 0, 1000)
     const unattempted = num('unattempted', existing.unattempted, 0, 1000)
-    if (correct > attempted) return NextResponse.json({ error: 'Correct answers cannot exceed attempted questions.' }, { status: 400 })
+    if (!derived && correct > attempted) return NextResponse.json({ error: 'Correct answers cannot exceed attempted questions.' }, { status: 400 })
     const timeTaken = body.timeTaken !== undefined ? Math.max(1, Math.min(600, Math.round(Number(body.timeTaken) || 1))) : existing.timeTaken
 
     const test = await db.mockTest.update({
@@ -55,14 +62,15 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
         name,
         date,
         examType,
-        physics,
-        chemistry,
-        math,
+        scoring: scoring ?? Prisma.DbNull,
+        physics: derived?.physics ?? physics,
+        chemistry: derived?.chemistry ?? chemistry,
+        math: derived?.math ?? math,
         maxPerSubject,
-        attempted,
-        correct,
-        incorrect,
-        unattempted,
+        attempted: derived?.attempted ?? attempted,
+        correct: derived?.correct ?? correct,
+        incorrect: derived?.incorrect ?? incorrect,
+        unattempted: derived?.unattempted ?? unattempted,
         timeTaken,
         remarks:
           body.remarks !== undefined

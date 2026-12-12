@@ -1,5 +1,6 @@
 'use client'
 
+import { EXAM_NAMES, examTypeOf } from '@/lib/mock-scoring'
 import { forwardRef } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
@@ -133,6 +134,9 @@ export function SubjectBadge({ subject, size = 'sm' }: { subject: string; size?:
 }
 
 export function ExamTypeBadge({ type }: { type: string }) {
+  if (type !== 'MAIN' && type !== 'ADVANCED') {
+    return <span className="inline-flex rounded-full border bg-secondary px-2 py-0.5 text-xs font-medium">{EXAM_NAMES[examTypeOf(type) ?? 'CUSTOM']}</span>
+  }
   return type === 'ADVANCED' ? (
     <span className="inline-flex items-center rounded-full border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-xs font-medium text-violet-600 dark:text-violet-400">
       Advanced

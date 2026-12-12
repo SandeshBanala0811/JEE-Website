@@ -6,7 +6,8 @@ import { useSession } from 'next-auth/react'
 import { useMockTests, useProfile, useRevision, useGoals, usePractice, useMistakes } from '@/hooks/use-data'
 import { computeOverallStats, computeRevisionStats, computeGoalStats, computePracticeStats, computeMistakeStats, nextExam, daysUntil } from '@/lib/analytics'
 import { StatCard, SectionCard, ProgressBar, EmptyState, StatSkeleton, fmtDate, ExamTypeBadge } from '@/components/jee/primitives'
-import { ScoreAreaChart, SubjectBarH, Sparkline, subjectColor } from '@/components/jee/charts'
+import { examChoices, mockMaximum, mockTotal } from '@/lib/mock-scoring'
+import { ScoreAreaChart, Sparkline, subjectColor } from '@/components/jee/charts'
 import { Button } from '@/components/ui/button'
 import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
 import { cn } from '@/lib/utils'
@@ -177,7 +178,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         </SectionCard>
         {tl ? <StatSkeleton /> : (
           <StatCard label="Latest mock score" value={tests.length ? stats.latestTotal : '—'} icon={Activity}
-            suffix={stats.latest ? `/ ${stats.latest.maxPerSubject * 3}` : undefined}
+            suffix={stats.latest ? `/ ${mockMaximum(stats.latest)}` : undefined}
             sub={tests.length ? 'Recent mock scores' : 'Log a mock to see your score'}>
             {latestScores.length > 1 && <div className="mt-4"><Sparkline data={latestScores} height={35} /></div>}
           </StatCard>
@@ -234,7 +235,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           <StatCard
             label="Personal best"
             value={stats.bestTotal}
-            suffix={`/ ${stats.best ? stats.best.maxPerSubject * 3 : 300}`}
+            suffix={`/ ${stats.best ? mockMaximum(stats.best) : 300}`}
             icon={Trophy}
             sub={stats.best ? `${stats.best.name} · ${fmtDate(stats.best.date)}` : undefined}
           />
@@ -282,8 +283,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             <div className="mb-4 flex flex-wrap gap-2">
               <select aria-label="Exam type" value={trendExam} onChange={(event) => setTrendExam(event.target.value)} className="rounded-lg border bg-background px-2 py-1 text-sm">
                 <option value="all">All exams</option>
-                <option value="MAIN">JEE Main</option>
-                <option value="ADVANCED">JEE Advanced</option>
+                {examChoices.map(([type, label]) => <option key={type} value={type}>{label}</option>)}
               </select>
               <select aria-label="Date range" value={trendRange} onChange={(event) => setTrendRange(event.target.value)} className="rounded-lg border bg-background px-2 py-1 text-sm">
                 <option value="all">All time</option>
@@ -296,22 +296,20 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             )}
           </SectionCard>
 
-          <SectionCard title="Subject-wise average" subtitle="Mean marks per subject">
-            <SubjectBarH
-              data={stats.subjects.map((s) => ({ label: s.label, value: s.avg, color: subjectColor(s.subject) }))}
-              max={100}
-              height={190}
-            />
-            <div className="mt-3 space-y-2">
-              {stats.subjects.map((s) => {
-                const meta = SUBJECT_META[s.subject === 'math' ? 'MATHEMATICS' : s.subject.toUpperCase()]
+          <SectionCard title="Subject-wise average" subtitle="Average percentage of available marks">
+            <div className="grid grid-cols-3 gap-2 text-center">
+              {stats.subjects.map((subject) => {
+                const fill = Math.min(100, Math.max(0, subject.averagePercent))
+                const color = subjectColor(subject.subject)
                 return (
-                  <div key={s.subject} className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5">
-                      <span className="size-1.5 rounded-full" style={{ background: meta.color }} />
-                      <span className="text-muted-foreground">{s.label} best</span>
-                    </span>
-                    <span className="tabular font-medium">{s.best}/100</span>
+                  <div key={subject.subject} className="grid min-w-0 justify-items-center gap-2">
+                    <div role="img" aria-label={`${subject.label}, ${subject.averagePercent}% average`}
+                      className="grid aspect-square w-full max-w-24 place-items-center rounded-full p-1.5"
+                      style={{ backgroundImage: `conic-gradient(${color} ${fill}%, var(--muted) 0)` }}>
+                      <span aria-hidden="true" className="grid size-full place-items-center rounded-full bg-card tabular text-sm font-semibold">{subject.averagePercent}%</span>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{subject.subject === 'math' ? 'Maths' : subject.label}</span>
+                    <span className="text-xs tabular">Best {subject.best}/{subject.bestMaximum}</span>
                   </div>
                 )
               })}
@@ -354,7 +352,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                 </thead>
                 <tbody>
                   {recentTests.map((t) => {
-                    const total = t.physics + t.chemistry + t.math
+                    const total = mockTotal(t)
                     const acc = Math.round((t.correct / Math.max(1, t.attempted)) * 100)
                     return (
                       <tr key={t.id} className="border-b last:border-0 transition-colors hover:bg-accent/40">
@@ -368,7 +366,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                         </td>
                         <td className="tabular whitespace-nowrap px-3 py-2.5 text-right font-semibold">
                           {total}
-                          <span className="text-xs font-normal text-muted-foreground">/{t.maxPerSubject * 3}</span>
+                          <span className="text-xs font-normal text-muted-foreground">/{mockMaximum(t)}</span>
                         </td>
                         <td className="px-4 py-2.5 text-right">
                           <span
