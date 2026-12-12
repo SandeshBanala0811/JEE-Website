@@ -270,8 +270,8 @@ export function FormulaHubView() {
             </div>
           ) : null}
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
+          <div className="apex-glass sticky top-0 z-20 flex flex-col gap-2 rounded-xl border p-2 sm:flex-row sm:items-center">
+            <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-primary" />
               <Input
                 value={query}
@@ -306,7 +306,7 @@ export function FormulaHubView() {
                 </SelectContent>
               </Select>
               <Select value={chapter ?? 'ALL'} onValueChange={(v) => openChapter(v === 'ALL' ? null : v)}>
-                <SelectTrigger className="w-[170px]" aria-label="Chapter">
+                <SelectTrigger className="min-w-0 flex-1" aria-label="Chapter">
                   <SelectValue placeholder="All chapters" />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
@@ -366,20 +366,13 @@ export function FormulaHubView() {
                 return (
                   <div
                     key={f.id}
-                    className="apex-panel group flex min-w-0 flex-col rounded-xl border bg-card p-4"
+                    data-subject={f.subject}
+                    className="apex-panel apex-subject-card group flex min-w-0 flex-col rounded-xl border bg-card p-4 sm:p-5"
                     style={{ animationDelay: `${Math.min(idx, 12) * 20}ms` }}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[13px] font-semibold leading-snug">{f.title}</p>
-                        <button
-                          onClick={() => openFromCard(f)}
-                          title={`Open the ${f.chapter} sheet`}
-                          className={cn('mt-0.5 block max-w-full truncate text-left text-[11px] hover:underline', meta.text)}
-                        >
-                          {f.chapter}
-                          {f.kind !== 'formula' ? ` · ${f.kind}` : ''}
-                        </button>
                       </div>
                       <div className="flex shrink-0 items-center gap-0.5">
                         <Tooltip>
@@ -415,7 +408,16 @@ export function FormulaHubView() {
                       </div>
                     </div>
 
-                    <div className="mt-2.5 flex min-w-0 flex-1 items-start gap-1 rounded-lg border bg-secondary/30 p-2">
+                    <div className="apex-equation-frame mt-3 min-w-0 flex-1 rounded-lg border p-2">
+                        <button
+                          onClick={() => openFromCard(f)}
+                          title={`Open the ${f.chapter} sheet`}
+                          className={cn('block max-w-full truncate rounded-full border px-2 py-0.5 text-left text-xs hover:underline', meta.bg, meta.border, meta.text)}
+                        >
+                          {f.chapter}
+                          {f.kind !== 'formula' ? ` · ${f.kind}` : ''}
+                        </button>
+                      <div className="mt-1 flex min-w-0 items-start gap-1">
                       <div className="min-w-0 flex-1 overflow-x-auto px-1 [&_.katex-display]:my-1 [&_.katex-display]:text-left">
                         <Latex tex={f.latex} />
                       </div>
@@ -431,6 +433,7 @@ export function FormulaHubView() {
                       >
                         <Maximize2 className="size-4" aria-hidden="true" />
                       </Button>
+                      </div>
                     </div>
 
                     {f.notes ? <p className="mt-2 apex-reading line-clamp-2 text-xs leading-relaxed text-muted-foreground">{f.notes}</p> : null}
