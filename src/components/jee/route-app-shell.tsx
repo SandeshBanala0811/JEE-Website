@@ -92,7 +92,7 @@ export function RouteAppShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
-        <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-background/75 px-4 backdrop-blur md:px-6">
+        <header className="apex-glass z-30 flex h-16 shrink-0 items-center gap-3 border-b px-4 md:px-6">
 
           <div className="min-w-0">
             <h1 className="truncate font-display text-sm font-semibold tracking-tight md:text-[15px]">{meta.title}</h1>

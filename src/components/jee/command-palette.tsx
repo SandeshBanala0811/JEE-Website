@@ -84,7 +84,7 @@ export function CommandPalette({ onNavigate }: { onNavigate: (v: ViewId) => void
   }
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen} className="border-border sm:max-w-xl">
+    <CommandDialog open={open} onOpenChange={setOpen} className="apex-glass border-border sm:max-w-xl">
       <CommandInput placeholder="Search chapters, formulas, pages or actions…" value={query} onValueChange={setQuery} />
       <CommandList className="max-h-[420px]">
         <CommandEmpty>{q ? 'No matches found.' : 'Start typing to search.'}</CommandEmpty>
