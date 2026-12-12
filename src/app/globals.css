@@ -359,3 +359,7 @@
 .apex-subject-card[data-subject="MATHEMATICS"] {
   --chapter-pattern: repeating-linear-gradient(90deg, #8b5cf614 0 1px, transparent 1px 12px);
 }
+
+/* Keep overview sections at their natural height and avoid double padding. */
+.apex-dashboard .apex-dashboard-overview .apex-panel { padding: 1rem; }
+.apex-dashboard .apex-dashboard-overview .apex-overview-section { padding: 0; }
