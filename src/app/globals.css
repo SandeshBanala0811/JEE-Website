@@ -289,3 +289,26 @@
     .apex-workspace .apex-panel:hover { translate: 0 -2px; }
   }
 }
+
+/* Stack the two flashcard faces so long answers can increase card height. */
+.apex-flashcard { perspective: 1000px; }
+.apex-flashcard-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 170px;
+  transform-style: preserve-3d;
+}
+.apex-flashcard-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.apex-flashcard-answer {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+.apex-flashcard[data-revealed="true"] .apex-flashcard-inner { transform: rotateY(180deg); }
+.apex-flashcard[data-revealed="true"] .apex-flashcard-face:first-child { pointer-events: none; }
+.apex-flashcard[data-revealed="true"] .apex-flashcard-answer { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .apex-flashcard-inner { transition: transform 250ms ease; }
+}
