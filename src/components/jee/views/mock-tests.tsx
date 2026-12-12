@@ -15,12 +15,14 @@ import { DonutChart } from '@/components/jee/charts'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import { Plus, ClipboardList, FileText, Trophy, Clock3, Filter } from 'lucide-react'
+import { bitsatBonusSections, examChoices, examPreset, EXAM_NAMES, mockMaximum, mockTotal, scoreMock, sectionScore, subjectMaximum, validateScoring, type ExamType, type MockScoring } from '@/lib/mock-scoring'
 import type { MockTest } from '@/lib/types'
 
 interface FormState {
   name: string
   date: string
-  examType: 'MAIN' | 'ADVANCED'
+  examType: ExamType
+  scoring: MockScoring
   physics: string
   chemistry: string
   math: string
@@ -37,6 +39,7 @@ const emptyForm = (): FormState => ({
   name: '',
   date: new Date().toISOString().slice(0, 10),
   examType: 'MAIN',
+  scoring: examPreset('MAIN'),
   physics: '',
   chemistry: '',
   math: '',
@@ -66,7 +69,7 @@ export function MockTestsView() {
   const [form, setForm] = useState<FormState>(emptyForm())
   const [detail, setDetail] = useState<MockTest | null>(null)
   const [toDelete, setToDelete] = useState<MockTest | null>(null)
-  const [filterType, setFilterType] = useState<'ALL' | 'MAIN' | 'ADVANCED'>('ALL')
+  const [filterType, setFilterType] = useState<'ALL' | ExamType>('ALL')
   const [sortBy, setSortBy] = useState<'date-desc' | 'date-asc' | 'score-desc' | 'score-asc' | 'accuracy-desc'>('date-desc')
 
 
@@ -98,6 +101,7 @@ export function MockTestsView() {
       name: t.name,
       date: t.date.slice(0, 10),
       examType: t.examType,
+      scoring: t.scoring ?? examPreset(t.examType),
       physics: String(t.physics),
       chemistry: String(t.chemistry),
       math: String(t.math),
@@ -114,24 +118,31 @@ export function MockTestsView() {
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }))
 
-  const total = n(form.physics) + n(form.chemistry) + n(form.math)
-  const maxTotal = Math.max(10, n(form.maxPerSubject)) * 3
-  const attempted = n(form.attempted)
-  const accuracy = attempted ? Math.round((n(form.correct) / attempted) * 100) : 0
-  const totalQ = attempted + n(form.incorrect) + n(form.unattempted)
+  const usesSections = form.examType !== 'MAIN' && form.examType !== 'ADVANCED'
+  const calculated = usesSections ? scoreMock(form.scoring) : null
+  const total = calculated?.total ?? [form.physics, form.chemistry, form.math].reduce((sum, field) => sum + (Number(field) || 0), 0)
+  const maxTotal = calculated?.maxTotal ?? Math.max(10, n(form.maxPerSubject)) * 3
+  const attempted = calculated?.attempted ?? n(form.attempted)
+  const accuracy = attempted ? Math.round(((calculated?.correct ?? n(form.correct)) / attempted) * 100) : 0
 
   const submit = () => {
     if (!form.name.trim()) {
       toast.error('Please give the test a name.')
       return
     }
+    const scoring = usesSections ? validateScoring(form.examType, form.scoring) : null
+    if (usesSections && !scoring) {
+      toast.error('Check the exam name, marking rules and question counts.')
+      return
+    }
     const payload = {
       name: form.name.trim(),
       date: form.date,
       examType: form.examType,
-      physics: n(form.physics),
-      chemistry: n(form.chemistry),
-      math: n(form.math),
+      scoring,
+      physics: Number(form.physics) || 0,
+      chemistry: Number(form.chemistry) || 0,
+      math: Number(form.math) || 0,
       maxPerSubject: Math.max(10, n(form.maxPerSubject)),
       attempted: n(form.attempted),
       correct: n(form.correct),
@@ -140,7 +151,7 @@ export function MockTestsView() {
       timeTaken: Math.max(1, n(form.timeTaken) || 180),
       remarks: form.remarks,
     }
-    if (n(form.correct) > n(form.attempted)) {
+    if (!usesSections && n(form.correct) > n(form.attempted)) {
       toast.error('Correct answers cannot exceed attempted questions.')
       return
     }
@@ -154,7 +165,7 @@ export function MockTestsView() {
   const visible = useMemo(() => {
     let list = [...tests]
     if (filterType !== 'ALL') list = list.filter((t) => t.examType === filterType)
-    const totalOf = (t: MockTest) => t.physics + t.chemistry + t.math
+    const totalOf = mockTotal
     const accOf = (t: MockTest) => (t.attempted ? t.correct / t.attempted : 0)
     switch (sortBy) {
       case 'date-asc':
@@ -175,8 +186,8 @@ export function MockTestsView() {
     return list
   }, [tests, filterType, sortBy])
 
-  const best = tests.length ? Math.max(...tests.map((t) => t.physics + t.chemistry + t.math)) : 0
-  const avg = tests.length ? Math.round((tests.reduce((a, t) => a + t.physics + t.chemistry + t.math, 0) / tests.length) * 10) / 10 : 0
+  const best = tests.length ? Math.max(...tests.map(mockTotal)) : 0
+  const avg = tests.length ? Math.round((tests.reduce((a, t) => a + mockTotal(t), 0) / tests.length) * 10) / 10 : 0
 
   return (
     <div className="space-y-5">
@@ -228,8 +239,7 @@ export function MockTestsView() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="ALL">All exams</SelectItem>
-                    <SelectItem value="MAIN">JEE Main</SelectItem>
-                    <SelectItem value="ADVANCED">JEE Advanced</SelectItem>
+                    {examChoices.map(([type, label]) => <SelectItem key={type} value={type}>{label}</SelectItem>)}
                   </SelectContent>
                 </Select>
                 <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
@@ -271,8 +281,8 @@ export function MockTestsView() {
                   </TableHeader>
                   <TableBody>
                     {visible.map((t) => {
-                      const total = t.physics + t.chemistry + t.math
-                      const pct = Math.round((total / (t.maxPerSubject * 3)) * 100)
+                      const total = mockTotal(t)
+                      const pct = Math.round((total / (mockMaximum(t))) * 100)
                       const acc = Math.round((t.correct / Math.max(1, t.attempted)) * 100)
                       return (
                         <TableRow key={t.id} className="cursor-pointer" onClick={() => setDetail(t)}>
@@ -286,7 +296,7 @@ export function MockTestsView() {
                           </TableCell>
                           <TableCell className="tabular whitespace-nowrap text-right font-semibold">
                             {total}
-                            <span className="text-xs font-normal text-muted-foreground">/{t.maxPerSubject * 3}</span>
+                            <span className="text-xs font-normal text-muted-foreground">/{mockMaximum(t)}</span>
                           </TableCell>
                           <TableCell className="tabular font-metric text-right">
                             <span
@@ -339,49 +349,59 @@ export function MockTestsView() {
             </div>
             <div className="col-span-2 space-y-1.5">
               <Label>Exam type</Label>
-              <Select value={form.examType} onValueChange={(v) => set('examType', v as 'MAIN' | 'ADVANCED')}>
+              <Select value={form.examType} onValueChange={(value) => {
+                const examType = value as ExamType
+                setForm((current) => ({ ...current, examType, scoring: examPreset(examType) }))
+              }}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="MAIN">JEE Main</SelectItem>
-                  <SelectItem value="ADVANCED">JEE Advanced</SelectItem>
+                  {examChoices.map(([type, label]) => <SelectItem key={type} value={type}>{label}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="mt-max">Max marks / subject</Label>
-              <Input id="mt-max" type="number" min={10} value={form.maxPerSubject} onChange={(e) => set('maxPerSubject', e.target.value)} />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
-            {(['physics', 'chemistry', 'math'] as const).map((k) => (
-              <div key={k} className="space-y-1.5">
-                <Label htmlFor={`mt-${k}`}>{k === 'math' ? 'Mathematics' : k.charAt(0).toUpperCase() + k.slice(1)} marks</Label>
-                <Input id={`mt-${k}`} type="number" min={0} placeholder="0" value={form[k]} onChange={(e) => set(k, e.target.value)} />
+            {!usesSections && (
+              <div className="space-y-1.5">
+                <Label htmlFor="mt-max">Max marks / subject</Label>
+                <Input id="mt-max" type="number" min={10} value={form.maxPerSubject} onChange={(e) => set('maxPerSubject', e.target.value)} />
               </div>
-            ))}
+            )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="mt-att">Attempted</Label>
-              <Input id="mt-att" type="number" min={0} placeholder="0" value={form.attempted} onChange={(e) => set('attempted', e.target.value)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="mt-corr">Correct</Label>
-              <Input id="mt-corr" type="number" min={0} placeholder="0" value={form.correct} onChange={(e) => set('correct', e.target.value)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="mt-inc">Incorrect</Label>
-              <Input id="mt-inc" type="number" min={0} placeholder="0" value={form.incorrect} onChange={(e) => set('incorrect', e.target.value)} />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="mt-unatt">Unattempted</Label>
-              <Input id="mt-unatt" type="number" min={0} placeholder="0" value={form.unattempted} onChange={(e) => set('unattempted', e.target.value)} />
-            </div>
-          </div>
+          {usesSections ? (
+            <SectionScoring value={form.scoring} custom={form.examType === 'CUSTOM'} bitsat={form.examType === 'BITSAT'} onChange={(value) => set('scoring', value)} />
+          ) : (
+            <>
+              <div className="grid grid-cols-3 gap-3">
+                {(['physics', 'chemistry', 'math'] as const).map((k) => (
+                  <div key={k} className="space-y-1.5">
+                    <Label htmlFor={`mt-${k}`}>{k === 'math' ? 'Mathematics' : k.charAt(0).toUpperCase() + k.slice(1)} marks</Label>
+                    <Input id={`mt-${k}`} type="number" step="any" placeholder="0" value={form[k]} onChange={(e) => set(k, e.target.value)} />
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="mt-att">Attempted</Label>
+                  <Input id="mt-att" type="number" min={0} placeholder="0" value={form.attempted} onChange={(e) => set('attempted', e.target.value)} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="mt-corr">Correct</Label>
+                  <Input id="mt-corr" type="number" min={0} placeholder="0" value={form.correct} onChange={(e) => set('correct', e.target.value)} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="mt-inc">Incorrect</Label>
+                  <Input id="mt-inc" type="number" min={0} placeholder="0" value={form.incorrect} onChange={(e) => set('incorrect', e.target.value)} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="mt-unatt">Unattempted</Label>
+                  <Input id="mt-unatt" type="number" min={0} placeholder="0" value={form.unattempted} onChange={(e) => set('unattempted', e.target.value)} />
+                </div>
+              </div>
+            </>
+          )}
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <div className="space-y-1.5">
@@ -444,15 +464,23 @@ export function MockTestsView() {
 }
 
 function TestReport({ test, onEdit }: { test: MockTest; onEdit: () => void }) {
-  const total = test.physics + test.chemistry + test.math
-  const maxTotal = test.maxPerSubject * 3
+  const total = mockTotal(test)
+  const maxTotal = tesmockMaximum(t)
   const pct = Math.round((total / maxTotal) * 100)
   const acc = Math.round((test.correct / Math.max(1, test.attempted)) * 100)
-  const subjects = [
-    { label: 'Physics', value: test.physics, color: '#f59e0b' },
-    { label: 'Chemistry', value: test.chemistry, color: '#10b981' },
-    { label: 'Mathematics', value: test.math, color: '#8b5cf6' },
-  ]
+  const scoring = test.scoring
+  const subjects = scoring
+    ? scoring.sections.map((section, i) => ({
+      label: section.label,
+      value: sectionScore(section, scoring),
+      maximum: section.questions * scoring.marks,
+      color: ['#f5b700', '#22c55e', '#8b5cf6'][i] ?? '#d9461f',
+    }))
+    : [
+      { label: 'Physics', value: test.physics, maximum: subjectMaximum(test, 'physics'), color: '#f5b700' },
+      { label: 'Chemistry', value: test.chemistry, maximum: subjectMaximum(test, 'chemistry'), color: '#22c55e' },
+      { label: 'Mathematics', value: test.math, maximum: subjectMaximum(test, 'math'), color: '#8b5cf6' },
+    ]
   const attempts = [
     { label: 'Correct', value: test.correct, color: '#10b981' },
     { label: 'Incorrect', value: test.incorrect, color: '#f43f5e' },
@@ -466,7 +494,7 @@ function TestReport({ test, onEdit }: { test: MockTest; onEdit: () => void }) {
           <div>
             <DialogTitle>{test.name}</DialogTitle>
             <DialogDescription>
-              {fmtDate(test.date)} · {test.examType === 'ADVANCED' ? 'JEE Advanced' : 'JEE Main'} · {fmtTime(test.timeTaken)}
+              {fmtDate(test.date)} · {test.scoring?.examName ?? EXAM_NAMES[test.examType]} · {fmtTime(test.timeTaken)}
             </DialogDescription>
           </div>
           <Button variant="outline" size="sm" onClick={onEdit}>
@@ -502,7 +530,7 @@ function TestReport({ test, onEdit }: { test: MockTest; onEdit: () => void }) {
                   {s.label}
                 </span>
                 <span className="tabular font-medium">
-                  {Math.round(s.value)}/{test.maxPerSubject}
+                  {s.value}/{s.maximum}
                 </span>
               </div>
             ))}
@@ -531,6 +559,73 @@ function TestReport({ test, onEdit }: { test: MockTest; onEdit: () => void }) {
           <p className="text-sm leading-relaxed">{test.remarks}</p>
         </div>
       ) : null}
+    </div>
+  )
+}
+
+function SectionScoring({ value, custom, bitsat, onChange }: {
+  value: MockScoring
+  custom: boolean
+  bitsat: boolean
+  onChange: (value: MockScoring) => void
+}) {
+  const updateSection = (index: number, update: Partial<MockScoring['sections'][number]>) => {
+    onChange({ ...value, sections: value.sections.map((section, i) => i === index ? { ...section, ...update } : section) })
+  }
+
+  return (
+    <div className="grid gap-3 rounded-xl border bg-card p-3">
+      {custom ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="grid gap-1 text-sm">Exam name
+            <Input maxLength={80} value={value.examName} onChange={(e) => onChange({ ...value, examName: e.target.value })} />
+          </label>
+          <label className="grid gap-1 text-sm">Marks per correct
+            <Input type="number" min="0.01" max={100} step="0.01" value={value.marks} onChange={(e) => onChange({ ...value, marks: Number(e.target.value) })} />
+          </label>
+          <label className="grid gap-1 text-sm">Penalty per wrong
+            <Input type="number" min={0} max={100} step="0.01" value={value.penalty} onChange={(e) => onChange({ ...value, penalty: Number(e.target.value) })} />
+          </label>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">+{value.marks} per correct · {value.penalty ? `−${value.penalty} per wrong` : 'No negative marking'}</p>
+      )}
+      {bitsat && (
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-1" checked={Boolean(value.bonus)} onChange={(e) => onChange({
+            ...value, bonus: e.target.checked,
+            sections: e.target.checked ? [...value.sections.slice(0, 5), ...bitsatBonusSections] : value.sections.slice(0, 5),
+          })} />
+          <span>Include bonus questions <span className="block text-xs text-muted-foreground">Available after attempting all 130 main questions.</span></span>
+        </label>
+      )}
+      {value.sections.map((section, index) => (
+        <div key={index} className="space-y-2 border-t pt-3">
+          <div className="flex items-center justify-between gap-2">
+            {custom && index >= 3 ? (
+              <Input aria-label={`Section ${index + 1} name`} maxLength={80} value={section.label} onChange={(e) => updateSection(index, { label: e.target.value })} />
+            ) : <p className="text-sm font-semibold">{section.label}</p>}
+            {custom && index >= 3 && (
+              <Button variant="ghost" size="sm" onClick={() => onChange({ ...value, sections: value.sections.filter((_, i) => i !== index) })}>Remove</Button>
+            )}
+            <span className="shrink-0 text-xs text-muted-foreground tabular">{sectionScore(section, value)} / {section.questions * value.marks}</span>
+          </div>
+          <div className="grid grid-cols-3 items-end gap-2">
+            <label className="grid gap-1 text-xs">Questions
+              <Input aria-label={`${section.label} questions`} type="number" min={1} max={1000} value={section.questions} readOnly={!custom} onChange={(e) => updateSection(index, { questions: Number(e.target.value) })} />
+            </label>
+            <label className="grid gap-1 text-xs">Correct
+              <Input aria-label={`${section.label} correct`} type="number" min={0} max={section.questions} value={section.correct} onChange={(e) => updateSection(index, { correct: Number(e.target.value) })} />
+            </label>
+            <label className="grid gap-1 text-xs">Wrong
+              <Input aria-label={`${section.label} wrong`} type="number" min={0} max={section.questions} value={section.incorrect} onChange={(e) => updateSection(index, { incorrect: Number(e.target.value) })} />
+            </label>
+          </div>
+        </div>
+      ))}
+      {custom && value.sections.length < 10 && (
+        <Button variant="outline" onClick={() => onChange({ ...value, sections: [...value.sections, { label: '', questions: 10, correct: 0, incorrect: 0 }] })}>Add section</Button>
+      )}
     </div>
   )
 }

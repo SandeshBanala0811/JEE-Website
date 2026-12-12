@@ -1,3 +1,4 @@
+import { mockTotal, mockMaximum, subjectMaximum } from '@/lib/mock-scoring'
 import type { MockTest, PracticeEntry, RevisionChapter, Mistake, Goal } from '@/lib/types'
 
 export interface SubjectStat {
@@ -5,6 +6,8 @@ export interface SubjectStat {
   label: string
   avg: number
   best: number
+  bestMaximum: number
+  averagePercent: number
   latest: number
   total: number // sum
 }
@@ -56,8 +59,8 @@ export function computeOverallStats(tests: MockTest[]): OverallStats {
   const count = sorted.length
 
   const points: TestPoint[] = sorted.map((t) => {
-    const total = t.physics + t.chemistry + t.math
-    const maxTotal = t.maxPerSubject * 3
+    const total = mockTotal(t)
+    const maxTotal = mockMaximum(t)
     const att = t.attempted || 1
     return {
       id: t.id,
@@ -90,24 +93,28 @@ export function computeOverallStats(tests: MockTest[]): OverallStats {
 
   const latest = count ? sorted[count - 1] : null
   const prev = count > 1 ? sorted[count - 2] : null
-  const latestTotal = latest ? latest.physics + latest.chemistry + latest.math : 0
-  const latestDelta = prev ? latestTotal - (prev.physics + prev.chemistry + prev.math) : null
+  const latestTotal = latest ? mockTotal(latest) : 0
+  const latestDelta = prev && latest?.examType === prev.examType && mockMaximum(latest) === mockMaximum(prev) ? latestTotal - mockTotal(prev) : null
 
   const mkSubject = (key: 'physics' | 'chemistry' | 'math', label: string): SubjectStat => {
     const vals = sorted.map((t) => t[key])
+    const ratios = sorted.map((t) => t[key] / subjectMaximum(t, key))
+    const bestIndex = ratios.length ? ratios.indexOf(Math.max(...ratios)) : -1
     return {
       subject: key,
       label,
       avg: vals.length ? round1(vals.reduce((a, b) => a + b, 0) / vals.length) : 0,
-      best: vals.length ? Math.max(...vals) : 0,
+      best: bestIndex >= 0 ? vals[bestIndex] : 0,
+      bestMaximum: bestIndex >= 0 ? subjectMaximum(sorted[bestIndex], key) : 0,
+      averagePercent: count ? round1((ratios.reduce((sum, ratio) => sum + ratio, 0) / count) * 100) : 0,
       latest: vals.length ? vals[vals.length - 1] : 0,
       total: vals.reduce((a, b) => a + b, 0),
     }
   }
   const subjects = [mkSubject('physics', 'Physics'), mkSubject('chemistry', 'Chemistry'), mkSubject('math', 'Mathematics')]
   const nonEmpty = subjects.filter((s) => count > 0)
-  const strongest = nonEmpty.length ? [...nonEmpty].sort((a, b) => b.avg - a.avg)[0] : null
-  const weakest = nonEmpty.length ? [...nonEmpty].sort((a, b) => a.avg - b.avg)[0] : null
+  const strongest = nonEmpty.length ? [...nonEmpty].sort((a, b) => b.averagePercent - a.averagePercent)[0] : null
+  const weakest = nonEmpty.length ? [...nonEmpty].sort((a, b) => a.averagePercent - b.averagePercent)[0] : null
 
   const stdDev = count > 1 ? Math.sqrt(totals.reduce((a, t) => a + (t - avgTotal) ** 2, 0) / count) : 0
   const consistency = count > 1 && avgTotal > 0 ? Math.max(0, Math.round((1 - stdDev / avgTotal) * 100)) : 0

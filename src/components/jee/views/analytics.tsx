@@ -24,7 +24,7 @@ export function AnalyticsView() {
   const [showAdv, setShowAdv] = useState(true)
 
   const filtered = useMemo(
-    () => stats.points.filter((p) => (p.examType === 'MAIN' ? showMain : showAdv)),
+    () => stats.points.filter((p) => (p.examType === 'MAIN' ? showMain : p.examType === 'ADVANCED' ? showAdv : true)),
     [stats.points, showMain, showAdv]
   )
 
@@ -99,14 +99,14 @@ export function AnalyticsView() {
         <StatCard
           label="Strongest subject"
           value={strongest ? strongest.label : '—'}
-          sub={strongest ? `Avg ${strongest.avg}/100 · best ${strongest.best}` : undefined}
+          sub={strongest ? `Avg ${strongest.averagePercent}% · best ${strongest.best}/${strongest.bestMaximum}` : undefined}
           icon={Zap}
          
         />
         <StatCard
           label="Weakest subject"
           value={weakest ? weakest.label : '—'}
-          sub={weakest ? `Avg ${weakest.avg}/100 · gap ${Math.round((strongest ? strongest.avg : 0) - weakest.avg)} marks` : undefined}
+          sub={weakest ? `Avg ${weakest.averagePercent}% · best ${weakest.best}/${weakest.bestMaximum}` : undefined}
           icon={Scale}
          
         />
@@ -154,8 +154,8 @@ export function AnalyticsView() {
                     {s.label}
                   </p>
                   <p className="tabular font-metric mt-1 text-sm font-semibold">
-                    avg {s.avg}
-                    <span className="text-xs font-normal text-muted-foreground"> · best {s.best}</span>
+                    avg {s.averagePercent}%
+                    <span className="text-xs font-normal text-muted-foreground"> · best {s.best}/{s.bestMaximum}</span>
                   </p>
                 </div>
               )

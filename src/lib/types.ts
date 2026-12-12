@@ -1,10 +1,13 @@
+import type { ExamType, MockScoring } from '@/lib/mock-scoring'
+
 // Serialized entity shapes as delivered by the API (JSON dates as ISO strings)
 
 export interface MockTest {
   id: string
   name: string
   date: string
-  examType: 'MAIN' | 'ADVANCED'
+  examType: ExamType
+  scoring?: MockScoring | null
   physics: number
   chemistry: number
   math: number

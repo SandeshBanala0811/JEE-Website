@@ -3,11 +3,11 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
-import { motion } from 'framer-motion'
 import { useMockTests, useProfile, useRevision, useGoals, usePractice, useMistakes } from '@/hooks/use-data'
 import { computeOverallStats, computeRevisionStats, computeGoalStats, computePracticeStats, computeMistakeStats, nextExam, daysUntil } from '@/lib/analytics'
 import { StatCard, SectionCard, ProgressBar, EmptyState, StatSkeleton, fmtDate, ExamTypeBadge } from '@/components/jee/primitives'
-import { ScoreAreaChart, SubjectBarH, Sparkline, subjectColor } from '@/components/jee/charts'
+import { examChoices, mockMaximum, mockTotal } from '@/lib/mock-scoring'
+import { ScoreAreaChart, Sparkline, subjectColor } from '@/components/jee/charts'
 import { Button } from '@/components/ui/button'
 import { SUBJECT_META, SUBJECTS } from '@/lib/chapters'
 import { cn } from '@/lib/utils'
@@ -25,6 +25,8 @@ import {
   BookOpenCheck,
   PencilLine,
   ArrowRight,
+  Rocket,
+  BookMarked,
 } from 'lucide-react'
 
 export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
@@ -71,32 +73,37 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         : { view: 'practice', icon: PencilLine, title: 'Log a practice session', reason: 'Practice logs show which chapters need another pass.' }
   const NextActionIcon = nextAction.icon
   const recentTests = [...tests].slice(0, 5)
+  const activityByDay = useMemo(() => {
+    const counts = new Map<string, number>()
+    const dates = [
+      ...practice.map((entry) => entry.date),
+      ...tests.map((test) => test.date),
+      ...(revData?.logs ?? []).filter((log) => log.kind !== 'TARGET').map((log) => log.date),
+    ]
+    for (const date of dates) {
+      const key = date.slice(0, 10)
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
+    return counts
+  }, [practice, tests, revData])
   const today = new Date()
-  const studyWeek = Array.from({ length: 7 }, (_, index) => {
+  const activity = Array.from({ length: 98 }, (_, index) => {
     const date = new Date(today)
-    date.setDate(today.getDate() - 6 + index)
+    date.setDate(today.getDate() - 97 + index)
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-    const count = practice.filter((entry) => entry.date.startsWith(key)).length
-      + tests.filter((test) => test.date.startsWith(key)).length
-      + (revData?.logs ?? []).filter((log) => log.kind !== 'TARGET' && log.date.startsWith(key)).length
-    return { key, day: date.toLocaleDateString('en', { weekday: 'short' }), count }
+    return { key, count: activityByDay.get(key) ?? 0 }
   })
-  const busiestDay = studyWeek.reduce<(typeof studyWeek)[number] | undefined>(
-    (best, day) => day.count > (best?.count ?? 0) ? day : best, undefined)
-  const sparkData = stats.points.map((p) => ({ v: p.total }))
-
-  const subjectOf = (s: 'physics' | 'chemistry' | 'math') =>
-    stats.subjects.find((x) => x.subject === s)
+  const latestScores = stats.points.slice(-7).map(({ total }) => ({ v: total }))
 
   return (
-    <div className="space-y-5">
+    <div className="apex-dashboard space-y-6 lg:space-y-8">
       {/* Greeting strip */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
+          <p className="apex-key-heading font-display text-3xl font-bold tracking-tight md:text-[40px] md:leading-tight">
             {greeting}, {firstName}
           </p>
-          <p className="mt-1 font-reading text-sm text-muted-foreground">
+          <p className="mt-2 font-reading text-base text-muted-foreground">
             {tl
               ? 'Loading your preparation snapshot…'
               : mockLoadFailed
@@ -127,28 +134,81 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         </div>
       </div>
 
-      <SectionCard title="Next up" className="apex-dashboard-glow">
-        {rl || practiceLoading || mistakesLoading ? (
-          <p role="status" className="p-3 text-sm text-muted-foreground">Finding your next study action…</p>
-        ) : (
-          <Link
-            href={`/${nextAction.view}`}
-            className="flex min-w-0 items-center gap-3 rounded-xl border border-primary/30 bg-card p-4 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <NextActionIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold">{nextAction.title}</span>
-              <span className="block text-xs text-muted-foreground">{nextAction.reason}</span>
-            </span>
-            <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          </Link>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+        <SectionCard title="Next up" className="col-span-2 apex-dashboard-glow">
+          {rl || practiceLoading || mistakesLoading ? (
+            <p role="status" className="p-3 text-sm text-muted-foreground">Finding your next study action…</p>
+          ) : (
+            <Link
+              href={`/${nextAction.view}`}
+              className="flex min-w-0 items-center gap-4 rounded-xl border border-primary/30 bg-card p-4 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-5"
+            >
+              <NextActionIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-semibold">{nextAction.title}</span>
+                <span className="block text-xs text-muted-foreground">{nextAction.reason}</span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            </Link>
+          )}
+        </SectionCard>
+
+        <SectionCard title="Syllabus revised" className="col-span-2" subtitle={rl ? undefined : `${revStats.completed} of ${revStats.total} chapters`}>
+          {rl ? <div className="apex-skeleton h-24 rounded-xl" /> : (
+            <div className="grid grid-cols-3 gap-2 text-center">
+              {SUBJECTS.map((subject) => {
+                const meta = SUBJECT_META[subject]
+                const percent = revStats.bySubject.find((entry) => entry.subject === subject)?.percent ?? 0
+                return (
+                  <div key={subject} className="grid min-w-0 justify-items-center gap-2">
+                    <div
+                      role="img"
+                      aria-label={`${meta.label}, ${percent}% revised`}
+                      className="apex-progress-ring grid aspect-square w-full max-w-24 place-items-center rounded-full p-[7px]"
+                      style={{ backgroundImage: `conic-gradient(${meta.color} ${percent}%, var(--muted) 0)` }}
+                    >
+                      <span className="grid size-full place-items-center rounded-full bg-card tabular text-base font-semibold" aria-hidden="true">{percent}%</span>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{subject === 'MATHEMATICS' ? 'Maths' : meta.label}</span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </SectionCard>
+        {tl ? <StatSkeleton /> : (
+          <StatCard label="Latest mock score" value={tests.length ? stats.latestTotal : '—'} icon={Activity}
+            suffix={stats.latest ? `/ ${mockMaximum(stats.latest)}` : undefined}
+            sub={tests.length ? 'Recent mock scores' : 'Log a mock to see your score'}>
+            {latestScores.length > 1 && <div className="mt-4"><Sparkline data={latestScores} height={35} /></div>}
+          </StatCard>
         )}
-      </SectionCard>
+        {mistakesLoading ? <StatSkeleton /> : (
+          <StatCard label="Mistakes saved" value={mistakes.length} icon={BookMarked}
+            sub={`${mistakes.filter((mistake) => mistake.status === 'OPEN').length} to review`} />
+        )}
+        <SectionCard title="Study activity" subtitle="Practice, mocks and revision over the last 14 weeks" className="col-span-2">
+          {tl || rl || practiceLoading ? <div className="apex-skeleton h-24 rounded-xl" /> : (
+            <>
+              <div role="img" aria-label={`Logged study activity over 14 weeks, ${activity.reduce((sum, day) => sum + day.count, 0)} activities`}
+                className="grid grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-1">
+                {activity.map(({ key, count }) => (
+                  <span key={key} title={`${key}: ${count} ${count === 1 ? 'activity' : 'activities'}`}
+                    className="aspect-square rounded-sm"
+                    style={{ background: count ? `color-mix(in srgb, var(--apex-secondary-accent) ${Math.min(28 + count * 16, 100)}%, var(--muted))` : 'var(--muted)' }}
+                    aria-hidden="true" />
+                ))}
+              </div>
+              <p className="mt-3 text-right text-xs text-muted-foreground">Less to more activity</p>
+            </>
+          )}
+        </SectionCard>
+      </div>
 
       {/* Stat cards */}
       {tl ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-          {[0, 1, 2, 3, 4].map((i) => (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
             <StatSkeleton key={i} />
           ))}
         </div>
@@ -161,7 +221,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
         />
       ) : tests.length === 0 ? (
         <EmptyState
-          icon={ClipboardList}
+          icon={Rocket}
           title="No mock tests yet"
           description="Log your first mock test and this dashboard will fill up with live analytics — score trends, accuracy, subject strengths and more."
           action={
@@ -171,19 +231,11 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-          <StatCard
-            label="Latest score"
-            value={stats.latestTotal}
-            suffix={`/ ${stats.latest ? stats.latest.maxPerSubject * 3 : 300}`}
-            icon={Activity}
-            trend={stats.latestDelta}
-            trendLabel={`vs previous · ${stats.latest ? fmtDate(stats.latest.date) : ''}`}
-          />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Personal best"
             value={stats.bestTotal}
-            suffix={`/ ${stats.best ? stats.best.maxPerSubject * 3 : 300}`}
+            suffix={`/ ${stats.best ? mockMaximum(stats.best) : 300}`}
             icon={Trophy}
             sub={stats.best ? `${stats.best.name} · ${fmtDate(stats.best.date)}` : undefined}
           />
@@ -192,11 +244,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             value={stats.avgTotal}
             icon={Gauge}
             sub={`Average ${stats.avgPercent}% across ${stats.count} tests`}
-          >
-            <div className="-mb-1 mt-2">
-              <Sparkline data={sparkData} height={30} />
-            </div>
-          </StatCard>
+          />
           <StatCard
             label="Mocks attempted"
             value={stats.count}
@@ -211,24 +259,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           />
         </div>
       )}
-
-      <SectionCard title="Study activity" subtitle="Practice, mocks and revision logged over the past seven days">
-        {tl || rl || practiceLoading ? (
-          <p role="status" className="text-sm text-muted-foreground">Loading study activity…</p>
-        ) : (
-          <ul className="grid grid-cols-7 gap-1.5 sm:gap-2">
-            {studyWeek.map(({ key, day, count }) => (
-              <li key={key} aria-label={`${day}, ${count} ${count === 1 ? 'activity' : 'activities'}`} className="text-center">
-                <div className={cn('grid min-h-9 place-items-center rounded-lg border font-metric text-xs',
-                  key === busiestDay?.key ? 'border-primary/40 bg-primary/10 text-primary' : count ? 'bg-muted text-foreground' : 'text-muted-foreground')}>
-                  {count}
-                </div>
-                <span className="mt-1 block text-[11px] text-muted-foreground">{day}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </SectionCard>
 
       {/* Progression + subject mix */}
       {tests.length > 0 && (
@@ -253,8 +283,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             <div className="mb-4 flex flex-wrap gap-2">
               <select aria-label="Exam type" value={trendExam} onChange={(event) => setTrendExam(event.target.value)} className="rounded-lg border bg-background px-2 py-1 text-sm">
                 <option value="all">All exams</option>
-                <option value="MAIN">JEE Main</option>
-                <option value="ADVANCED">JEE Advanced</option>
+                {examChoices.map(([type, label]) => <option key={type} value={type}>{label}</option>)}
               </select>
               <select aria-label="Date range" value={trendRange} onChange={(event) => setTrendRange(event.target.value)} className="rounded-lg border bg-background px-2 py-1 text-sm">
                 <option value="all">All time</option>
@@ -267,22 +296,20 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             )}
           </SectionCard>
 
-          <SectionCard title="Subject-wise average" subtitle="Mean marks per subject">
-            <SubjectBarH
-              data={stats.subjects.map((s) => ({ label: s.label, value: s.avg, color: subjectColor(s.subject) }))}
-              max={100}
-              height={190}
-            />
-            <div className="mt-3 space-y-2">
-              {stats.subjects.map((s) => {
-                const meta = SUBJECT_META[s.subject === 'math' ? 'MATHEMATICS' : s.subject.toUpperCase()]
+          <SectionCard title="Subject-wise average" subtitle="Average percentage of available marks">
+            <div className="grid grid-cols-3 gap-2 text-center">
+              {stats.subjects.map((subject) => {
+                const fill = Math.min(100, Math.max(0, subject.averagePercent))
+                const color = subjectColor(subject.subject)
                 return (
-                  <div key={s.subject} className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5">
-                      <span className="size-1.5 rounded-full" style={{ background: meta.color }} />
-                      <span className="text-muted-foreground">{s.label} best</span>
-                    </span>
-                    <span className="tabular font-medium">{s.best}/100</span>
+                  <div key={subject.subject} className="grid min-w-0 justify-items-center gap-2">
+                    <div role="img" aria-label={`${subject.label}, ${subject.averagePercent}% average`}
+                      className="grid aspect-square w-full max-w-24 place-items-center rounded-full p-1.5"
+                      style={{ backgroundImage: `conic-gradient(${color} ${fill}%, var(--muted) 0)` }}>
+                      <span aria-hidden="true" className="grid size-full place-items-center rounded-full bg-card tabular text-sm font-semibold">{subject.averagePercent}%</span>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{subject.subject === 'math' ? 'Maths' : subject.label}</span>
+                    <span className="text-xs tabular">Best {subject.best}/{subject.bestMaximum}</span>
                   </div>
                 )
               })}
@@ -290,51 +317,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           </SectionCard>
         </div>
       )}
-
-      {/* Subject cards */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {SUBJECTS.map((subject) => {
-          const meta = SUBJECT_META[subject]
-          const key = subject === 'MATHEMATICS' ? 'math' : subject.toLowerCase()
-          const st = subjectOf(key as 'physics' | 'chemistry' | 'math')
-          const rev = revStats.bySubject.find((r) => r.subject === subject)
-          const pct = rev?.percent ?? 0
-          return (
-            <motion.div
-              key={subject}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="apex-panel rounded-xl border bg-card p-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className={cn('flex size-8 items-center justify-center rounded-lg border text-xs font-bold', meta.bg, meta.text, meta.border)}>
-                    {meta.short}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold">{meta.label}</p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {st && st.avg > 0 ? `Avg ${st.avg} · Best ${st.best}` : 'No mock data yet'}
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <p className="tabular font-metric text-lg font-semibold leading-none">{pct}%</p>
-                  <p className="text-[10px] text-muted-foreground">revised</p>
-                </div>
-              </div>
-              <div className="mt-3">
-                <ProgressBar value={pct} barClass={meta.solid} height="h-1.5" />
-                <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
-                  <span>{rev ? `${rev.completed}/${rev.total} chapters done` : '—'}</span>
-                  <span>{rev && rev.inProgress > 0 ? `${rev.inProgress} in progress` : ''}</span>
-                </div>
-              </div>
-            </motion.div>
-          )
-        })}
-      </div>
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
@@ -370,7 +352,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                 </thead>
                 <tbody>
                   {recentTests.map((t) => {
-                    const total = t.physics + t.chemistry + t.math
+                    const total = mockTotal(t)
                     const acc = Math.round((t.correct / Math.max(1, t.attempted)) * 100)
                     return (
                       <tr key={t.id} className="border-b last:border-0 transition-colors hover:bg-accent/40">
@@ -384,7 +366,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                         </td>
                         <td className="tabular whitespace-nowrap px-3 py-2.5 text-right font-semibold">
                           {total}
-                          <span className="text-xs font-normal text-muted-foreground">/{t.maxPerSubject * 3}</span>
+                          <span className="text-xs font-normal text-muted-foreground">/{mockMaximum(t)}</span>
                         </td>
                         <td className="px-4 py-2.5 text-right">
                           <span
