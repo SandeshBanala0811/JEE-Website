@@ -155,7 +155,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
           </SectionCard>
           <div className="grid grid-cols-2 gap-3">
             {tl ? <StatSkeleton /> : (
-              <StatCard label="Latest mock score" value={tests.length ? stats.latestTotal : '—'} icon={Activity}
+              <StatCard label="Latest mock" value={tests.length ? stats.latestTotal : '—'} icon={Activity}
                 suffix={stats.latest ? `/ ${mockMaximum(stats.latest)}` : undefined}
                 sub={tests.length ? 'Recent mock scores' : 'Log a mock to see your score'}>
                 {latestScores.length > 1 && <div className="mt-2"><Sparkline data={latestScores} height={35} /></div>}
@@ -166,6 +166,27 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                 sub={`${mistakes.filter((mistake) => mistake.status === 'OPEN').length} to review`} />
             )}
           </div>
+          {tests.length > 0 && (
+            <SectionCard title="Subject-wise average" subtitle="Average percentage of available marks" className="apex-overview-section">
+              <div className="grid grid-cols-3 gap-2 text-center">
+                {stats.subjects.map((subject) => {
+                  const fill = Math.min(100, Math.max(0, subject.averagePercent))
+                  const color = subjectColor(subject.subject)
+                  return (
+                    <div key={subject.subject} className="grid min-w-0 justify-items-center gap-2">
+                      <div role="img" aria-label={`${subject.label}, ${subject.averagePercent}% average`}
+                        className="grid aspect-square w-full max-w-16 place-items-center rounded-full p-[5px]"
+                        style={{ backgroundImage: `conic-gradient(${color} ${fill}%, var(--muted) 0)` }}>
+                        <span aria-hidden="true" className="grid size-full place-items-center rounded-full bg-card tabular text-sm font-semibold">{subject.averagePercent}%</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">{subject.subject === 'math' ? 'Maths' : subject.label}</span>
+                      <span className="text-xs tabular">Best {subject.best}/{subject.bestMaximum}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            </SectionCard>
+          )}
         </div>
         <div className="grid min-w-0 gap-3">
           <SectionCard title="Syllabus revised" className="apex-overview-section" subtitle={rl ? undefined : `${revStats.completed} of ${revStats.total} chapters`}>
@@ -191,11 +212,11 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
               </div>
             )}
           </SectionCard>
-          <SectionCard title="Study activity" subtitle="Practice, mocks and revision over the last 14 weeks" className="apex-overview-section">
+          <SectionCard title="Study activity" subtitle="Last 14 weeks" className="apex-overview-section" contentClass="px-4 py-3 md:px-5 md:py-3">
             {tl || rl || practiceLoading ? <div className="apex-skeleton h-24 rounded-xl" /> : (
               <>
                 <div role="img" aria-label={`Logged study activity over 14 weeks, ${activity.reduce((sum, day) => sum + day.count, 0)} activities`}
-                  className="grid max-w-64 grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-1">
+                  className="grid max-w-52 grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-[3px]">
                   {activity.map(({ key, count }) => (
                     <span key={key} title={`${key}: ${count} ${count === 1 ? 'activity' : 'activities'}`}
                       className="aspect-square rounded-sm"
@@ -203,7 +224,7 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
                       aria-hidden="true" />
                   ))}
                 </div>
-                <p className="mt-2 max-w-64 text-right text-xs text-muted-foreground">Less to more activity</p>
+                <p className="mt-2 max-w-52 text-right text-xs text-muted-foreground">Less to more activity</p>
               </>
             )}
           </SectionCard>
@@ -267,11 +288,10 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
 
       {/* Progression + subject mix */}
       {tests.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <div>
           <SectionCard
             title="Score progression"
             subtitle="Total marks per mock"
-            className="lg:col-span-2"
             actions={
               <Link
                 href="/analytics"
@@ -299,26 +319,6 @@ export function DashboardView({ onNavigate }: { onNavigate: (v: ViewId) => void 
             {trendPoints.length ? <ScoreAreaChart data={trendPoints} /> : (
               <p className="py-12 text-center text-sm text-muted-foreground">No mocks match these filters. Try a wider date range or another exam.</p>
             )}
-          </SectionCard>
-
-          <SectionCard title="Subject-wise average" subtitle="Average percentage of available marks">
-            <div className="grid grid-cols-3 gap-2 text-center">
-              {stats.subjects.map((subject) => {
-                const fill = Math.min(100, Math.max(0, subject.averagePercent))
-                const color = subjectColor(subject.subject)
-                return (
-                  <div key={subject.subject} className="grid min-w-0 justify-items-center gap-2">
-                    <div role="img" aria-label={`${subject.label}, ${subject.averagePercent}% average`}
-                      className="grid aspect-square w-full max-w-24 place-items-center rounded-full p-1.5"
-                      style={{ backgroundImage: `conic-gradient(${color} ${fill}%, var(--muted) 0)` }}>
-                      <span aria-hidden="true" className="grid size-full place-items-center rounded-full bg-card tabular text-sm font-semibold">{subject.averagePercent}%</span>
-                    </div>
-                    <span className="text-xs text-muted-foreground">{subject.subject === 'math' ? 'Maths' : subject.label}</span>
-                    <span className="text-xs tabular">Best {subject.best}/{subject.bestMaximum}</span>
-                  </div>
-                )
-              })}
-            </div>
           </SectionCard>
         </div>
       )}
